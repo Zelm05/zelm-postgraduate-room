@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /settings
+Disallow: /me
+Disallow: /chat
+Disallow: /api
+
+Sitemap: https://luminae.dpdns.org/sitemap.xml

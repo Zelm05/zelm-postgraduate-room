@@ -1,0 +1,4 @@
+{
+  // Nuxt 生成的类型配置；运行 nuxt prepare 后可用
+  "extends": "./.nuxt/tsconfig.json"
+}

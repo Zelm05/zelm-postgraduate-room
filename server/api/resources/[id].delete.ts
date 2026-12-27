@@ -1,0 +1,21 @@
+import { getDb } from '../../utils/db'
+import { requireUser } from '../../utils/auth'
+import { forbidden, notFound, parseIdParam } from '../../utils/api'
+import { deleteResource } from '~/queries/resources'
+import { cleanupContentAttachments } from '../../utils/attachment-cleanup'
+
+// DELETE /api/resources/:id —— 作者本人物理删除（未登录 401；非作者 403；不存在 404）
+// 阶段 8：删除前级联清理资料 url 指向的附件与对象存储（清理失败不阻断删除）
+export default defineEventHandler(async (event) => {
+  const user = await requireUser(event)
+  const id = parseIdParam(event)
+  const db = getDb(event)
+  const result = await deleteResource(db, id, user.id, {
+    beforeDelete: async (target) => {
+      await cleanupContentAttachments(event, db, '', { ownerId: target.userId, extraUrls: target.url ? [target.url] : [] })
+    },
+  })
+  if (result.status === 'not_found') notFound('资料不存在')
+  if (result.status === 'forbidden') forbidden('只能删除自己的资料')
+  return { data: { ok: true, id: result.data.id } }
+})

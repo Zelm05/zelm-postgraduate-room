@@ -1,0 +1,27 @@
+# Cloudflare Workers 生产配置（阶段 16 核对完成；阶段 20 已回填真实 D1 并部署上线；2026-12-25 v10 天气/回退/书页创建部署，Version ID 6676ea0c-f0df-449b-a5c0-6c90206a4354，回滚点 v9 c17ad966-51cf-4981-9f80-c38398589332，更早 v8 3e7a7fab-c725-407c-94fc-2592b3e47842 / v7 4ab20e10-eac7-4a00-9493-a54a6976ec72 / v6 e9e7048c-a24d-4ea0-bba2-6d471bc5cb74 / v5 7a8acb3c-2273-4676-abaa-d356428c42f6 / v4 9e94d060-b69b-4888-8f80-83a4d583b09f / v3 87a18f81-d98d-458f-95d7-489b0c0f2ac0）
+# 已上线：https://luminae.dpdns.org（Worker：zelm-postgraduate-study-room）
+# 更改目标 D1 时：替换下方 database_id 为对应库的 ID；详见 README.md《部署》章节与 docs/SECRETS.md
+
+name = "zelm-postgraduate-study-room"
+main = ".output/server/index.mjs"
+compatibility_date = "2025-07-15"
+compatibility_flags = ["nodejs_compat"]
+
+# 静态资源：Nitro 构建产物 .output/public 由 Workers Assets 提供，绑定名 ASSETS（与 .output/server/index.mjs 内读取的 env.ASSETS 对应）
+[assets]
+directory = ".output/public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zelm-study-room"
+# 阶段 20 已回填：D1 zelm-study-room 的真实 database_id（wrangler d1 create 输出）
+database_id = "9cc127cb-8c75-4b6d-9d03-429ca0f80daa"
+
+# 最简可观测性：启用 Workers Logs，便于线上排查 SSR / API 错误（不含任何密钥）
+[observability]
+enabled = true
+
+# 非敏感运行变量（可用 wrangler secret put 追加密钥，密钥不入库）
+[vars]
+SITE_ENV = "production"

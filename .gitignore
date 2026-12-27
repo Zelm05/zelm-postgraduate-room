@@ -1,0 +1,17 @@
+node_modules
+.nuxt
+.output
+.data
+.wrangler
+.env
+.dev.vars
+.env.*
+!.env.example
+install.log
+*.log
+Nuxt\.use-only-auto-imports/
+.DS_Store
+Thumbs.db
+# local editor / OS junk
+%SystemDrive%/
+.obsidian/

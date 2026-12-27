@@ -1,0 +1,200 @@
+/* tokens.css · 唯一原始值定义点（v2 R3 ExamCrafts 浅薄荷换皮，DESIGN_SYSTEM v2 §8.1） */
+:root {
+  /* 1) 颜色 —— RGB 三元组（空格分隔，支持 rgb(var()/<alpha-value>)） */
+  --color-paper: 244 250 247;
+  --color-surface: 255 255 255;
+  --color-surface-muted: 232 245 239;
+  --color-accent-soft: 223 245 233;
+  --color-ink: 31 34 51;
+  --color-ink-soft: 74 85 99;
+  --color-ink-faint: 94 106 118;
+  --color-accent: 11 122 74;
+  --color-accent-hover: 8 96 58;
+  --color-border: 214 230 222;
+  --color-border-strong: 95 122 109;
+  --color-danger: 184 58 46;
+  --color-coral: 194 82 52;
+  --color-coral-text: 168 67 42;
+  --color-online: 15 157 88;
+  --color-skeleton: 230 239 234;
+
+  /* 2) 字体族 */
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif-latin: "Inter", "Noto Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  /* 3) 字号（移动档）+ 行高（成对） */
+  --text-display: 2.25rem;  --leading-display: 1.15;
+  --text-h1: 1.75rem;       --leading-h1: 1.2;
+  --text-h2: 1.375rem;      --leading-h2: 1.3;
+  --text-h3: 1.125rem;      --leading-h3: 1.35;
+  --text-body: 1rem;        --leading-body: 1.75;
+  --text-small: 0.875rem;   --leading-small: 1.6;
+  --text-caption: 0.75rem;  --leading-caption: 1.5;
+
+  /* 4) 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* 5) 间距（4px 基准） */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px; --space-20: 80px;
+
+  /* 6) 容器与尺寸 */
+  --container-content: 1120px;
+  --container-wide: 1200px;
+  --measure-prose: 68ch;
+  --size-empty-art: 112px;
+  --size-touch: 44px;
+  --avatar-sm: 32px;
+  --avatar-md: 44px;
+  --avatar-lg: 72px;
+  --size-nav-pill: 48px;
+  --size-icon-tile: 56px;
+  --size-online-pill: 32px;
+
+  /* 7) 阴影（唯一允许写阴影字面量的位置） */
+  --shadow-sm: 0 1px 2px rgb(15 70 45 / 0.06);
+  --shadow-md: 0 4px 14px rgb(15 70 45 / 0.08);
+  --shadow-lg: 0 12px 32px rgb(15 70 45 / 0.12);
+  --shadow-pill: 0 8px 24px rgb(15 70 45 / 0.10);
+  --shadow-focus: 0 0 0 2px rgb(var(--color-paper)), 0 0 0 4px rgb(var(--color-accent));
+
+  /* 8) Mesh 渐变与点阵纹理（纯 CSS，无图片） */
+  --mesh-base: rgb(247 248 245);
+  --mesh-1: rgb(223 245 233);
+  --mesh-2: rgb(201 234 219);
+  --mesh-3: rgb(168 220 196);
+  --mesh-4: rgb(255 255 255);
+  --mesh-blob-1: radial-gradient(60% 50% at 12% 8%, rgb(223 245 233 / 0.95), transparent 70%);
+  --mesh-blob-2: radial-gradient(55% 45% at 88% 0%, rgb(201 234 219 / 0.9), transparent 70%);
+  --mesh-blob-3: radial-gradient(45% 40% at 70% 85%, rgb(168 220 196 / 0.45), transparent 70%);
+  --bg-mesh: var(--mesh-blob-1), var(--mesh-blob-2), var(--mesh-blob-3), linear-gradient(180deg, var(--mesh-base), var(--mesh-base));
+  --dot-color: rgb(15 157 88 / 0.10);
+  --pattern-dots: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  --pattern-dots-size: 20px;
+  --pattern-dot-opacity: 0.9;
+  --sparkle-color: rgb(15 157 88 / 0.16);
+  --pattern-sparkles: radial-gradient(circle at 20% 30%, var(--sparkle-color) 0, transparent 2px), radial-gradient(circle at 80% 15%, var(--sparkle-color) 0, transparent 2px), radial-gradient(circle at 65% 75%, var(--sparkle-color) 0, transparent 2px), radial-gradient(circle at 15% 80%, var(--sparkle-color) 0, transparent 1.5px);
+  --pattern-sparkles-size: 420px;
+
+  /* 9) 3D 翻页彩蛋（只给 Book* 组件；v4 D-041 增强纸张 / 书脊 / 摊开质感） */
+  --book-perspective: 1400px;
+  --book-page-rotate: 0deg;
+  --book-duration: 560ms;
+  --book-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --book-page-bg: rgb(var(--color-surface));
+  --book-paper-tint: rgb(var(--color-surface-muted));
+  --book-cover-bg: rgb(var(--color-surface-muted));
+  --book-page-border: rgb(var(--color-border));
+  --book-thickness: 6px;
+  --book-shadow: 0 10px 26px rgb(15 70 45 / 0.12), 0 2px 6px rgb(15 70 45 / 0.08);
+  --book-gutter-shadow: 0 0 18px rgb(15 70 45 / 0.10);
+  --book-ink: rgb(var(--color-ink));
+  --book-ink-soft: rgb(var(--color-ink-soft));
+  --book-ink-faint: rgb(var(--color-ink-faint));
+  --book-dot-bg: rgb(var(--color-border-strong));
+  --book-dot-active: rgb(var(--color-accent));
+  --book-rule-line: rgb(var(--color-border) / 0.55);
+  /* 10) 动效 */
+  --motion-fast: 150ms;
+  --motion-base: 240ms;
+  --motion-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* 桌面字号档：仅在此处改字号，组件不写响应式字号 */
+@media (min-width: 1024px) {
+  :root {
+    --text-display: 3rem;
+    --text-h1: 2.25rem;
+    --text-h2: 1.625rem;
+    --text-h3: 1.25rem;
+    --text-body: 1.0625rem;
+    --size-nav-pill: 52px;
+  }
+}
+
+
+/* 全局底层：浅薄荷 mesh 渐变 + 点阵 + 稀疏星芒（全部 CSS，无图片） */
+body {
+  background-color: var(--mesh-base);
+  background-image: var(--bg-mesh);
+  background-attachment: fixed;
+  color: rgb(var(--color-ink));
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* v9 D-047：全站隐藏滚动条（保留滚动能力，不设 overflow: hidden） */
+html, body, *, *::before, *::after {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* 点阵纹理层：静态，不拦截交互 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--pattern-dot-opacity);
+  background-image: var(--pattern-dots);
+  background-size: var(--pattern-dots-size) var(--pattern-dots-size);
+}
+
+/* 稀疏星芒层 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--pattern-sparkles);
+  background-size: var(--pattern-sparkles-size) var(--pattern-sparkles-size);
+}
+
+/* 玻璃拟态胶囊（DESIGN_SYSTEM §8.1） */
+.glass-pill {
+  background: rgb(var(--color-surface) / 0.75);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-pill);
+}
+
+/* Mesh 底与点阵基础类（可叠加在认证页/局部区域） */
+.mesh-bg {
+  background-image: var(--bg-mesh);
+}
+.dot-pattern {
+  background-image: var(--pattern-dots);
+  background-size: var(--pattern-dots-size) var(--pattern-dots-size);
+}
+
+/* 基础工具：等宽数字 */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D 书本页片 / 页块阴影（仅 Book* 组件使用） */
+.book-shadow {
+  box-shadow: var(--book-shadow);
+}
+
+/* 首页单屏容器（v5 D-042）：一屏落地 Hero，占满可视高度、纵向零滚动 */
+.home-deck {
+  width: 100%;
+}
