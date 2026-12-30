@@ -1,27 +1,27 @@
-/* tokens.css · 唯一原始值定义点（暖灯书房主题 / 夜自习室；DESIGN_SYSTEM §2 / §8） */
+/* tokens.css · 唯一原始值定义点（苔绿窗台主题；DESIGN_SYSTEM §2 / §8） */
 :root {
-  /* 1) 颜色 —— RGB 三元组（空格分隔，支持 rgb(var()/<alpha-value>)） */
-  --color-paper: 14 12 10;
-  --color-surface: 26 23 20;
-  --color-surface-muted: 38 33 28;
-  --color-accent-soft: 62 48 26;
-  --color-ink: 245 238 224;
-  --color-ink-soft: 205 194 175;
-  --color-ink-faint: 165 155 140;
-  --color-accent: 224 170 90;
-  --color-accent-hover: 240 186 106;
-  --color-on-accent: 24 18 10;
-  --color-border: 58 46 34;
-  --color-border-strong: 120 105 85;
-  --color-border-glass: 255 250 240;
-  --color-overlay: 6 4 2;
-  --color-input-bg: 18 15 12;
-  --color-danger: 230 120 105;
-  --color-coral: 214 128 80;
-  --color-coral-text: 240 150 120;
-  --color-online: 122 190 150;
-  --color-skeleton: 52 44 36;
-  --color-on-cta: 24 18 10;
+  /* 1) 颜色 —— RGB 三元组（空格分隔，支持 rgb(var()/<alpha-value>)）；苔绿窗台日间基准 */
+  --color-paper: 244 247 236;
+  --color-surface: 251 254 246;
+  --color-surface-muted: 230 239 216;
+  --color-accent-soft: 224 235 210;
+  --color-ink: 29 37 22;
+  --color-ink-soft: 62 79 55;
+  --color-ink-faint: 76 93 69;
+  --color-accent: 57 106 40;
+  --color-accent-hover: 74 126 54;
+  --color-on-accent: 246 251 239;
+  --color-border: 208 221 193;
+  --color-border-strong: 122 145 108;
+  --color-border-glass: 255 255 255;
+  --color-overlay: 29 37 22;
+  --color-input-bg: 255 255 255;
+  --color-danger: 176 61 45;
+  --color-coral: 160 92 38;
+  --color-coral-text: 140 78 30;
+  --color-online: 45 122 76;
+  --color-skeleton: 218 228 204;
+  --color-on-cta: 246 251 239;
 
   /* 2) 字体族 */
   --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
@@ -65,32 +65,33 @@
   --size-online-pill: 32px;
 
   /* 7) 阴影（唯一允许写阴影字面量的位置） */
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
-  --shadow-md: 0 4px 14px rgb(0 0 0 / 0.45);
-  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.55);
-  --shadow-pill: 0 8px 24px rgb(0 0 0 / 0.45);
-  --shadow-glow: 0 0 40px rgb(224 170 90 / 0.30);
+  --shadow-sm: 0 1px 2px rgb(29 37 22 / 0.08);
+  --shadow-md: 0 4px 14px rgb(29 37 22 / 0.12);
+  --shadow-lg: 0 12px 32px rgb(29 37 22 / 0.16);
+  --shadow-pill: 0 8px 24px rgb(29 37 22 / 0.12);
+  --shadow-glow: 0 0 40px rgb(57 106 40 / 0.18);
   --shadow-focus: 0 0 0 2px rgb(var(--color-paper)), 0 0 0 4px rgb(var(--color-accent));
 
-  /* 8) 暖灯渐变与星点纹理（纯 CSS，无图片） */
-  --mesh-base: rgb(12 10 8);
-  --mesh-1: rgb(46 36 25);
-  --mesh-2: rgb(58 44 30);
-  --mesh-3: rgb(34 26 18);
-  --mesh-4: rgb(150 124 94);
-  --mesh-blob-1: radial-gradient(60% 50% at 12% 8%, rgb(224 170 90 / 0.11), transparent 70%);
-  --mesh-blob-2: radial-gradient(55% 45% at 88% 0%, rgb(176 124 72 / 0.07), transparent 70%);
-  --mesh-blob-3: radial-gradient(55% 45% at 55% 100%, rgb(140 102 64 / 0.05), transparent 70%);
-  --bg-mesh: var(--mesh-blob-1), var(--mesh-blob-2), var(--mesh-blob-3), linear-gradient(180deg, var(--mesh-base), rgb(16 13 10));
-  --dot-color: rgb(255 236 214 / 0.06);
+  /* 8) 苔绿日光渐变与星点纹理（纯 CSS，无图片） */
+  --mesh-base: rgb(244 247 236);
+  --mesh-1: rgb(230 239 216);
+  --mesh-2: rgb(250 252 238);
+  --mesh-3: rgb(234 242 220);
+  --mesh-4: rgb(176 196 158);
+  --mesh-blob-1: radial-gradient(60% 50% at 18% 10%, rgb(255 225 166 / 0.42), transparent 70%);
+  --mesh-blob-2: radial-gradient(55% 45% at 80% 78%, rgb(57 106 40 / 0.10), transparent 70%);
+  --mesh-blob-3: radial-gradient(55% 45% at 50% 50%, rgb(230 239 216 / 0.35), transparent 70%);
+  --bg-mesh: var(--mesh-blob-1), var(--mesh-blob-2), var(--mesh-blob-3), linear-gradient(158deg, var(--mesh-3), var(--mesh-base) 48%, var(--mesh-1));
+  --dot-color: rgb(57 106 40 / 0.06);
   --pattern-dots: radial-gradient(var(--dot-color) 1px, transparent 1px);
   --pattern-dots-size: 24px;
-  --pattern-dot-opacity: 0.9;
-  --sparkle-color: rgb(255 226 186 / 0.30);
+  --pattern-dot-opacity: 0.35;
+  --sparkle-color: rgb(255 233 166 / 0.45);
   --pattern-sparkles: radial-gradient(circle at 12% 18%, var(--sparkle-color) 0, transparent 1.6px), radial-gradient(circle at 78% 9%, var(--sparkle-color) 0, transparent 1.2px), radial-gradient(circle at 34% 62%, var(--sparkle-color) 0, transparent 1.8px), radial-gradient(circle at 63% 38%, var(--sparkle-color) 0, transparent 1.2px), radial-gradient(circle at 88% 72%, var(--sparkle-color) 0, transparent 1.6px), radial-gradient(circle at 8% 84%, var(--sparkle-color) 0, transparent 1.2px), radial-gradient(circle at 47% 88%, var(--sparkle-color) 0, transparent 1.4px), radial-gradient(circle at 25% 35%, var(--sparkle-color) 0, transparent 1.1px);
   --pattern-sparkles-size: 520px;
-  --gradient-cta: linear-gradient(90deg, rgb(196 132 66), rgb(224 170 90) 40%, rgb(240 186 106) 70%, rgb(212 150 78));
-  --gradient-iridescent: linear-gradient(90deg, rgb(240 186 106), rgb(224 170 90) 35%, rgb(200 146 84) 65%, rgb(158 112 64));
+  --pattern-sparkle-opacity: 0.25;
+  --gradient-cta: linear-gradient(90deg, rgb(44 88 32), rgb(57 106 40) 45%, rgb(74 126 54));
+  --gradient-iridescent: linear-gradient(90deg, rgb(74 126 54), rgb(57 106 40) 40%, rgb(104 138 72));
   --gradient-glass: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
 
   /* 9) 3D 翻页彩蛋（只给 Book* 组件；v4 D-041 增强纸张 / 书脊 / 摊开质感） */
@@ -111,6 +112,10 @@
   --book-dot-bg: rgb(var(--color-border-strong));
   --book-dot-active: rgb(var(--color-accent));
   --book-rule-line: rgb(var(--color-border) / 0.55);
+  /* 11) 苔绿箭头光标（03 预览 :108–113 原样 data URI） */
+  --cursor-leaf:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M1%201L1%2019L6%2014L9.5%2022L12.5%2020.5L9%2013L16%2013Z%27%20fill%3D%27%23396A28%27%20stroke%3D%27%23F4F7EC%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 1 1,auto;
+  --cursor-leaf-hover:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%3E%3Ccircle%20cx%3D%279%27%20cy%3D%279%27%20r%3D%277%27%20fill%3D%27%23E0AA5A33%27%2F%3E%3Cpath%20d%3D%27M1%201L1%2019L6%2014L9.5%2022L12.5%2020.5L9%2013L16%2013Z%27%20fill%3D%27%23E0AA5A%27%20stroke%3D%27%23F4F7EC%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 1 1,pointer;
+
   /* 10) 动效 */
   --motion-fast: 150ms;
   --motion-base: 240ms;
@@ -130,11 +135,8 @@
 }
 
 
-/* 全局底层：深色暖灯书房（mesh 暖光 + 点阵 + 微尘光斑；全部 CSS，无图片） */
+/* 全局底层：由昼夜背景层驱动，body 不铺深色遮盖；保留文字色与点阵/微尘纹理 */
 body {
-  background-color: var(--mesh-base);
-  background-image: var(--bg-mesh);
-  background-attachment: fixed;
   color: rgb(var(--color-ink));
   font-family: var(--font-sans);
   min-height: 100vh;
@@ -178,10 +180,10 @@ body::after {
 
 /* 玻璃拟态胶囊（DESIGN_SYSTEM §8.1） */
 .glass-pill {
-  background: rgb(var(--color-surface) / 0.72);
+  background: rgb(var(--color-surface) / 0.66);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
-  border: 1px solid rgb(var(--color-border-glass) / 0.10);
+  border: 1px solid rgb(var(--color-border) / 0.55);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-pill);
 }
@@ -208,4 +210,28 @@ body::after {
 /* 首页单屏容器（v5 D-042）：一屏落地 Hero，占满可视高度、纵向零滚动 */
 .home-deck {
   width: 100%;
+}
+
+
+/* 夜间时段光标（body[data-phase] 由 DayCycleBackground.vue useHead 下发） */
+body[data-phase="night"] {
+  --cursor-leaf:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M1%201L1%2019L6%2014L9.5%2022L12.5%2020.5L9%2013L16%2013Z%27%20fill%3D%27%23A9C97F%27%20stroke%3D%27%2310160F%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 1 1,auto;
+  --cursor-leaf-hover:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%3E%3Ccircle%20cx%3D%279%27%20cy%3D%279%27%20r%3D%277%27%20fill%3D%27%23F0B45F33%27%2F%3E%3Cpath%20d%3D%27M1%201L1%2019L6%2014L9.5%2022L12.5%2020.5L9%2013L16%2013Z%27%20fill%3D%27%23F0B45F%27%20stroke%3D%27%2310160F%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 1 1,pointer;
+}
+
+body {
+  cursor: var(--cursor-leaf);
+}
+
+a, button, .btn, .ico, [role="button"] {
+  cursor: var(--cursor-leaf-hover) !important;
+}
+
+@media (pointer: coarse) {
+  body, a, button, .btn, .ico, [role="button"] {
+    cursor: auto;
+  }
+  a, button, .btn, .ico, [role="button"] {
+    cursor: pointer;
+  }
 }

@@ -465,7 +465,7 @@ function onRootKeydown(event: KeyboardEvent) {
 
 .book-blank {
   height: 100%;
-  cursor: default;
+  cursor: var(--cursor-leaf);
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0,
@@ -477,7 +477,7 @@ function onRootKeydown(event: KeyboardEvent) {
 }
 
 .book-spread--blank-create {
-  cursor: pointer;
+  cursor: var(--cursor-leaf-hover);
 }
 
 .book-control-text {
@@ -511,7 +511,7 @@ function onRootKeydown(event: KeyboardEvent) {
   width: var(--size-touch);
   height: var(--size-touch);
   background-color: transparent;
-  cursor: pointer;
+  cursor: var(--cursor-leaf-hover);
 }
 
 .book-corner-next {
@@ -532,7 +532,7 @@ function onRootKeydown(event: KeyboardEvent) {
   height: var(--space-3);
   border-radius: var(--radius-pill);
   background-color: var(--book-dot-bg);
-  cursor: pointer;
+  cursor: var(--cursor-leaf-hover);
 }
 
 .book-dot-current {

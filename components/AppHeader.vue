@@ -21,15 +21,15 @@ const hasUnread = computed(() => badge.value.length > 0)
 
 <template>
   <header class="sticky top-0 z-30 px-4 pt-3 md:px-6 lg:px-8">
-    <div class="glass-pill mx-auto flex min-h-nav-pill w-full max-w-wide items-center gap-2 pl-4 pr-2">
+    <div class="glass-pill mx-auto grid min-h-nav-pill w-fit max-w-wide grid-cols-[1fr_auto_1fr] items-center gap-2 pl-4 pr-2">
       <AppSmartLink
         :to="ROUTES.home"
-        class="flex shrink-0 items-center gap-1 rounded-pill font-serif-latin text-h3 font-semibold tracking-[-0.02em] text-ink focus-visible:outline-none focus-visible:shadow-focus"
+        class="flex shrink-0 justify-self-start items-center gap-1 rounded-pill font-serif-latin text-h3 font-semibold tracking-[-0.02em] text-ink focus-visible:outline-none focus-visible:shadow-focus"
       >
         <span aria-label="Zelm Postgraduate Room">zelm</span>
       </AppSmartLink>
 
-      <nav aria-label="主导航" class="hidden flex-1 justify-center lg:flex">
+      <nav aria-label="主导航" class="hidden justify-self-center justify-center lg:flex">
         <ul class="flex items-center gap-1">
           <li v-for="item in items" :key="item.key">
             <AppNavItem :item="item" :active="isNavActive(item.key, route.path)" />
@@ -37,7 +37,7 @@ const hasUnread = computed(() => badge.value.length > 0)
         </ul>
       </nav>
 
-      <div class="ml-auto flex items-center gap-1">
+      <div class="flex justify-self-end items-center gap-1">
         <AppSmartLink
           v-if="user"
           :to="ROUTES.notifications"

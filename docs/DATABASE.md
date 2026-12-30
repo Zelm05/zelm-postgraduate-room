@@ -427,7 +427,7 @@ console.log(Buffer.from(salt).toString('base64'), Buffer.from(bits).toString('ba
 | `docs/PROJECT_BRIEF.md` | v3.8 | v10 更新 |
 | `docs/IA.md` | v4.0 | 阶段 1–10 信息架构 |
 | `docs/DATABASE.md` | v3.12 | 本文件（阶段 10 同步） |
-| `docs/DESIGN_SYSTEM.md` | v2.8 | v10 更新 |
+| `docs/DESIGN_SYSTEM.md` | v2.12 | 苔绿窗台主题 |
 | `docs/DECISIONS.md` | v1.42 | 追加 D-048（v10） |
 | `docs/PROGRESS.md` | v4.3 | v10 已上线 |
 | `docs/HANDOFF.md` | v3.9 | 阶段 1–10 加固（本地，未部署） |

@@ -1,11 +1,22 @@
 # Zelm Postgraduate Room · 进展
 
-> 文档版本：v4.5（阶段线自 v2 R1 起改用 R1–R11；R1–R10 全部收口，R11 并入 R10；v3 V1–V5、v4、v5、v6、v7、v8、v9、v10 全部收口并已上线；U0–U4 深色星空换肤 + 昼夜循环背景本地完成，未部署；v2.11 暖灯书房换色本地完成，未部署）
-> 最后更新：v2.11 暖灯书房换色（2026-12-30，本地完成，未部署）——深色星空之后把 tokens 与昼夜锚点改暖色、对比度复验与文档回写；Version ID 仍为 v10 `6676ea0c-f0df-449b-a5c0-6c90206a4354`
+> 文档版本：v4.6（阶段线自 v2 R1 起改用 R1–R11；R1–R10 全部收口，R11 并入 R10；v3 V1–V5、v4、v5、v6、v7、v8、v9、v10 全部收口并已上线；U0–U4 深色星空换肤 + 昼夜循环背景本地完成，未部署；v2.11 暖灯书房换色本地完成，未部署；T1–T5 苔绿窗台主题整改本地完成，未部署）
+> 最后更新：T1–T5 苔绿窗台主题整改（2026-12-30，本地完成，部署轮另开）——以 03-moss-sill.html 为视觉基准重做日间浅苔绿 + 夜间深墨绿昼夜循环、苔绿箭头光标与胶囊三列居中，补夜间危险色覆写并全站验收；Version ID 仍为 v10 `6676ea0c-f0df-449b-a5c0-6c90206a4354`
 > **当前状态：v10 已上线** —— https://luminae.dpdns.org（Worker `zelm-postgraduate-study-room`，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）
 >
 > **U 轮状态：U0–U4 本地完成，未部署**（深色星空换肤 + 全站主题换肤 + 昼夜循环背景 + 本地全站验收）—— 42 个已有文件修改 + 3 个新文件（`utils/day-cycle.ts`、`components/DayCycleBackground.vue`、`tests/day-cycle.test.ts`），共 45 项改动，全部未提交、未部署；线上仍是 v10。
 > **v2.11 状态：暖灯书房换色本地完成，未部署**（tokens.css + utils/day-cycle.ts + tests/day-cycle.test.ts + DESIGN_SYSTEM v2.11 + DECISIONS D-050）；未 commit、未 push、未 deploy。
+> **T1–T5 状态：苔绿窗台主题整改本地完成，部署轮另开**；未 commit、未 push、未 deploy。
+
+## T1–T5 苔绿窗台主题整改（done · 本地 · 部署轮另开）
+
+| 项 | 内容 |
+| --- | --- |
+| 视觉基准 | `D:\Prompt\theme-previews\03-moss-sill.html` :root 与 PHASES.day；浅苔绿日光为主、夜间深墨绿静谧，纯 CSS 无位图 |
+| 代码文件（7） | `assets/css/tokens.css`（T1 21 色与派生 + T4 苔绿箭头光标）、`components/AppHeader.vue`（T2 胶囊三列居中）、`components/DayCycleBackground.vue`（T3 12 层昼夜装饰）、`utils/day-cycle.ts`（T3 PHASES 四时段 + T5.0 夜间危险色覆写）、`tests/day-cycle.test.ts`（T3/T5.0 8→9 用例）、`components/BookPage.vue`、`components/BookViewer.vue`（T4 scoped cursor 改变量） |
+| 文档（8） | `docs/DESIGN_SYSTEM.md` v2.12、`docs/DECISIONS.md` v1.45（D-051）、`docs/PROGRESS.md` v4.6、`docs/ACCEPTANCE.md` v4.2、`docs/HANDOFF.md` v4.2、`README.md`、`docs/DATABASE.md:430`、`docs/IA.md:343` |
+| 验证 | typecheck 0；npm test 14 文件 119 全绿；生产构建 Σ 1.26 MB (402 kB gzip)；smoke:http 26/26 PASS；§5.3 grep 14 项全白名单；cursor 声明 9 处、cursor:none 0；1440 分钟文本对比度最低 ink/bg1 13.18、soft 7.40、faint 5.93、acc 5.54、含 orb 4.84；夜间 danger/card 6.64 |
+| 状态 | 本地完成，未 commit / push / deploy；线上仍 v10（Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`），正式部署另开一轮 |
 
 ## U0–U4 记录（done · 本地验收 2026-12-30 · 未部署）
 

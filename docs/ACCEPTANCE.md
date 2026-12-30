@@ -1,9 +1,19 @@
 # Zelm Postgraduate Room · 全站验收报告（ACCEPTANCE）
 
-> 阶段：v10（已上线）+ 阶段 1–10 框架层加固（本地完成，未部署）+ U0–U4 深色星空换肤与昼夜循环背景（本地完成，未部署） + v2.11 暖灯书房换色（本地完成，未部署）
-> 文档版本：v4.1
-> 状态：本地验收通过，v10 部署并线上复验通过（2026-12-25，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；阶段 1–10 与 U0–U4 本地验收通过、未部署；v2.11 暖灯书房换色本地验收通过、未部署
+> 阶段：v10（已上线）+ 阶段 1–10 框架层加固（本地完成，未部署）+ U0–U4 + v2.11 历史主题 + T1–T5 苔绿窗台主题整改（本地完成，部署轮另开）
+> 文档版本：v4.2
+> 状态：本地验收通过，v10 部署并线上复验通过（2026-12-25，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；阶段 1–10、U0–U4 与 T1–T5 本地验收通过、未部署；v2.11 暖灯书房换色本地验收通过、未部署
 > 相关文档：[PROJECT_BRIEF](./PROJECT_BRIEF.md) · [IA](./IA.md) · [DATABASE](./DATABASE.md) · [DESIGN_SYSTEM](./DESIGN_SYSTEM.md) · [DECISIONS](./DECISIONS.md) · [PROGRESS](./PROGRESS.md) · [HANDOFF](./HANDOFF.md)
+
+## 0b. T1–T5 苔绿窗台主题整改验收（本地，部署轮另开）
+
+- **结论**：本地通过；只改样式/主题/背景/光标/文档，不改 migrations/、seeds/、server/api/、queries/、业务数据与文案；零新增依赖、不引 Web Font / 外部图片 / CDN；未 commit / push / deploy。
+- **改动面存证**：7 个代码文件（`assets/css/tokens.css`、`components/AppHeader.vue`、`components/BookPage.vue`、`components/BookViewer.vue`、`components/DayCycleBackground.vue`、`tests/day-cycle.test.ts`、`utils/day-cycle.ts`）+ 8 份文档（DESIGN_SYSTEM v2.12、DECISIONS v1.45、PROGRESS v4.6、ACCEPTANCE v4.2、HANDOFF v4.2、README、DATABASE.md:430、IA.md:343）。
+- **自动验证**：`npm run typecheck` exit 0；`npm test` 14 文件 119 测试全绿；`$env:NODE_ENV='production'; npm run build` exit 0（Σ 1.26 MB / 402 kB gzip）；`npm run smoke:http` 26/26 PASS；测完 workerd/wrangler 与临时端口无残留。
+- **§5.3 grep 14 项全白名单**：BookViewer.vue:211、:404/:410、tools/index.vue:137、AttachmentDropzone.vue:134、DayCycleBackground.vue:44/45/46/47/51/52/53/54/61；`cursor:` 声明共 9 处、`cursor:none` 0；4 条 data URI 光标与 `03-moss-sill.html:108–113` 逐字符一致、hotspot `1 1`。
+- **浏览器实测**：1440px 胶囊中心差 0px、导航中心差 4px；dawn/day/dusk/night 四时段 body 背景渐变、日轮、叶影、星尘与 `data-phase` 同步变化（dawn rgb(31,40,24)、日轮 288/630、叶影 0.5；day rgb(29,37,22)、921.59/126、0.62；dusk rgb(36,35,24)、1152/630、0.55；night rgb(232,239,225)、1094.39/126、0.8、dot 0.140/sparkle 0.600）；日间与夜间 computed cursor 均 `url(...) 1 1, auto/pointer`；控制台 error 0、hydration mismatch 0。
+- **对比度复验（1440 分钟）**：最低 ink/bg1 13.18、soft 7.40、faint 5.93、acc 5.54、on/acc 5.99、ink/card 13.33、acc/card 6.07；含 orb 叠加最低 4.84（全 ≥4.5）。T5.0 夜间危险色：日间 danger/card 5.80、danger/on-accent 5.62；夜间 danger(248 138 122)/card(28 38 25) 6.64、danger/bg1 7.79、danger/on 7.54（原日间 danger 在夜间 card 仅 2.65）；夜间 coral-text/card 7.51。非文本 border-strong 日间纸底 3.18、夜间 3.73 ≥3（过渡段 dawn/day/dusk 2.22/2.28/2.31 记为遗留项）。
+- **文档回写与遗留项**：正式部署另开一轮；线上仍 v10（Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）。
 
 ## 0a. v2.11 暖灯书房换色验收（本地，未部署）
 

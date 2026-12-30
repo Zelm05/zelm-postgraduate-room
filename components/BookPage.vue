@@ -136,7 +136,7 @@ const hasAttachments = computed(() => (diary.value ? parsedDiary.value.attachmen
   border-radius: var(--radius-pill);
   font-size: var(--text-caption);
   color: var(--book-ink-soft);
-  cursor: pointer;
+  cursor: var(--cursor-leaf-hover);
 }
 
 .book-page-action:hover {

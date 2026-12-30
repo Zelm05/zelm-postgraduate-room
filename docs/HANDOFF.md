@@ -1,8 +1,8 @@
 # Zelm Postgraduate Room · 交付说明（HANDOFF）
 
-> 阶段：v10（已上线）+ 阶段 1–10 框架层加固（本地完成，未部署）+ U0–U4 深色星空换肤与昼夜循环背景（本地完成，未部署） + v2.11 暖灯书房换色（本地完成，未部署）
-> 文档版本：v4.1（U 轮同步 + v2.11：深色星空主题 token、全站换肤、昼夜循环背景、暖灯书房主题、本地全站验收）
-> 状态：v10 已上线（2026-12-25，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；阶段 1–10 与 U0–U4 仅本地验证（118 测试 / typecheck 0 / build 1.25 MB / smoke 26 PASS），未部署；v2.11 暖灯书房换色本地通过（typecheck 0 / 118 测试）、未部署
+> 阶段：v10（已上线）+ 阶段 1–10 加固 + U0–U4 / v2.11 历史主题 + T1–T5 苔绿窗台主题整改（本地完成，部署轮另开）
+> 文档版本：v4.2（T1–T5 苔绿窗台主题整改、昼夜循环、苔绿箭头光标与全站验收）
+> 状态：v10 已上线（2026-12-25，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；阶段 1–10、U0–U4、v2.11 与 T1–T5 苔绿窗台均仅本地验证（119 测试 / typecheck 0 / build 1.26 MB / smoke 26 PASS），未部署
 > 相关文档：[PROJECT_BRIEF](./PROJECT_BRIEF.md) · [IA](./IA.md) · [DATABASE](./DATABASE.md) · [DESIGN_SYSTEM](./DESIGN_SYSTEM.md) · [DECISIONS](./DECISIONS.md) · [PROGRESS](./PROGRESS.md) · [ACCEPTANCE](./ACCEPTANCE.md) · [SECRETS](./SECRETS.md)
 
 ## 1. 站点是什么
@@ -171,14 +171,14 @@ New-Item -ItemType Junction -Path node_modules/wrangler -Target "$env:APPDATA\np
 | `docs/PROJECT_BRIEF.md` | v3.8 | 项目定位、目标、角色权限、功能域、约束（v10 已上线） |
 | `docs/IA.md` | v4.0 | 信息架构、路由表、数据→页面映射、页面规格、三态文案（阶段 1–10 同步） |
 | `docs/DATABASE.md` | v3.12 | 29 表结构（含 6 张遗留表标注）、迁移 0000–0014、seed 定稿（v10）、API 清单、安全约束 |
-| `docs/DESIGN_SYSTEM.md` | v2.11 | 设计 token、排版、栅格、组件与 §5.3 约束（暖灯书房主题 + §2.12 昼夜循环背景） |
-| `docs/DECISIONS.md` | v1.44 | D-001~D-050 决策、P-005 已关闭、索引 |
-| `docs/PROGRESS.md` | v4.5 | v1–v10 全部收口，v10 已上线；U0–U4 与 v2.11 本地完成 |
-| `docs/ACCEPTANCE.md` | v4.1 | 全站验收报告（v2.11 暖灯书房 + U0–U4 本地验收 + 阶段 1–10 本地验收 + v10/v9 及更早历史记录） |
-| `docs/HANDOFF.md` | v4.1 | 本文：交付说明 + 部署轮记录（§7.0d v10）+ 阶段 1–10 加固说明（§7.0e）+ U 轮本地状态（§7.0f）+ v2.11 本地状态（§7.0g） |
+| `docs/DESIGN_SYSTEM.md` | v2.12 | 设计 token、排版、栅格、组件与 §5.3 约束（苔绿窗台主题 + §2.12 昼夜循环背景 + 苔绿箭头光标） |
+| `docs/DECISIONS.md` | v1.45 | D-001~D-051 决策、P-005 已关闭、索引 |
+| `docs/PROGRESS.md` | v4.6 | v1–v10 全部收口，v10 已上线；T1–T5 苔绿窗台本地完成 |
+| `docs/ACCEPTANCE.md` | v4.2 | 全站验收报告（T1–T5 + v2.11 + U0–U4 本地验收 + 阶段 1–10 本地验收 + v10/v9 及更早历史记录） |
+| `docs/HANDOFF.md` | v4.2 | 本文：交付说明 + 部署轮记录（§7.0d v10）+ 阶段 1–10 加固（§7.0e）+ U 轮（§7.0f）+ v2.11（§7.0g）+ T1–T5 苔绿窗台（§7.0h） |
 | `docs/SECRETS.md` | v2.0 | 部署密钥 / 资源清单（值不入库，含 §15 阶段加固密钥口径） |
 | `docs/VISUAL.md` | v1.0（历史） | v1 视觉记录（参考） |
-| `README.md` | v3.9 | 仓库说明与本地使用（阶段 1–10 同步） |
+| `README.md` | v4.0 | 仓库说明与本地使用（苔绿窗台主题同步） |
 
 ## 7. 部署记录
 
@@ -303,13 +303,20 @@ New-Item -ItemType Junction -Path node_modules/wrangler -Target "$env:APPDATA\np
 - **文档**：DESIGN_SYSTEM v2.11、DECISIONS v1.44（D-050）、PROGRESS v4.5、ACCEPTANCE v4.1、HANDOFF v4.1、README 索引。
 - **线上状态与下一步**：线上仍 v10（Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`），回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`，暖灯书房未部署；部署另开一轮，先 `wrangler d1 migrations list DB --remote` 核对远程迁移再覆盖部署，令牌只经环境变量注入、零落盘。
 
+### 7.0h T1–T5 苔绿窗台主题整改（本地完成，部署轮另开，2026-12-30）
+
+- 以 `D:\Prompt\theme-previews\03-moss-sill.html` 为基准，完成 T1 tokens 21 色与派生、T2 导航胶囊三列居中、T3 四时段昼夜循环（去窗台元素）、T4 4 条 data URI 苔绿箭头光标 hotspot `1 1`、T5.0 夜间 `--color-danger` / `--color-coral-text` 覆写与文档回写。
+- 7 个代码文件：`assets/css/tokens.css`、`components/AppHeader.vue`、`components/BookPage.vue`、`components/BookViewer.vue`、`components/DayCycleBackground.vue`、`tests/day-cycle.test.ts`、`utils/day-cycle.ts`；文档 8 份：DESIGN_SYSTEM v2.12、DECISIONS v1.45（D-051）、PROGRESS v4.6、ACCEPTANCE v4.2、HANDOFF v4.2、README、DATABASE.md:430、IA.md:343。
+- 验证：typecheck 0 / test 14 文件 119 / build Σ 1.26 MB (402 kB gzip) / smoke 26/26 PASS；§5.3 grep 14 项全白名单；cursor 声明 9 处、cursor:none 0；1440 分钟文本对比度最低 ink/bg1 13.18、含 orb 4.84；夜间 danger/card 6.64。
+- 线上仍 v10（Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；正式部署另开一轮，部署前先核对远程迁移，令牌只经环境变量注入、零落盘。
+
 ## 8. 交接备忘（不可破坏的约束）
 
 - 单一 D1 库、单一 binding `DB`；原生 SQL 参数化查询 + 原生 `.sql` 迁移，不引 drizzle（P-005 已关闭）。
 - 写接口只允许 `POST` / 登记的 `PUT` / `DELETE` 且必须登记在 `server/middleware/api-readonly.ts` 白名单（否则 405）；新增写接口同时评估 `server/middleware/rate-limit.ts` 限流登记。
 - 角色 / 归属校验全部在服务端（`requireUser` / `requireAdminOrOwner` / `requireOwner` / `assertNotOwner`）；前端隐藏按钮不作为安全边界。
 - 公开名片等对外接口只返回白名单字段，绝不返回 `email` / `password_*` / `token_hash` / 验证码哈希。
-- 换主题只改 `assets/css/tokens.css`（+ tailwind 映射）；§5.3 禁 hex / `rgb()` / `box-shadow:` / `style=`（`Book*` 历史豁免）。附件只经 `POST /api/attachments` / `DELETE /api/attachments/:id` 进服务端 Supabase Storage，密钥仅运行时读取（`SUPABASE_SERVICE_ROLE_KEY` 永不下发浏览器）；新建 / 删除附件的写接口须登记 `api-readonly.ts` 与 `rate-limit.ts`。
+- 换主题只改 `assets/css/tokens.css`（+ tailwind 映射）；昼夜浅色色板同时由 `utils/day-cycle.ts` 与 `components/DayCycleBackground.vue` 驱动，色板微调改 `tokens.css` + `day-cycle.ts` 两文件（D-051 例外）；§5.3 禁 hex / `rgb()` / `box-shadow:` / `style=`（`Book*` 历史豁免）。附件只经 `POST /api/attachments` / `DELETE /api/attachments/:id` 进服务端 Supabase Storage，密钥仅运行时读取（`SUPABASE_SERVICE_ROLE_KEY` 永不下发浏览器）；新建 / 删除附件的写接口须登记 `api-readonly.ts` 与 `rate-limit.ts`。
 - 不引 Web Font / `@nuxt/image` / ORM / UI 库；图片不入库（外链、`public/images/`，或 v6 起上传 Supabase Storage 后只存 URL 与 `attachments` 元数据行，不把二进制存进 D1）；不生成图片。
 - 页面 / 组件不直接访问 DB（`getDb` / `.prepare` 只在 `queries/` 与 `server/`）；数据取数走 API + `useAsyncData`（SSR await）。
 - 回退规范（v10，D-048）：`constants/routes.ts` 的 `isPrimaryNavPath(path)` 判定 7 个主导航（home/life/resources/works/community/chat/tools）——当前页与目标页都在主导航集内走 `replace`（`history.length` 不增长），其余一律 `push`；列表筛选/分页 query 级 `router.replace` 保留。

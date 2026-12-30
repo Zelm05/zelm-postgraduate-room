@@ -1,7 +1,7 @@
 # Zelm Postgraduate Room · 决策记录
 
-> 阶段：v10（已上线，D-048）+ U0–U4 深色星空换肤（D-049）+ v2.11 暖灯书房换色（D-050，本地完成，未部署）
-> 文档版本：v1.44（v1 阶段线止于阶段 20；自 v2 R1 起沿用本文件追加；历史条目原文保留）
+> 阶段：v10（已上线，D-048）+ U0–U4 深色星空换肤（D-049）+ v2.11 暖灯书房换色（D-050）+ T1–T5 苔绿窗台主题整改（D-051，本地完成，部署轮另开）
+> 文档版本：v1.45（v1 阶段线止于阶段 20；自 v2 R1 起沿用本文件追加；历史条目原文保留）
 > 说明：记录已确定的产品、技术与协作决策，供后续阶段追溯；需求变化时先更新 [docs/PROJECT_BRIEF.md](./PROJECT_BRIEF.md) 再补充或修订这里。
 
 > v2 说明：D-001 ~ D-024 为 v1 阶段线的历史决策记录；凡与 D-025 或 v2 文档冲突之处（定位、用户与角色、数据库表、视觉风格、旧预留专区入口等），一律以 D-025 及 v2 版 PROJECT_BRIEF / IA / DATABASE / DESIGN_SYSTEM 为准。
@@ -296,3 +296,18 @@
 - **边界**：不改迁移（仍 0000–0014）、不改 seed、不改 API 与业务内容、不新增 npm 依赖、不改布局与组件结构；不动线上 Worker 与远程 D1，令牌不落盘。
 - **验证**：npm run typecheck exit 0；npm test 14 文件 118 测试全绿；NODE_ENV=production npm run build exit 0（Σ 1.25 MB / 400 kB gzip）；npm run smoke:http 26/26 PASS。
 - **状态**：本地完成（D5 验证已回填）；线上仍 v10（Version ID 6676ea0c-f0df-449b-a5c0-6c90206a4354，回滚点 v9 c17ad966-51cf-4981-9f80-c38398589332），部署另开一轮。
+
+
+## v2.12 决策（D-051，2026-12-30，本地完成，部署轮另开）
+
+### D-051 · 苔绿窗台主题整改（T1–T5，2026-12-30，本地完成，部署轮另开）
+
+- **视觉基准**：以 `D:\Prompt\theme-previews\03-moss-sill.html` 的 :root 与 PHASES.day 为最终视觉基准，把全站从暖灯书房深色整改成「苔绿窗台」浅色主调（浅苔绿日光为主、夜间深墨绿静谧）+ 真实时间昼夜循环；纯 CSS 无位图、零新增依赖、不引 Web Font / 外部图片 / CDN。
+- **T1 令牌**：`assets/css/tokens.css` 21 色换苔绿日间基准（paper 244 247 236、surface 251 254 246、ink 29 37 22、accent 57 106 40、on-accent 246 251 239、danger 176 61 45、on-cta 246 251 239 等），阴影改 `rgb(29 37 22 / 0.08/0.12/0.16/0.12)`、`--shadow-glow` `rgb(57 106 40 / 0.18)`；派生 mesh 五档、三 blob、dot/sparkle、两条苔绿渐变；`body` 移除静态深色遮盖，`.glass-pill` 改 `surface/0.66` + `border/0.55`。
+- **T2 布局居中**：`components/AppHeader.vue` 导航胶囊改 `grid-cols-[1fr_auto_1fr]` 三列网格（`w-fit`、`justify-self-start|center|end`），1440px 实测胶囊中心差 0px、导航中心差 4px。
+- **T3 昼夜循环**：`utils/day-cycle.ts` 采用 03 预览 PHASES 四时段 27 键（去窗框/窗台键）、9 锚点 0/300/390/480/720/960/1080/1140/1440 闭合、Asia/Shanghai、深浅主题切换处阶跃避免黑白文字插值对比度塌陷；`buildDayCycleBodyStyle` 下发全量 `--color-*`（RGB 三元组）+ 场景变量 + `data-phase`；`components/DayCycleBackground.vue` 12 层 `.moss-bg*`（base/orb/rays/sun/stars 8/leaf 4/dapple 3/motes 8/vignette），reduced-motion 关动画；`tests/day-cycle.test.ts` 8 用例 1440 分钟采样。
+- **T4 光标**：`assets/css/tokens.css` 照抄 03 预览 :108–113 的 4 条 data URI 苔绿箭头光标变量（hotspot `1 1`），`body[data-phase="night"]` 自动切浅苔绿，`pointer: coarse` 回退系统 `auto/pointer`；`BookPage.vue:139` 与 `BookViewer.vue:468/480/514/535` 5 处 scoped cursor 改变量引用。
+- **T5.0 夜间危险色覆写**：`buildDayCycleBodyStyle` 追加 `--color-danger`（夜间 `248 138 122` / 日间 `176 61 45`）与 `--color-coral-text`（夜间 `242 160 120` / 日间 `140 78 30`）；实测日间 danger/card 5.80、danger/on-accent 5.62、夜间 danger/card 6.64、danger/bg1 7.79、danger/on 7.54（原日间 danger 在夜间 card 仅 2.65）。
+- **D-010 例外登记**：D-010「换主题 ≤ 2 文件」本次因昼夜浅色色板、光标与胶囊结构落点扩展到 7 个代码文件（`assets/css/tokens.css`、`components/AppHeader.vue`、`components/BookPage.vue`、`components/BookViewer.vue`、`components/DayCycleBackground.vue`、`tests/day-cycle.test.ts`、`utils/day-cycle.ts`）；未来纯色板微调仍为 `tokens.css` + `day-cycle.ts` 两文件。
+- **验证**：typecheck 0、npm test 14 文件 119 全绿、生产构建 Σ 1.26 MB (402 kB gzip)、smoke:http 26/26 PASS；1440 分钟文本对比度最低 ink/bg1 13.18、soft 7.40、faint 5.93、acc 5.54、含 orb 最低 4.84（全 ≥4.5）；§5.3 grep 命中 14 项全在白名单，cursor 声明 9 处、cursor:none 0；浏览器四时段与光标 hotspot 实测通过。
+- **状态**：本地完成，未 commit / push / deploy；线上仍 v10（Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`），正式部署另开一轮。

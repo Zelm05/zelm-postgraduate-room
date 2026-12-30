@@ -340,7 +340,7 @@
 | `docs/PROJECT_BRIEF.md` | v3.8 | v10 更新 |
 | `docs/IA.md` | v4.0 | 本文件（阶段 1–10 同步） |
 | `docs/DATABASE.md` | v3.12 | 阶段 10 同步（29 张表，0000–0014，六张遗留表标注） |
-| `docs/DESIGN_SYSTEM.md` | v2.8 | v10 更新 |
+| `docs/DESIGN_SYSTEM.md` | v2.12 | 苔绿窗台主题 |
 | `docs/DECISIONS.md` | v1.42 | 追加 D-048（v10 全部） |
 | `docs/PROGRESS.md` | v4.3 | v1–v10 全部收口并上线 |
 | `docs/HANDOFF.md` | v3.9 | v10 已上线版 + 阶段 1–10 加固说明 |
