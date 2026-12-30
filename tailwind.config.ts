@@ -35,6 +35,18 @@ export default {
       'coral-text': 'rgb(var(--color-coral-text) / <alpha-value>)',
       online: 'rgb(var(--color-online) / <alpha-value>)',
       skeleton: 'rgb(var(--color-skeleton) / <alpha-value>)',
+      'on-accent': 'rgb(var(--color-on-accent) / <alpha-value>)',
+      overlay: 'rgb(var(--color-overlay) / <alpha-value>)',
+      'input-bg': 'rgb(var(--color-input-bg) / <alpha-value>)',
+      'border-glass': 'rgb(var(--color-border-glass) / <alpha-value>)',
+      'on-cta': 'rgb(var(--color-on-cta) / <alpha-value>)',
+    },
+
+    // 渐变底图（值来自 tokens.css，组件只写 bg-cta / bg-iridescent / bg-glass）
+    backgroundImage: {
+      cta: 'var(--gradient-cta)',
+      iridescent: 'var(--gradient-iridescent)',
+      glass: 'var(--gradient-glass)',
     },
 
     // 字体族：只用 4 个系统栈变量
@@ -68,7 +80,7 @@ export default {
     // 阴影：整体替换为 5 档
     boxShadow: {
       none: 'none',
-      sm: 'var(--shadow-sm)', md: 'var(--shadow-md)', lg: 'var(--shadow-lg)', pill: 'var(--shadow-pill)', focus: 'var(--shadow-focus)',
+      sm: 'var(--shadow-sm)', md: 'var(--shadow-md)', lg: 'var(--shadow-lg)', pill: 'var(--shadow-pill)', focus: 'var(--shadow-focus)', glow: 'var(--shadow-glow)',
     },
 
     extend: {

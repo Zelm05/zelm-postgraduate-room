@@ -187,7 +187,7 @@ useHead({ title: computed(() => '公共空间 · ' + BRAND_NAME) })
               v-else
               type="button"
               class="inline-flex min-h-touch min-w-touch items-center justify-center rounded-pill px-3 text-small font-medium tabular transition-colors focus-visible:outline-none focus-visible:shadow-focus"
-              :class="n === currentPage ? 'bg-accent text-surface' : 'bg-surface text-ink-soft hover:bg-accent-soft hover:text-ink'"
+              :class="n === currentPage ? 'bg-accent text-on-accent' : 'bg-surface text-ink-soft hover:bg-accent-soft hover:text-ink'"
               :aria-current="n === currentPage ? 'page' : undefined"
               :aria-label="'第 ' + n + ' 页'"
               @click="goPage(n)"

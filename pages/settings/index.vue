@@ -365,7 +365,7 @@ useHead({ title: computed(() => '设置 · ' + BRAND_NAME) })
                 autocomplete="nickname"
                 :aria-invalid="formError && (nicknameLength === 0 || nicknameLength > PROFILE_NICKNAME_MAX) ? 'true' : undefined"
                 aria-describedby="settings-nickname-hint"
-                class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+                class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
               />
               <p id="settings-nickname-hint" class="text-caption text-ink-faint">
                 1–{{ PROFILE_NICKNAME_MAX }} 个字符 · 当前 <span class="tabular">{{ nicknameLength }}</span>
@@ -384,7 +384,7 @@ useHead({ title: computed(() => '设置 · ' + BRAND_NAME) })
                 v-model="form.signature"
                 type="text"
                 :maxlength="PROFILE_SIGNATURE_MAX"
-                class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+                class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
               />
               <p class="text-caption text-ink-faint">最多 {{ PROFILE_SIGNATURE_MAX }} 个字符 · 当前 <span class="tabular">{{ signatureLength }}</span></p>
             </div>
@@ -396,7 +396,7 @@ useHead({ title: computed(() => '设置 · ' + BRAND_NAME) })
                 v-model="form.bio"
                 rows="4"
                 :maxlength="PROFILE_BIO_MAX"
-                class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+                class="w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
               />
               <p class="text-caption text-ink-faint">最多 {{ PROFILE_BIO_MAX }} 个字符 · 当前 <span class="tabular">{{ bioLength }}</span></p>
             </div>
@@ -409,7 +409,7 @@ useHead({ title: computed(() => '设置 · ' + BRAND_NAME) })
                   v-model="form.target_school"
                   type="text"
                   :maxlength="PROFILE_TARGET_MAX"
-                  class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+                  class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
                 />
               </div>
               <div class="flex flex-col gap-1">
@@ -419,7 +419,7 @@ useHead({ title: computed(() => '设置 · ' + BRAND_NAME) })
                   v-model="form.target_major"
                   type="text"
                   :maxlength="PROFILE_TARGET_MAX"
-                  class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+                  class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
                 />
               </div>
             </div>
@@ -498,7 +498,7 @@ useHead({ title: computed(() => '设置 · ' + BRAND_NAME) })
                     v-model="pwd.current"
                     :type="pwdVisible.current ? 'text' : 'password'"
                     autocomplete="current-password"
-                    class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+                    class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
                   >
                   <BaseButton variant="ghost" size="sm" :aria-label="pwdVisible.current ? '隐藏当前密码' : '显示当前密码'" @click="pwdVisible.current = !pwdVisible.current">
                     {{ pwdVisible.current ? '隐藏' : '显示' }}
@@ -513,7 +513,7 @@ useHead({ title: computed(() => '设置 · ' + BRAND_NAME) })
                     v-model="pwd.next"
                     :type="pwdVisible.next ? 'text' : 'password'"
                     autocomplete="new-password"
-                    class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+                    class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
                   >
                   <BaseButton variant="ghost" size="sm" :aria-label="pwdVisible.next ? '隐藏新密码' : '显示新密码'" @click="pwdVisible.next = !pwdVisible.next">
                     {{ pwdVisible.next ? '隐藏' : '显示' }}
@@ -529,7 +529,7 @@ useHead({ title: computed(() => '设置 · ' + BRAND_NAME) })
                     v-model="pwd.confirm"
                     :type="pwdVisible.confirm ? 'text' : 'password'"
                     autocomplete="new-password"
-                    class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+                    class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
                   >
                   <BaseButton variant="ghost" size="sm" :aria-label="pwdVisible.confirm ? '隐藏确认密码' : '显示确认密码'" @click="pwdVisible.confirm = !pwdVisible.confirm">
                     {{ pwdVisible.confirm ? '隐藏' : '显示' }}
@@ -627,7 +627,7 @@ useHead({ title: computed(() => '设置 · ' + BRAND_NAME) })
       </template>
     </div>
 
-    <div v-if="deleteConfirmOpen" class="fixed inset-0 z-40 flex items-center justify-center bg-ink/50 p-4" role="presentation">
+    <div v-if="deleteConfirmOpen" class="fixed inset-0 z-40 flex items-center justify-center bg-overlay/65 p-4" role="presentation">
       <div
         role="alertdialog"
         aria-modal="true"
@@ -646,7 +646,7 @@ useHead({ title: computed(() => '设置 · ' + BRAND_NAME) })
             v-model="deleteConfirmText"
             type="text"
             autocomplete="off"
-            class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+            class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
           >
         </div>
         <p v-if="deleteError" role="alert" class="mt-3 rounded-md border border-danger px-4 py-2 text-small text-danger">{{ deleteError }}</p>

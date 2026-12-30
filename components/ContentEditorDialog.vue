@@ -225,9 +225,9 @@ function formatSavedAt(ts: number): string {
 </script>
 
 <template>
-  <div class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ink/40 p-4" role="presentation">
+  <div class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-overlay/65 p-4" role="presentation">
     <div
-      class="max-h-[calc(100vh-4rem)] w-full max-w-2xl overflow-y-auto rounded-xl border border-border bg-surface p-4 shadow-lg md:p-6"
+      class="max-h-[calc(100vh-4rem)] w-full max-w-2xl overflow-y-auto rounded-xl border border-border-glass/20 bg-surface p-4 shadow-lg md:p-6"
       role="dialog"
       aria-modal="true"
       :aria-labelledby="titleId"
@@ -251,23 +251,23 @@ function formatSavedAt(ts: number): string {
         <template v-if="type === 'diary'">
           <div class="flex flex-col gap-1">
             <label for="content-editor-title" class="text-small font-medium text-ink">标题</label>
-            <input id="content-editor-title" v-model="form.title" type="text" maxlength="80" :aria-invalid="errorField === 'title' ? 'true' : undefined" :aria-describedby="errorField === 'title' ? 'content-editor-error' : undefined" class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
+            <input id="content-editor-title" v-model="form.title" type="text" maxlength="80" :aria-invalid="errorField === 'title' ? 'true' : undefined" :aria-describedby="errorField === 'title' ? 'content-editor-error' : undefined" class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
           </div>
           <div class="flex flex-wrap gap-4">
             <div class="flex min-w-0 flex-1 flex-col gap-1">
               <label for="content-editor-date" class="text-small font-medium text-ink">日期</label>
-              <input id="content-editor-date" v-model="form.date" type="date" class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
+              <input id="content-editor-date" v-model="form.date" type="date" class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
             </div>
             <div class="flex min-w-0 flex-1 flex-col gap-1">
               <label for="content-editor-weather" class="text-small font-medium text-ink">天气</label>
-              <select id="content-editor-weather" v-model="form.weather" class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
+              <select id="content-editor-weather" v-model="form.weather" class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
                 <option v-for="m in weather" :key="m.value" :value="m.value">{{ m.label }}</option>
               </select>
             </div>
           </div>
           <div class="flex flex-col gap-1">
             <label for="content-editor-content" class="text-small font-medium text-ink">正文</label>
-            <textarea id="content-editor-content" v-model="form.content" rows="8" maxlength="5000" :aria-invalid="errorField === 'content' ? 'true' : undefined" :aria-describedby="errorField === 'content' ? 'content-editor-error' : undefined" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus" />
+            <textarea id="content-editor-content" v-model="form.content" rows="8" maxlength="5000" :aria-invalid="errorField === 'content' ? 'true' : undefined" :aria-describedby="errorField === 'content' ? 'content-editor-error' : undefined" class="w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus" />
           </div>
           <div v-if="initialParsed.attachments.length" class="flex flex-wrap gap-2">
             <ContentAttachments :attachments="initialParsed.attachments" />
@@ -278,23 +278,23 @@ function formatSavedAt(ts: number): string {
         <template v-else-if="type === 'resource'">
           <div class="flex flex-col gap-1">
             <label for="content-editor-title" class="text-small font-medium text-ink">标题</label>
-            <input id="content-editor-title" v-model="form.title" type="text" maxlength="80" :aria-invalid="errorField === 'title' ? 'true' : undefined" :aria-describedby="errorField === 'title' ? 'content-editor-error' : undefined" class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
+            <input id="content-editor-title" v-model="form.title" type="text" maxlength="80" :aria-invalid="errorField === 'title' ? 'true' : undefined" :aria-describedby="errorField === 'title' ? 'content-editor-error' : undefined" class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
           </div>
           <div class="flex flex-wrap gap-4">
             <div class="flex min-w-0 flex-1 flex-col gap-1">
               <label for="content-editor-subject" class="text-small font-medium text-ink">科目</label>
-              <select id="content-editor-subject" v-model="form.subject" class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
+              <select id="content-editor-subject" v-model="form.subject" class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
                 <option v-for="s in subjects" :key="s.value" :value="s.value">{{ s.label }}</option>
               </select>
             </div>
             <div class="flex min-w-0 flex-1 flex-col gap-1">
               <label for="content-editor-tags" class="text-small font-medium text-ink">标签（逗号分隔）</label>
-              <input id="content-editor-tags" v-model="form.tags" type="text" maxlength="200" class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
+              <input id="content-editor-tags" v-model="form.tags" type="text" maxlength="200" class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
             </div>
           </div>
           <div class="flex flex-col gap-1">
             <label for="content-editor-url" class="text-small font-medium text-ink">链接（http(s) 或站内相对路径）</label>
-            <input id="content-editor-url" v-model="form.url" type="text" maxlength="500" :aria-invalid="errorField === 'url' ? 'true' : undefined" :aria-describedby="errorField === 'url' ? 'content-editor-error' : undefined" class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
+            <input id="content-editor-url" v-model="form.url" type="text" maxlength="500" :aria-invalid="errorField === 'url' ? 'true' : undefined" :aria-describedby="errorField === 'url' ? 'content-editor-error' : undefined" class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
           </div>
           <AttachmentDropzone v-model="resourceUploads" kind="resource" label="上传资料文件（可选，上传后自动填入链接）" />
         </template>
@@ -302,11 +302,11 @@ function formatSavedAt(ts: number): string {
         <template v-else>
           <div class="flex flex-col gap-1">
             <label for="content-editor-title" class="text-small font-medium text-ink">标题</label>
-            <input id="content-editor-title" v-model="form.title" type="text" maxlength="80" :aria-invalid="errorField === 'title' ? 'true' : undefined" :aria-describedby="errorField === 'title' ? 'content-editor-error' : undefined" class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
+            <input id="content-editor-title" v-model="form.title" type="text" maxlength="80" :aria-invalid="errorField === 'title' ? 'true' : undefined" :aria-describedby="errorField === 'title' ? 'content-editor-error' : undefined" class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
           </div>
           <div class="flex flex-col gap-1">
             <label for="content-editor-description" class="text-small font-medium text-ink">描述</label>
-            <textarea id="content-editor-description" v-model="form.description" rows="4" maxlength="2000" class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus" />
+            <textarea id="content-editor-description" v-model="form.description" rows="4" maxlength="2000" class="w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus" />
           </div>
           <div v-if="initialParsed.attachments.length" class="flex flex-wrap gap-2">
             <ContentAttachments :attachments="initialParsed.attachments" />
@@ -315,11 +315,11 @@ function formatSavedAt(ts: number): string {
           <div class="flex flex-wrap gap-4">
             <div class="flex min-w-0 flex-1 flex-col gap-1">
               <label for="content-editor-cover" class="text-small font-medium text-ink">封面（可留空）</label>
-              <input id="content-editor-cover" v-model="form.cover" type="text" maxlength="500" class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
+              <input id="content-editor-cover" v-model="form.cover" type="text" maxlength="500" class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
             </div>
             <div class="flex min-w-0 flex-1 flex-col gap-1">
               <label for="content-editor-tags" class="text-small font-medium text-ink">标签（逗号分隔）</label>
-              <input id="content-editor-tags" v-model="form.tags" type="text" maxlength="200" class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
+              <input id="content-editor-tags" v-model="form.tags" type="text" maxlength="200" class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
             </div>
           </div>
         </template>

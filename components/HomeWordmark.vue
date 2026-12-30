@@ -7,7 +7,7 @@ import { BRAND_NAME } from '~/constants/site-config'
 <template>
   <h1
     tabindex="-1"
-    class="flex flex-wrap items-center justify-center gap-2 font-sans text-display font-bold tracking-tight text-ink focus:outline-none"
+    class="flex flex-wrap items-center justify-center gap-2 font-serif-latin text-display font-bold tracking-[-0.02em] text-ink focus:outline-none"
   >
     <span>{{ BRAND_NAME }}</span>
   </h1>

@@ -1,8 +1,38 @@
 # Zelm Postgraduate Room · 进展
 
-> 文档版本：v4.3（阶段线自 v2 R1 起改用 R1–R11；R1–R10 全部收口，R11 并入 R10；v3 V1–V5、v4、v5、v6、v7、v8、v9、v10 全部收口并已上线）
-> 最后更新：v10 已上线（2026-12-25 作品附件保存失败修复、D1 真读写复验、去「我的空间 · 」前缀、跳转示例日 2027-01-01、书页点击创建与键盘可达、心情改天气（迁移 0014）、删引导小字、设置页头部、回退优化，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`）
+> 文档版本：v4.5（阶段线自 v2 R1 起改用 R1–R11；R1–R10 全部收口，R11 并入 R10；v3 V1–V5、v4、v5、v6、v7、v8、v9、v10 全部收口并已上线；U0–U4 深色星空换肤 + 昼夜循环背景本地完成，未部署；v2.11 暖灯书房换色本地完成，未部署）
+> 最后更新：v2.11 暖灯书房换色（2026-12-30，本地完成，未部署）——深色星空之后把 tokens 与昼夜锚点改暖色、对比度复验与文档回写；Version ID 仍为 v10 `6676ea0c-f0df-449b-a5c0-6c90206a4354`
 > **当前状态：v10 已上线** —— https://luminae.dpdns.org（Worker `zelm-postgraduate-study-room`，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）
+>
+> **U 轮状态：U0–U4 本地完成，未部署**（深色星空换肤 + 全站主题换肤 + 昼夜循环背景 + 本地全站验收）—— 42 个已有文件修改 + 3 个新文件（`utils/day-cycle.ts`、`components/DayCycleBackground.vue`、`tests/day-cycle.test.ts`），共 45 项改动，全部未提交、未部署；线上仍是 v10。
+> **v2.11 状态：暖灯书房换色本地完成，未部署**（tokens.css + utils/day-cycle.ts + tests/day-cycle.test.ts + DESIGN_SYSTEM v2.11 + DECISIONS D-050）；未 commit、未 push、未 deploy。
+
+## U0–U4 记录（done · 本地验收 2026-12-30 · 未部署）
+
+| 阶段 | 名称 | 状态 | 说明 |
+| --- | --- | --- | --- |
+| U0 | 深色星空视觉规格确认 | done | 纯文档：确认 `assets/css/tokens.css` 为原始值唯一定义点（RGB 三元组 + tailwind `rgb(var()/<alpha-value>)` 映射）；识别两处深色化硬风险并给出新 token——`text-surface` 19 处用于 accent/danger 底（浅紫底白字 2.72:1 不达标，改 `--color-on-accent` 深字）、`bg-ink/50` 3 处遮罩（深色下会变亮雾，改 `--color-overlay`）；确定 accent 167 139 250、首页 CTA 渐变白字、全站 primary 实心浅紫深字、仅 CSS 无位图、不新增依赖 |
+| U1 | token 换肤（tokens.css / tailwind.config.ts / DESIGN_SYSTEM v2.9） | done | 第 1–9 节换深色值并新增 token / 工具类映射；19 处 `text-surface`→`text-on-accent`、3 处 `bg-ink/50|40`→`bg-overlay/65`；`HomeWordmark` 用 font-serif-latin + tracking-[-0.02em]；`BaseButton` 增 variant cta；`HomeHero` 主 CTA 用 `bg-cta` + `text-on-cta`；DESIGN_SYSTEM §2/§3 对比度表实测 |
+| U2 | 全站换肤（表单 / 壳层 / 空态等语义类） | done | 所有 input/textarea/select 与工具页输入框（19 文件 40 处）改 `bg-input-bg`；工具页 5 处输入框边框 `border-border`→`border-border-strong`；壳层描边 `border-border-glass/20`（AppFooter、CookieNotice、AuthDialog、ContentEditorDialog、AppUserMenu）；`EmptyState` 线稿 `text-accent/50`、标题 font-serif-latin；`AnnouncementBar` 置顶底 `bg-accent-soft` + `border-accent/60` |
+| U3 | 昼夜循环背景（utils/day-cycle.ts + DayCycleBackground.vue） | done | 9 锚点 24h 线性插值、时区固定 Asia/Shanghai、逐分钟明度上限 `[32,48,92]`；`fixed z-0` 基色层 1.8s transition + 三层漂移（仅 transform/opacity，60–90s）；`layouts/default.vue` 挂在 `relative z-10` 内容层之前；`body::before/::after` z-index 1 并读 `--pattern-sparkle-opacity`；`prefers-reduced-motion` 全关；`tests/day-cycle.test.ts` 8 测试；DESIGN_SYSTEM v2.10 §2.12/§3.5 |
+| U4 | 全站验收与文档回写 | done | 自动验证 4 条命令全过；静态 grep / 语义类映射 / focus-visible / reduced-motion 全过；预览 SSR 22 静态 + 6 动态路由 200/404 单 h1 无 hydration；对比度复验 + 表单/弹层新增项；回写 PROGRESS v4.4 / DECISIONS v1.43（D-049）/ ACCEPTANCE v4.0 / HANDOFF v4.0 / README 版本引用 |
+
+- **改动面**：42 M + 3 新 = 45 项（`git diff --stat`：286 insertions / 201 deletions）；新文件 `utils/day-cycle.ts`（9 锚点插值、`phaseAt`、`sampleDayCycle`、`compositeBackground`、`contrastRatio`、`buildDayCycleStyles`、`buildDayCycleBodyStyle`）、`components/DayCycleBackground.vue`、`tests/day-cycle.test.ts`（8 用例）。
+- **自动验证**：`npm run typecheck` exit 0（余两条既有 WARN：`compileRouteTemplate` / `RateLimitRule` 重复导入）；`npm test` 14 文件 118 测试全绿（1.53s）；`NODE_ENV=production npm run build` exit 0（Σ 1.25 MB / 400 kB gzip）；`npm run smoke:http` 26/26 PASS；无 workerd / wrangler / 87xx 残留。
+- **对比度关键值**：U1 表 ink/paper 17.89、ink-soft 10.18、ink-faint 7.36、accent 7.40、on-accent/accent 7.21、on-accent/danger 7.09、danger/paper 7.28；表单 `bg-input-bg [11,12,21]` 上 ink 17.32 / ink-soft 9.86 / ink-faint 7.13 / accent 7.16。昼夜背景逐分钟 1440 点峰值合成色 `[29, 33, 63]` ≤ 上限 `[32, 48, 92]`，最低在 12:13（第 733 分钟）合成 `[21, 33, 63]`：ink 14.13 / ink-soft 8.04 / ink-faint 5.81 / accent 5.84；24 整点最低 12:00 合成 `[20, 33, 63]`：ink 14.15 / soft 8.05 / faint 5.82 / accent 5.85（全部 ≥ 4.5:1）。
+- **文档同步**：DESIGN_SYSTEM v2.10（§2.12 时段锚点/明度上限/层叠、§3.5 24 整点实测）、DECISIONS v1.43（D-049）、ACCEPTANCE v4.0（§0 U 轮验收结论）、HANDOFF v4.0（§7.0f U 轮本地状态）、PROGRESS v4.4（本表）、README 索引。
+- **状态**：全部本地完成，未 commit、未 push、未 deploy；线上仍为 v10（Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；下一步为独立部署轮。
+
+## v2.11 暖灯书房换色（done · 本地 · 未部署）
+
+| 项 | 内容 |
+| --- | --- |
+| 主题 | 暖灯书房（夜自习室）：深胡桃木底 paper 14 12 10 / surface 26 23 20 / ink 245 238 224 / accent 224 170 90 / on-accent 与 on-cta 24 18 10 |
+| 改动文件 | assets/css/tokens.css（17 个色值 + 派生 shadow-glow / mesh / blob / dot / sparkle / 两条渐变）；utils/day-cycle.ts（9 锚点暖化，phase 与时段边界不变，明度上限 RGB 62 52 36）；tests/day-cycle.test.ts（INK/INK_SOFT/INK_FAINT/ACCENT、MAX_R [62,52,36]、noon 断言改为红通道 > 蓝通道）；docs/DESIGN_SYSTEM.md v2.11；docs/DECISIONS.md v1.44（D-050） |
+| 对比度 | ink/paper 16.91、ink-soft/paper 11.09、ink-faint/paper 7.13、accent/paper 9.36、on-accent/accent 8.91、on-accent/danger 6.42、border-strong/paper 3.67、accent/surface-muted 7.65 |
+| 昼夜背景 | 逐分钟 1440 点峰值 [55, 40, 27] ≤ 上限 [62, 52, 36]；最低对比度 15:22：ink 12.28 / ink-soft 8.06 / ink-faint 5.18 / accent 6.80 |
+| 验证 | npm run typecheck exit 0；npm test 14 文件 118 测试全绿；NODE_ENV=production npm run build exit 0（Σ 1.25 MB / 400 kB gzip）；npm run smoke:http 26/26 PASS |
+| 状态 | 未 commit、未 push、未部署；线上仍 v10 |
 
 ## v2 阶段状态（R1–R11）
 

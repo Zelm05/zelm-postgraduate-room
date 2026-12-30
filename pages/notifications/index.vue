@@ -97,7 +97,7 @@ async function selectFilter(filter: NotificationFilterKey) {
 function filterClass(filter: NotificationFilterKey): string {
   const base = 'inline-flex min-h-touch items-center gap-2 rounded-pill px-4 text-small font-medium transition-colors focus-visible:outline-none focus-visible:shadow-focus'
   return filter === activeFilter.value
-    ? base + ' bg-accent text-surface'
+    ? base + ' bg-accent text-on-accent'
     : base + ' bg-surface text-ink-soft hover:bg-accent-soft hover:text-ink'
 }
 
@@ -174,7 +174,7 @@ useHead({ title: computed(() => '通知 · ' + BRAND_NAME) })
           未读
           <span
             class="inline-flex min-w-5 items-center justify-center rounded-pill px-2 text-caption font-semibold"
-            :class="unreadCount > 0 ? 'bg-accent text-surface' : 'bg-surface-muted text-ink-faint'"
+            :class="unreadCount > 0 ? 'bg-accent text-on-accent' : 'bg-surface-muted text-ink-faint'"
             aria-hidden="true"
           >{{ unreadCount > 99 ? '99+' : unreadCount }}</span>
         </span>

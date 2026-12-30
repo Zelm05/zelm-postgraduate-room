@@ -24,7 +24,7 @@ const hasUnread = computed(() => badge.value.length > 0)
     <div class="glass-pill mx-auto flex min-h-nav-pill w-full max-w-wide items-center gap-2 pl-4 pr-2">
       <AppSmartLink
         :to="ROUTES.home"
-        class="flex shrink-0 items-center gap-1 rounded-pill font-serif text-h3 font-semibold text-ink focus-visible:outline-none focus-visible:shadow-focus"
+        class="flex shrink-0 items-center gap-1 rounded-pill font-serif-latin text-h3 font-semibold tracking-[-0.02em] text-ink focus-visible:outline-none focus-visible:shadow-focus"
       >
         <span aria-label="Zelm Postgraduate Room">zelm</span>
       </AppSmartLink>
@@ -47,7 +47,7 @@ const hasUnread = computed(() => badge.value.length > 0)
           <BaseIcon name="bell" size="md" />
           <span
             v-if="hasUnread"
-            class="tabular absolute -right-1 -top-1 inline-flex min-w-5 items-center justify-center rounded-pill bg-danger px-1 text-caption font-semibold leading-5 text-surface"
+            class="tabular absolute -right-1 -top-1 inline-flex min-w-5 items-center justify-center rounded-pill bg-danger px-1 text-caption font-semibold leading-5 text-on-accent"
             aria-hidden="true"
           >{{ badge }}</span>
         </AppSmartLink>

@@ -8,7 +8,7 @@ const cookieInfoOpen = ref(false)
 </script>
 
 <template>
-  <footer class="border-t border-border">
+  <footer class="border-t border-border-glass/20">
     <BaseContainer>
       <div class="flex flex-wrap items-center justify-between gap-2 py-4">
         <p class="text-caption text-ink-faint">© {{ year }} {{ config['site.title'] }}</p>

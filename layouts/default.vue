@@ -48,10 +48,11 @@ useHead({
 </script>
 
 <template>
+  <DayCycleBackground />
   <div class="relative z-10 flex min-h-screen flex-col">
     <a
       href="#main-content"
-      class="sr-only rounded-pill bg-accent px-4 py-2 text-small text-surface focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus-visible:outline-none focus-visible:shadow-focus"
+      class="sr-only rounded-pill bg-accent px-4 py-2 text-small text-on-accent focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus-visible:outline-none focus-visible:shadow-focus"
     >
       跳到主要内容
     </a>

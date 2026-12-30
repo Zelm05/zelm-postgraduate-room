@@ -38,7 +38,7 @@ useHead({ title: computed(() => '正计时 · 工具 · ' + BRAND_NAME) })
       <div class="flex flex-wrap items-end gap-2">
         <label class="flex-1 text-small text-ink-soft">
           计时名
-          <input v-model="newName" type="text" class="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2 text-body text-ink" placeholder="例如：英语真题">
+          <input v-model="newName" type="text" class="mt-1 w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink" placeholder="例如：英语真题">
         </label>
         <BaseButton variant="primary" size="sm" @click="add">添加</BaseButton>
       </div>

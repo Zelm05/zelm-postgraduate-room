@@ -32,7 +32,7 @@ async function onKeydown(event: KeyboardEvent, index: number) {
 function tabClass(tab: PostTabKey): string {
   const base = 'inline-flex min-h-touch items-center rounded-pill px-4 text-small font-medium transition-colors focus-visible:outline-none focus-visible:shadow-focus'
   return tab === props.modelValue
-    ? base + ' bg-accent text-surface'
+    ? base + ' bg-accent text-on-accent'
     : base + ' bg-surface text-ink-soft hover:bg-accent-soft hover:text-ink'
 }
 </script>

@@ -173,13 +173,13 @@ function onBackdrop(event: MouseEvent) {
   <Teleport to="body">
     <div
       v-if="state.open"
-      class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ink/50 p-4"
+      class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-overlay/65 p-4"
       role="presentation"
       @click="onBackdrop"
     >
       <div
         ref="root"
-        class="max-h-[calc(100vh-4rem)] w-full max-w-md overflow-y-auto rounded-xl border border-border bg-surface p-5 shadow-lg md:p-6"
+        class="max-h-[calc(100vh-4rem)] w-full max-w-md overflow-y-auto rounded-xl border border-border-glass/20 bg-surface p-5 shadow-lg md:p-6"
         role="dialog"
         aria-modal="true"
         :aria-labelledby="titleId"
@@ -240,7 +240,7 @@ function onBackdrop(event: MouseEvent) {
               :autocomplete="isLogin ? 'username' : 'nickname'"
               maxlength="20"
               required
-              class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+              class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
             >
           </div>
 
@@ -253,7 +253,7 @@ function onBackdrop(event: MouseEvent) {
               name="password"
               :autocomplete="isLogin ? 'current-password' : 'new-password'"
               required
-              class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+              class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
             >
             <p v-if="!isLogin" class="text-caption text-ink-faint">至少 8 位，且同时包含字母与数字。</p>
           </div>
@@ -269,7 +269,7 @@ function onBackdrop(event: MouseEvent) {
               name="confirm-password"
               autocomplete="new-password"
               required
-              class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+              class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
             >
           </div>
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // 统一按钮（DESIGN_SYSTEM v2 §2.9 / §7.1）：主 / 次 / 幽灵 / 危险，胶囊圆角，focus token，最小触摸 44px
 const props = withDefaults(defineProps<{
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'cta'
   size?: 'sm' | 'md'
   to?: string
   href?: string
@@ -17,10 +17,11 @@ const props = withDefaults(defineProps<{
 })
 
 const VARIANT_CLASS = {
-  primary: 'bg-accent text-surface hover:bg-accent-hover',
+  primary: 'bg-accent text-on-accent hover:bg-accent-hover',
   secondary: 'border border-border-strong bg-surface text-ink hover:bg-surface-muted',
   ghost: 'text-accent hover:bg-accent-soft hover:text-accent-hover',
-  danger: 'bg-danger text-surface hover:bg-danger/90',
+  danger: 'bg-danger text-on-accent hover:bg-danger/90',
+  cta: 'bg-cta text-on-cta hover:shadow-glow',
 } as const
 
 const SIZE_CLASS = {

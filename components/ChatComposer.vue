@@ -45,7 +45,7 @@ function onKeydown(event: KeyboardEvent) {
       :aria-invalid="over ? 'true' : undefined"
       :aria-describedby="inputId + '-hint'"
       :placeholder="peerName ? '和 ' + peerName + ' 说点什么…（Enter 发送，Shift+Enter 换行）' : '说点什么…（Enter 发送，Shift+Enter 换行）'"
-      class="w-full resize-y rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-60"
+      class="w-full resize-y rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-60"
       @input="emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
       @keydown="onKeydown"
     />

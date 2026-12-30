@@ -187,7 +187,7 @@ useHead({ title: computed(() => '内容管理 · 管理后台 · ' + BRAND_NAME)
             name="q"
             maxlength="60"
             :placeholder="'标题、正文等关键词'"
-            class="mt-2 min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+            class="mt-2 min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
           >
         </div>
         <BaseButton type="submit" size="md">搜索</BaseButton>
@@ -211,7 +211,7 @@ useHead({ title: computed(() => '内容管理 · 管理后台 · ' + BRAND_NAME)
           :aria-controls="'admin-content-panel'"
           :tabindex="activeTab === tab ? 0 : -1"
           class="inline-flex min-h-touch items-center gap-2 rounded-pill px-4 text-small font-medium transition-colors focus-visible:outline-none focus-visible:shadow-focus"
-          :class="activeTab === tab ? 'bg-accent text-surface' : 'bg-surface text-ink-soft hover:bg-accent-soft hover:text-ink'"
+          :class="activeTab === tab ? 'bg-accent text-on-accent' : 'bg-surface text-ink-soft hover:bg-accent-soft hover:text-ink'"
           @click="selectTab(tab)"
           @keydown="onTabKeydown($event, index)"
         >

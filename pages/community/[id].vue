@@ -241,7 +241,7 @@ useHead({
           <article class="rounded-xl border border-border bg-surface p-4 shadow-sm md:p-6">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <h1 class="font-serif text-h1 text-ink">{{ post.title }}</h1>
-              <span v-if="post.pinned" class="mt-1 flex-none rounded-pill bg-accent px-3 py-1 text-caption font-medium text-surface">置顶</span>
+              <span v-if="post.pinned" class="mt-1 flex-none rounded-pill bg-accent px-3 py-1 text-caption font-medium text-on-accent">置顶</span>
             </div>
 
             <div class="mt-4 flex items-start gap-3">

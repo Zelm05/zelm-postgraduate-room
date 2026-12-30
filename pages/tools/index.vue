@@ -153,15 +153,15 @@ useHead({ title: computed(() => '工具 · ' + BRAND_NAME) })
         <div class="flex flex-wrap gap-3">
           <div class="flex min-w-0 flex-1 flex-col gap-1">
             <label for="shortcut-title" class="text-small font-medium text-ink">标题</label>
-            <input id="shortcut-title" v-model="form.title" type="text" maxlength="30" :aria-invalid="shortcutErrorField === 'title' ? 'true' : undefined" :aria-describedby="shortcutErrorField === 'title' ? 'shortcut-error' : undefined" class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
+            <input id="shortcut-title" v-model="form.title" type="text" maxlength="30" :aria-invalid="shortcutErrorField === 'title' ? 'true' : undefined" :aria-describedby="shortcutErrorField === 'title' ? 'shortcut-error' : undefined" class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
           </div>
           <div class="flex min-w-0 flex-1 flex-col gap-1">
             <label for="shortcut-url" class="text-small font-medium text-ink">链接</label>
-            <input id="shortcut-url" v-model="form.url" type="url" maxlength="500" placeholder="https://" :aria-invalid="shortcutErrorField === 'url' ? 'true' : undefined" :aria-describedby="shortcutErrorField === 'url' ? 'shortcut-error' : undefined" class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
+            <input id="shortcut-url" v-model="form.url" type="url" maxlength="500" placeholder="https://" :aria-invalid="shortcutErrorField === 'url' ? 'true' : undefined" :aria-describedby="shortcutErrorField === 'url' ? 'shortcut-error' : undefined" class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
           </div>
           <div class="flex w-24 flex-col gap-1">
             <label for="shortcut-sort" class="text-small font-medium text-ink">排序</label>
-            <input id="shortcut-sort" v-model.number="form.sort_order" type="number" min="0" max="9999" class="tabular min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
+            <input id="shortcut-sort" v-model.number="form.sort_order" type="number" min="0" max="9999" class="tabular min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus">
           </div>
         </div>
         <p v-if="shortcutError" id="shortcut-error" role="alert" class="text-small text-danger">{{ shortcutError }}</p>

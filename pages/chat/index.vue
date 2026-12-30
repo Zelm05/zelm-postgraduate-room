@@ -372,7 +372,7 @@ onUnmounted(() => {
             autocomplete="off"
             maxlength="20"
             placeholder="搜索昵称，加好友"
-            class="min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-small text-ink focus-visible:outline-none focus-visible:shadow-focus"
+            class="min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-small text-ink focus-visible:outline-none focus-visible:shadow-focus"
           >
           <p v-if="friendNotice" role="status" class="mt-2 rounded-md bg-accent-soft px-3 py-2 text-small text-ink">{{ friendNotice }}</p>
           <p v-if="friendError" role="alert" class="mt-2 rounded-md border border-danger px-3 py-2 text-small text-danger">{{ friendError }}</p>

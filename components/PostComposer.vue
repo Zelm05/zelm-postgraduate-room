@@ -46,7 +46,7 @@ const inputId = computed(() => props.id)
         :placeholder="placeholder || undefined"
         :aria-describedby="hint ? inputId + '-hint' : undefined"
         :aria-invalid="errorMessage ? 'true' : undefined"
-        class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+        class="w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
         @input="emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
       />
       <p v-if="hint" :id="inputId + '-hint'" class="text-caption text-ink-faint">{{ hint }}</p>

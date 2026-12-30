@@ -127,7 +127,7 @@ function reset() {
   formError.value = ''
 }
 
-const fieldClass = 'mt-2 min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus'
+const fieldClass = 'mt-2 min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus'
 const labelClass = 'text-small font-medium text-ink'
 const hintClass = 'mt-1 text-caption text-ink-soft'
 </script>

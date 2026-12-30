@@ -1,8 +1,8 @@
 # Zelm Postgraduate Room · 交付说明（HANDOFF）
 
-> 阶段：v10（已上线）+ 阶段 1–10 框架层加固（本地完成，未部署）
-> 文档版本：v3.9（阶段 10 同步：安全头/缓存/限流/清理/robots/导航单源/typecheck+smoke/canonical+sitemap/公告后台/通知未读/附件级联清理/401 弹框/后台 5 tab/导出注销）
-> 状态：v10 已上线（2026-12-25，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；阶段 1–10 仅本地验证（110 测试 / typecheck 0 / build 1.24 MB / smoke 26 PASS），未部署
+> 阶段：v10（已上线）+ 阶段 1–10 框架层加固（本地完成，未部署）+ U0–U4 深色星空换肤与昼夜循环背景（本地完成，未部署） + v2.11 暖灯书房换色（本地完成，未部署）
+> 文档版本：v4.1（U 轮同步 + v2.11：深色星空主题 token、全站换肤、昼夜循环背景、暖灯书房主题、本地全站验收）
+> 状态：v10 已上线（2026-12-25，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；阶段 1–10 与 U0–U4 仅本地验证（118 测试 / typecheck 0 / build 1.25 MB / smoke 26 PASS），未部署；v2.11 暖灯书房换色本地通过（typecheck 0 / 118 测试）、未部署
 > 相关文档：[PROJECT_BRIEF](./PROJECT_BRIEF.md) · [IA](./IA.md) · [DATABASE](./DATABASE.md) · [DESIGN_SYSTEM](./DESIGN_SYSTEM.md) · [DECISIONS](./DECISIONS.md) · [PROGRESS](./PROGRESS.md) · [ACCEPTANCE](./ACCEPTANCE.md) · [SECRETS](./SECRETS.md)
 
 ## 1. 站点是什么
@@ -171,11 +171,11 @@ New-Item -ItemType Junction -Path node_modules/wrangler -Target "$env:APPDATA\np
 | `docs/PROJECT_BRIEF.md` | v3.8 | 项目定位、目标、角色权限、功能域、约束（v10 已上线） |
 | `docs/IA.md` | v4.0 | 信息架构、路由表、数据→页面映射、页面规格、三态文案（阶段 1–10 同步） |
 | `docs/DATABASE.md` | v3.12 | 29 表结构（含 6 张遗留表标注）、迁移 0000–0014、seed 定稿（v10）、API 清单、安全约束 |
-| `docs/DESIGN_SYSTEM.md` | v2.8 | 设计 token、排版、栅格、组件与 §5.3 约束（v10） |
-| `docs/DECISIONS.md` | v1.42 | D-001~D-048 决策、P-005 已关闭、索引 |
-| `docs/PROGRESS.md` | v4.3 | v1–v10 全部收口，v10 已上线 |
-| `docs/ACCEPTANCE.md` | v3.9 | 全站验收报告（阶段 1–10 本地验收 + v10/v9 及更早历史记录） |
-| `docs/HANDOFF.md` | v3.9 | 本文：交付说明 + 部署轮记录（§7.0d v10）+ 阶段 1–10 加固说明（§7.0e） |
+| `docs/DESIGN_SYSTEM.md` | v2.11 | 设计 token、排版、栅格、组件与 §5.3 约束（暖灯书房主题 + §2.12 昼夜循环背景） |
+| `docs/DECISIONS.md` | v1.44 | D-001~D-050 决策、P-005 已关闭、索引 |
+| `docs/PROGRESS.md` | v4.5 | v1–v10 全部收口，v10 已上线；U0–U4 与 v2.11 本地完成 |
+| `docs/ACCEPTANCE.md` | v4.1 | 全站验收报告（v2.11 暖灯书房 + U0–U4 本地验收 + 阶段 1–10 本地验收 + v10/v9 及更早历史记录） |
+| `docs/HANDOFF.md` | v4.1 | 本文：交付说明 + 部署轮记录（§7.0d v10）+ 阶段 1–10 加固说明（§7.0e）+ U 轮本地状态（§7.0f）+ v2.11 本地状态（§7.0g） |
 | `docs/SECRETS.md` | v2.0 | 部署密钥 / 资源清单（值不入库，含 §15 阶段加固密钥口径） |
 | `docs/VISUAL.md` | v1.0（历史） | v1 视觉记录（参考） |
 | `README.md` | v3.9 | 仓库说明与本地使用（阶段 1–10 同步） |
@@ -285,6 +285,23 @@ New-Item -ItemType Junction -Path node_modules/wrangler -Target "$env:APPDATA\np
 - 新增/变更关键文件：`server/utils/{cleanup,attachment-cleanup,rate-limit-rules,write-route-registry}.ts`、`server/api/admin/announcements/**`、`server/api/me/{export.get,delete.post}.ts`、`server/api/notifications/unread-count.get.ts`、`queries/{account,announcements,admin,publicFeed,notifications,posts}.ts`、`composables/useNotificationUnread.ts`、`plugins/auth-expired.client.ts`、`pages/admin/announcements/index.vue`、`pages/settings/index.vue`、`layouts/default.vue`、`constants/{routes,nav,admin,social}.ts`、`nuxt.config.ts`、`tests/**`（13 文件 110 测试）。
 - 数据库：无新迁移（仍 0000–0014）、无 seed 改动；6 张遗留表（checkin_items、checkins、time_capsules、tree_holes、email_verify_codes、human_checks）已在 `docs/DATABASE.md` 标注「已建表未启用」，导出/注销不读写这 6 表。
 - 验收：`npm test` 13 文件 110 测试全绿；`npm run typecheck` exit 0；`npm run build` 1.24 MB / 397 kB gzip；`npm run smoke:http` 26/26 PASS；详见 `docs/ACCEPTANCE.md` §0「阶段 1–10 框架层加固验收结论」。
+
+## 7.0f U0–U4 深色星空换肤 + 昼夜循环背景（本地完成，未部署，2026-12-30）
+
+- 范围：U0 视觉规格确认（纯文档）→ U1 token 换肤（`assets/css/tokens.css` 第 1–9 节深色值 + `tailwind.config.ts` 变量→工具类映射）→ U2 全站语义类迁移（19 处 `text-surface`→`text-on-accent`、3 处遮罩 `bg-overlay/65`、表单 `bg-input-bg`、壳层 `border-border-glass/20`）→ U3 昼夜循环背景（新增 `utils/day-cycle.ts`、`components/DayCycleBackground.vue`、`tests/day-cycle.test.ts`，`layouts/default.vue` 挂在 `relative z-10` 内容层之前）→ U4 本地全站验收与文档回写。
+- 改动面：42 个已有文件修改 + 3 个新文件 = 45 项；`git diff --stat` 286 insertions / 201 deletions；未改迁移（仍 0000–0014）、未改 seed / API 契约 / 依赖清单、未写密钥、未 commit / push / deploy。
+- 本地验证：`npm run typecheck` exit 0；`npm test` 14 文件 118 测试全绿；`NODE_ENV=production npm run build` exit 0（Σ 1.25 MB / 400 kB gzip）；`npm run smoke:http` 26/26 PASS；预览 22 静态 + 6 动态路由 200/404 单 h1、无 hydration mismatch；对比度逐分钟峰值 `[29,33,63]` ≤ 上限 `[32,48,92]`，最低 12:13 ink 14.13 / soft 8.04 / faint 5.81 / accent 5.84；详见 `docs/ACCEPTANCE.md` §0「U 轮验收结论」。
+- 文档：DESIGN_SYSTEM v2.10、DECISIONS v1.43（D-049）、PROGRESS v4.4、ACCEPTANCE v4.0、HANDOFF v4.0、README 索引；线上文档记录未动。
+- 当前状态：本地已通过 U0–U4，**未部署**；线上仍是 v10 Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`（回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）。
+- 下一步（独立部署轮，待用户明确指示后执行）：覆盖部署到既有 Worker `zelm-postgraduate-study-room`（域名 luminae.dpdns.org）；令牌只经环境变量注入、零落盘；部署前先核对远程迁移（`wrangler d1 migrations list DB --remote`，应无待应用）；部署后复验核心路由、无 hydration、对比度观感与回滚点。
+
+## 7.0g v2.11 暖灯书房换色（本地，未部署，2026-12-30）
+
+- **主题**：暖灯书房（夜自习室）深色主题——深胡桃木底 paper 14 12 10 / surface 26 23 20 / ink 245 238 224 / accent 224 170 90；配色改动只在 `assets/css/tokens.css` 与 `utils/day-cycle.ts` 两处（另同步 `tests/day-cycle.test.ts` 的断言常量）；不改布局、组件结构、API、迁移（仍 0000–0014）、seed 与依赖；未 commit / push / deploy。
+- **改色注意事项**：`--color-on-cta` 与 `--color-on-accent` 都为深色 24 18 10（琥珀底上白字对比度不达标，深字 8.91；danger 上深字 6.42）；改色后必须同步 `tests/day-cycle.test.ts` 的 INK / INK_SOFT / INK_FAINT / ACCENT 与 MAX_R（[62, 52, 36]），并重跑 typecheck / test / build / smoke。
+- **实测**：静态对比度 ink/paper 16.91、ink-soft/paper 11.09、ink-faint/paper 7.13、accent/paper 9.36、on-accent/accent 8.91、on-accent/danger 6.42、border-strong/paper 3.67、accent/surface-muted 7.65；昼夜 1440 点峰值 [55, 40, 27] ≤ 上限 [62, 52, 36]，最低 15:22：ink 12.28 / ink-soft 8.06 / ink-faint 5.18 / accent 6.80。`npm run typecheck` exit 0；`npm test` 14 文件 118 测试全绿；`NODE_ENV=production npm run build` exit 0（Σ 1.25 MB / 400 kB gzip）；`npm run smoke:http` 26/26 PASS。
+- **文档**：DESIGN_SYSTEM v2.11、DECISIONS v1.44（D-050）、PROGRESS v4.5、ACCEPTANCE v4.1、HANDOFF v4.1、README 索引。
+- **线上状态与下一步**：线上仍 v10（Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`），回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`，暖灯书房未部署；部署另开一轮，先 `wrangler d1 migrations list DB --remote` 核对远程迁移再覆盖部署，令牌只经环境变量注入、零落盘。
 
 ## 8. 交接备忘（不可破坏的约束）
 

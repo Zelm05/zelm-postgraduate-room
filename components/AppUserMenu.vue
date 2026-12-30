@@ -47,7 +47,7 @@ async function logout() {
     v-if="!user"
     type="button"
     @click="openAuthDialog('login')"
-    class="inline-flex min-h-touch items-center rounded-pill bg-accent px-4 text-small font-medium text-surface transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:shadow-focus"
+    class="inline-flex min-h-touch items-center rounded-pill bg-accent px-4 text-small font-medium text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:shadow-focus"
   >
     登录
   </button>
@@ -59,7 +59,7 @@ async function logout() {
       aria-haspopup="true"
       :aria-expanded="open"
       aria-controls="user-menu-panel"
-      class="inline-flex min-h-touch items-center gap-2 rounded-pill border border-border bg-surface pl-1 pr-2 text-small font-medium text-ink transition-colors hover:bg-accent-soft focus-visible:outline-none focus-visible:shadow-focus lg:pr-3"
+      class="inline-flex min-h-touch items-center gap-2 rounded-pill border border-border-glass/20 bg-surface pl-1 pr-2 text-small font-medium text-ink transition-colors hover:bg-accent-soft focus-visible:outline-none focus-visible:shadow-focus lg:pr-3"
       @click="open = !open"
       @keydown.esc.stop="close(true)"
     >
@@ -72,7 +72,7 @@ async function logout() {
       v-if="open"
       id="user-menu-panel"
       aria-label="用户菜单"
-      class="absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-border bg-surface p-2 text-small shadow-lg"
+      class="absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-border-glass/20 bg-surface/95 p-2 text-small shadow-lg backdrop-blur-sm"
     >
       <li v-for="item in menuItems" :key="item.key">
         <AppSmartLink

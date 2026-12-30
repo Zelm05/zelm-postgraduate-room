@@ -52,7 +52,7 @@ useHead({ title: computed(() => '周计划 · 工具 · ' + BRAND_NAME) })
               v-model="newWeekItem[day.day]"
               type="text"
               :aria-label="day.day + ' 计划'"
-              class="min-w-0 flex-1 rounded-md border border-border bg-surface px-2 py-1 text-small text-ink"
+              class="min-w-0 flex-1 rounded-md border border-border-strong bg-input-bg px-2 py-1 text-small text-ink"
               placeholder="添加计划"
             >
             <BaseButton variant="secondary" size="sm" type="submit">添加</BaseButton>

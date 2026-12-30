@@ -33,7 +33,7 @@ useHead({ title: computed(() => '待办 · 工具 · ' + BRAND_NAME) })
       <form class="flex flex-wrap items-end gap-2" @submit.prevent="add">
         <label class="flex-1 text-small text-ink-soft">
           新待办
-          <input v-model="newTodo" type="text" class="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2 text-body text-ink" placeholder="例如：数学二轮第三章">
+          <input v-model="newTodo" type="text" class="mt-1 w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink" placeholder="例如：数学二轮第三章">
         </label>
         <BaseButton variant="primary" size="sm" type="submit">添加</BaseButton>
       </form>

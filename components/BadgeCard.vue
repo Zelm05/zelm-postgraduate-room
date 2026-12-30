@@ -35,7 +35,7 @@ const conditionText = computed(() => {
 
     <div class="mt-auto flex flex-wrap items-center gap-2 border-t pt-3" :class="badge.earned ? 'border-accent' : 'border-border'">
       <template v-if="badge.earned">
-        <span class="inline-flex items-center gap-1 rounded-pill bg-accent px-2 py-1 text-caption font-medium text-surface">
+        <span class="inline-flex items-center gap-1 rounded-pill bg-accent px-2 py-1 text-caption font-medium text-on-accent">
           <BaseIcon name="award" size="sm" />
           已获得
         </span>

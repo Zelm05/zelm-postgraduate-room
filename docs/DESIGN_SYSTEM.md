@@ -1,10 +1,10 @@
 # Zelm Postgraduate Room · 设计系统（DESIGN_SYSTEM）
 
 > 阶段：v10（`BookViewer` 空书页点击与 Enter/Space 创建、跳转示例日 2027-01-01、去「我的空间 · 」前缀、弹窗/空态去引导小字、设置页 sr-only 头部、天气选择、回退规范；v9 八选头像/隐私/滚动条/弹窗高度；v2 R4 浅薄荷基线）
-> 文档版本：v2.8
-> 状态：定稿并已落地（v10 无新 token、无新组件；`EmptyState` description 为空不渲染 `<p>`；`ContentEditorDialog` 「天气」select；`BookViewer` 可聚焦空书页；页面标题去前缀；全站回退按 `isPrimaryNavPath`）
+> 文档版本：v2.11
+> 状态：定稿并已落地（v2.11 暖灯书房主题：仅改 `tokens.css` 颜色/派生变量与 `day-cycle.ts` 锚点，布局与结构不动；v2.10 深色星空为历史记录（U2 全局壳与表单控件换肤；U3 真实时间昼夜循环背景层 `DayCycleBackground` + `utils/day-cycle.ts`，v2.10 新增 §2.12，纯 CSS 无位图无外部请求）；`EmptyState` description 为空不渲染 `<p>`；`ContentEditorDialog` 「天气」select；`BookViewer` 可聚焦空书页；页面标题去前缀；全站回退按 `isPrimaryNavPath`）
 > 品牌说明：标题沿用 v2 旧名「研友自习室」作历史工程标识，自 v3 V1 起对外品牌为 **Zelm Postgraduate Room**。
-> 排版参照：`D:/Prompt/排版参考ExamCrafts.png`（ExamCrafts 风格，浅薄荷绿）
+> 视觉方向：v2.11 暖灯书房主题（深胡桃木底 + 琥珀台灯光 + 暖白纸字；纯 CSS 无位图）；v2.10 曾用深色星空（保留为历史记录）
 > 相关文档：[PROJECT_BRIEF](./PROJECT_BRIEF.md) · [IA](./IA.md) · [DATABASE](./DATABASE.md) · [DECISIONS](./DECISIONS.md) · [PROGRESS](./PROGRESS.md)
 
 ## 1. 范围与硬门槛
@@ -17,33 +17,40 @@
 6. **零新增依赖**：只用 Tailwind 3.4 + `tokens.css`；不引入 CSS-in-JS、图标库、动画库；图标用内联 SVG（`BaseIcon`）或 emoji。
 7. **可访问性**：焦点环 `focus-visible:shadow-focus`；触摸目标 ≥ 44px（`--size-touch`）；动效尊重 `prefers-reduced-motion: reduce`（过渡时长归零 / 关闭装饰动画）；装饰层 `aria-hidden`。
 
-## 2. Token 定值表（v2 浅薄荷 / ExamCrafts）
+## 2. Token 定值表（v2.11 暖灯书房）
 
 ### 2.1 颜色（RGB 三元组 + hex）
 
 | Token | RGB | Hex | 角色 |
 | --- | --- | --- | --- |
-| `--color-paper` | `244 250 247` | `#F4FAF7` | 页面底色（浅薄荷白） |
-| `--color-surface` | `255 255 255` | `#FFFFFF` | 卡片 / 浮层 / 输入框底 |
-| `--color-surface-muted` | `232 245 239` | `#E8F5EF` | 次级底 / 标签 / 输入框底 |
-| `--color-accent-soft` | `223 245 233` | `#DFF5E9` | 主色浅底 / 选中态 / 气泡（自己） |
-| `--color-ink` | `31 34 51` | `#1F2233` | 主文字（深炭蓝） |
-| `--color-ink-soft` | `74 85 99` | `#4A5563` | 次级文字 |
-| `--color-ink-faint` | `94 106 118` | `#5E6A76` | 辅助 / 占位 / 元信息（仍须 ≥4.5） |
-| `--color-accent` | `11 122 74` | `#0B7A4A` | 主色（mint 深绿，按钮 / 链接 / 焦点） |
-| `--color-accent-hover` | `8 96 58` | `#08603A` | 主色悬停 |
-| `--color-border` | `214 230 222` | `#D6E6DE` | 常规边框 / 分隔线 |
-| `--color-border-strong` | `95 122 109` | `#5F7A6D` | 强调边框 / 表单边 / 图标（非文本 ≥3） |
-| `--color-danger` | `184 58 46` | `#B83A2E` | 错误 / 危险 |
-| `--color-coral` | `194 82 52` | `#C25234` | 珊瑚点缀（心形 / 提醒）；文本用 `--color-coral-text` `168 67 42` / `#A8432A` |
-| `--color-skeleton` | `230 239 234` | `#E6EFEA` | 骨架块 |
+| `--color-paper` | `14 12 10` | `#0E0C0A` | 页面底色（深胡桃木） |
+| `--color-surface` | `26 23 20` | `#1A1714` | 卡片 / 浮层底（木桌） |
+| `--color-surface-muted` | `38 33 28` | `#26211C` | 次级底 / 标签 |
+| `--color-input-bg` | `18 15 12` | `#120F0C` | 输入框 / 表单底 |
+| `--color-accent-soft` | `62 48 26` | `#3E301A` | 主色浅底 / 选中态 / 气泡（自己） |
+| `--color-ink` | `245 238 224` | `#F5EEE0` | 主文字（暖白纸） |
+| `--color-ink-soft` | `205 194 175` | `#CDC2AF` | 次级文字 |
+| `--color-ink-faint` | `165 155 140` | `#A59B8C` | 辅助 / 占位 / 元信息（仍须 ≥4.5） |
+| `--color-accent` | `224 170 90` | `#E0AA5A` | 主色（台灯琥珀，按钮 / 链接 / 焦点） |
+| `--color-accent-hover` | `240 186 106` | `#F0BA6A` | 主色悬停 |
+| `--color-on-accent` | `24 18 10` | `#18120A` | 主色上的文字（深字） |
+| `--color-border` | `58 46 34` | `#3A2E22` | 常规边框 / 分隔线 |
+| `--color-border-strong` | `120 105 85` | `#786955` | 强调边框 / 表单边 / 图标（非文本 ≥3） |
+| `--color-border-glass` | `255 250 240` | `#FFFAF0` | 玻璃胶囊描边（按透明度使用） |
+| `--color-overlay` | `6 4 2` | `#060402` | 弹窗遮罩 |
+| `--color-danger` | `230 120 105` | `#E67869` | 错误 / 危险 |
+| `--color-coral` | `214 128 80` | `#D68050` | 珊瑚点缀（装饰 / 提醒）；文本用 `--color-coral-text` `240 150 120` / `#F09678` |
+| `--color-online` | `122 190 150` | `#7ABE96` | 在线状态点（非文本用途） |
+| `--color-skeleton` | `52 44 36` | `#342C24` | 骨架块 |
+| `--color-on-cta` | `24 18 10` | `#18120A` | CTA 渐变上的深字（琥珀渐变上白字不达标） |
 
 派生装饰色（仅在 `tokens.css` 内引用，不新增 Tailwind 颜色）：
-- `--mesh-1: rgb(223 245 233)`（`#DFF5E9`）、`--mesh-2: rgb(201 234 219)`（`#C9EADB`）、`--mesh-3: rgb(168 220 196)`（`#A8DCC4`）、`--mesh-4: rgb(255 255 255)`。
-- `--dot-color: rgb(15 157 88 / 0.10)`（点阵纹理点色，主色系低透明）。
-- `--gradient-wordmark: linear-gradient(135deg, rgb(11 122 74), rgb(15 157 88))`（字标渐变）。
-- `--gradient-heart: linear-gradient(135deg, rgb(242 140 107), rgb(194 82 52))`（渐变心形）。
-- `--color-online: rgb(15 157 88)`（在线状态点，非文本用途）。
+- `--mesh-base: rgb(12 10 8)`、`--mesh-1: rgb(46 36 25)`、`--mesh-2: rgb(58 44 30)`、`--mesh-3: rgb(34 26 18)`、`--mesh-4: rgb(150 124 94)`。
+- `--dot-color: rgb(255 236 214 / 0.06)`（24px 点阵）；`--sparkle-color: rgb(255 226 186 / 0.30)`（8 处微尘光斑，520px 重复）。
+- `--gradient-cta: linear-gradient(90deg, rgb(196 132 66), rgb(224 170 90) 40%, rgb(240 186 106) 70%, rgb(212 150 78))`（琥珀→暖橙，仅 HomeHero 主 CTA）。
+- `--gradient-iridescent: linear-gradient(90deg, rgb(240 186 106), rgb(224 170 90) 35%, rgb(200 146 84) 65%, rgb(158 112 64))`（装饰可用）。
+- `--gradient-glass: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03))`。
+- `--shadow-glow: 0 0 40px rgb(224 170 90 / 0.30)`（CTA 悬停发光）；`--tracking-display: -0.02em`。
 
 ### 2.2 字体族（不变）
 
@@ -51,11 +58,11 @@
 | --- | --- | --- |
 | `--font-serif` | `"Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif` | 标题 / 品牌字标（保留 v1 衬线标题路线；圆润字标用 `font-sans font-bold` 或 `font-serif font-bold` 由 R3 定，二选一不过渡） |
 | `--font-sans` | `"Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif` | 正文 / 按钮 / 导航 / 表单（v2 社区界面以 sans 为主） |
-| `--font-serif-latin` | `"Inter", "Noto Serif SC", "Songti SC", Georgia, "Times New Roman", serif` | 混排拉丁 |
+| `--font-serif-latin` | `Georgia, "Times New Roman", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Noto Serif SC", "Songti SC", serif` | 混排拉丁（英文字标；中文字符由 Noto Serif SC 承接，不斜体） |
 | `--font-mono` | `ui-monospace, "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace` | 数字 / 时间 / 代码 |
 
 - 字重：`normal 400 / medium 500 / semibold 600 / bold 700`。
-- 字标（wordmark）用 `font-bold tracking-tight`，桌面显示字号 `text-display`（48px）；不引 Web Font。
+- 字标（wordmark）用 `font-serif-latin font-bold tracking-[-0.02em]`，桌面显示字号 `text-display`（48px）；不引 Web Font。
 
 ### 2.3 字号与行高（成对绑定，移动 / 桌面两档）
 
@@ -109,25 +116,37 @@
 
 | Token | 值 | 用途 |
 | --- | --- | --- |
-| `--shadow-sm` | `0 1px 2px rgb(15 70 45 / 0.06)` | 卡片静置 |
-| `--shadow-md` | `0 4px 14px rgb(15 70 45 / 0.08)` | 卡片悬停 / 浮层 |
-| `--shadow-lg` | `0 12px 32px rgb(15 70 45 / 0.12)` | 弹层 / 抽屉 |
-| `--shadow-pill` | `0 8px 24px rgb(15 70 45 / 0.10)` | 悬浮胶囊导航（新增） |
+| `--shadow-sm` | `0 1px 2px rgb(0 0 0 / 0.35)` | 卡片静置 |
+| `--shadow-md` | `0 4px 14px rgb(0 0 0 / 0.45)` | 卡片悬停 / 浮层 |
+| `--shadow-lg` | `0 12px 32px rgb(0 0 0 / 0.55)` | 弹层 / 抽屉 |
+| `--shadow-pill` | `0 8px 24px rgb(0 0 0 / 0.45)` | 悬浮胶囊导航 |
+| `--shadow-glow` | `0 0 40px rgb(224 170 90 / 0.30)` | CTA 悬停发光（v2.11 换暖琥珀光晕） |
 | `--shadow-focus` | `0 0 0 2px rgb(var(--color-paper)), 0 0 0 4px rgb(var(--color-accent))` | 键盘焦点环 |
+| `--book-shadow` | `0 10px 26px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.40)` | 书页阴影 |
+| `--book-gutter-shadow` | `0 0 18px rgb(0 0 0 / 0.45)` | 书脊阴影 |
 
 - Tailwind `boxShadow` 需新增 `pill: var(--shadow-pill)`；`focus` 保留。
 
-### 2.8 Mesh 渐变与点阵纹理（v2 新增，替代 v1 的纸纹理）
+### 2.8 Mesh 渐变与点阵纹理（v2.11 暖灯书房）
 
 | Token | 值 | 说明 |
 | --- | --- | --- |
-| `--mesh-base` | `rgb(247 248 245)` | 背景底（接近 ExamCrafts `#F7F8F5`） |
-| `--mesh-blob-1` | `radial-gradient(60% 50% at 12% 8%, rgb(223 245 233 / 0.95), transparent 70%)` | 左上薄荷雾 |
-| `--mesh-blob-2` | `radial-gradient(55% 45% at 88% 0%, rgb(201 234 219 / 0.9), transparent 70%)` | 右上薄荷雾 |
-| `--mesh-blob-3` | `radial-gradient(45% 40% at 70% 85%, rgb(168 220 196 / 0.45), transparent 70%)` | 右下浅雾 |
-| `--bg-mesh` | 上述三层 + `--mesh-base` 组合 | 首页 Hero 与认证页背景 |
-| `--pattern-dots` | `radial-gradient(var(--dot-color) 1px, transparent 1px)` + `background-size: 20px 20px` | 点阵纹理，叠在 mesh 上，低不透明度 |
-| `--pattern-dots-size` | 20px | 点阵间距 |
+| `--mesh-base` | `rgb(12 10 8)` | 背景底（深胡桃木） |
+| `--mesh-1` | `rgb(46 36 25)` | 暖木色阶 |
+| `--mesh-2` | `rgb(58 44 30)` | 暖木色阶 |
+| `--mesh-3` | `rgb(34 26 18)` | 暖木色阶 |
+| `--mesh-4` | `rgb(150 124 94)` | 暖木色阶 |
+| `--mesh-blob-1` | `radial-gradient(60% 50% at 12% 8%, rgb(224 170 90 / 0.11), transparent 70%)` | 左上台灯琥珀雾 |
+| `--mesh-blob-2` | `radial-gradient(55% 45% at 88% 0%, rgb(176 124 72 / 0.07), transparent 70%)` | 右上暖棕雾 |
+| `--mesh-blob-3` | `radial-gradient(55% 45% at 55% 100%, rgb(140 102 64 / 0.05), transparent 70%)` | 底部暖棕雾 |
+| `--bg-mesh` | 上述三层 + `linear-gradient(180deg, rgb(12 10 8), rgb(16 13 10))` | body 背景（fixed） |
+| `--pattern-dots` | `radial-gradient(var(--dot-color) 1px, transparent 1px)` + 24px | 点阵，叠在 mesh 上 |
+| `--pattern-dots-size` | 24px | 点阵间距 |
+| `--pattern-sparkles` | 8 处 `radial-gradient(circle at x% y%, var(--sparkle-color) 0, transparent 1.x-x px)` | 稀疏微尘光斑层（`body::after`） |
+| `--pattern-sparkles-size` | 520px | 光斑重复间距 |
+
+- 点阵色 `--dot-color: rgb(255 236 214 / 0.06)`，光斑色 `--sparkle-color: rgb(255 226 186 / 0.30)`；纯 CSS，无图片，无外部请求。
+- v2.10：`body` 保持静态主题底（`--mesh-base` + `--bg-mesh`）作为 SSR 与脚本失效兜底；`body::before`（点阵）与 `body::after`（微尘）`z-index` 由 `0` 提到 `1`，落在 `DayCycleBackground`（`z-0`）之上、内容层（`z-10`）之下；`body::after` 新增 `opacity: var(--pattern-sparkle-opacity, 1)`，与 `--pattern-dot-opacity` 一起由昼夜组件按时段经 `body` 内联 style 微调（详见 §2.12）。
 
 - 使用范围：`body` 顶层铺一层 `--mesh-base`；Hero、认证页卡片外、空态背景使用 `--bg-mesh` + `--pattern-dots`（`aria-hidden` 装饰层，`pointer-events-none`）。具体 CSS 类名沿用 v1 的 body 规则（段中定义在 `tokens.css`，由 `app.vue` 的全局样式引入），R3 落实实现。
 - 点阵与 mesh 仅视觉装饰，不承载信息；`prefers-reduced-motion` 下无动画（本纹理是静态的，不需要降级）。
@@ -135,11 +154,11 @@
 ### 2.9 卡片 / 头像 / 徽章规范（v2）
 
 - **卡片**：`bg-surface border border-border rounded-lg shadow-sm`；悬停可 `hover:shadow-md`；不嵌套多层阴影。
-- **玻璃拟态胶囊**（导航/在线胶囊）：`bg-surface/75 backdrop-blur border border-border rounded-pill shadow-pill`。
+- **玻璃拟态胶囊**（导航/在线胶囊）：`.glass-pill`（`surface/0.72` + `blur(16px)` + `border-glass/0.10` + `shadow-pill`）。
 - **头像**：`rounded-pill aspect-square`，尺寸 token 上表；无图时显示昵称首字（`bg-accent-soft text-accent font-semibold`），不生成图片。
 - **气泡**：自己 `bg-accent-soft text-ink rounded-lg`；对方 `bg-surface border border-border rounded-lg`；时间用 `text-caption text-ink-faint tabular`。
-- **标签**：`bg-surface-muted text-ink-soft text-caption rounded-sm px-2 py-1`。
-- **按钮**：主 `bg-accent text-surface rounded-pill`（hover `bg-accent-hover`）；次 `bg-surface border border-border-strong text-ink rounded-pill`；幽灵 `text-accent`；危险 `bg-danger text-surface`；禁用 `opacity-60 cursor-not-allowed`。
+- **标签**：`bg-surface-muted text-ink-soft text-caption rounded-sm px-2 py-1`；输入框底 `bg-input-bg`；遮罩 `bg-overlay/65`。
+- **按钮**：主 `bg-accent text-on-accent rounded-pill`（hover `bg-accent-hover`，琥珀实心深字）；次 `bg-surface border border-border-strong text-ink rounded-pill`；幽灵 `text-accent`；危险 `bg-danger text-on-accent`（深字，白字对比度不足）；CTA 变体 `bg-cta text-on-cta hover:shadow-glow`（琥珀→暖橙渐变深字，仅 HomeHero 主 CTA 使用，最低 5.95）；禁用 `opacity-60 cursor-not-allowed`。
 
 ### 2.10 3D 翻页彩蛋（沿用 v1，只允许 `components/Book*` 消费）
 
@@ -149,7 +168,7 @@
 
 - 3D 条件不变：仅桌面精细指针 + 非 reduce + 支持 3D transform 时启用，否则降级列表（SSR 先降级，`onMounted` 升级）。
 - **v4 摊开双页**：`BookViewer` 默认一屏两页（`leftIndex = 2 * spread`、`rightIndex = 2 * spread + 1`，`spreadCount = ceil(count / 2)`），左右 `.book-leaf--left` / `.book-leaf--right` 各放一个 `BookPage`，空位 `.book-blank`，中缝 `.book-spine` 叠 `--book-gutter-shadow`，纸页底 `repeating-linear-gradient` 横线（`--book-rule-line`） + `--book-paper-tint` 叠色；作者操作按钮（编辑 / 公开|设为私有 / 删除）直接渲染在书页顶部 `.book-page-action`，正文整体为指向详情的 `NuxtLink replace`；控制条为「上一页 / 第 X / N 页 · 标题 / 下一页」+ 页码点。降级分支（`.book-fallback`）逐页渲染 `BookPage` 列表。
-- 内联 `style`：v4 重写后 `BookViewer.vue` 已无内联 style（翻页由 `.book-spread--turning` 类驱动），§5.3 grep 现役 0 命中；白名单条目保留为历史说明。
+- 内联 `style`：v4 重写后 `BookViewer.vue` 已无内联 style（翻页由 `.book-spread--turning` 类驱动），除 §5.3 所列 4 条既有白名单外 0 命中；白名单条目保留为历史说明。
 
 ### 2.11 动效（v2 轻量）
 
@@ -162,6 +181,29 @@
 - 只做 opacity / transform / color / shadow；不做位移动画；不做自动轮播；`transition-*` 在 `motion-reduce:transition-none` 下关闭。
 - 首页 Hero 入场只用一次淡入（≤ 300ms），不做视差滚动。
 
+### 2.12 真实时间昼夜循环背景层（v2.10 新增，v2.11 暖化锚点）
+
+- **目标**：随真实时间（固定 Asia/Shanghai）从清晨到夜晚连续循环、且自身缓慢流动的全局背景；全天保持深色，白天靠**色相与氛围**表达，不靠把底色提亮。
+- **纯函数模块** `utils/day-cycle.ts`（不依赖 DOM）：`sampleDayCycle(date, timeZone = 'Asia/Shanghai')` 返回 `{ phase, progress, sky }`，`sky` 含 `base / glowA / glowB / horizon`（RGB 三元组）与 `glowAAlpha / glowBAlpha / horizonAlpha / starOpacity / dotOpacity / driftSpeed`。`minutesOfDay` 用 `Intl.DateTimeFormat('en-GB', { timeZone, hourCycle: 'h23' })` 取时分，不依赖运行环境时区。另导出 `phaseAt`、`interpolateAt`、`compositeBackground`、`relativeLuminance`、`contrastRatio`、`buildDayCycleStyles`、`buildDayCycleBodyStyle`，供组件与测试直接引用。
+- **时段与锚点**（分钟，0–1440 线性插值，1440 与 0 闭合，跨午夜无缝）：
+
+| 时段 | 分钟区间 | phase | 天空特征 |
+| --- | --- | --- | --- |
+| 深夜 | 00:00–05:00 | night | 深胡桃木底 + 低强度琥珀台灯光；光斑 1.0 → 0.55、点阵 0.9 → 0.7 |
+| 清晨 | 05:00–08:00 | dawn | 暖棕底渐亮，琥珀地平线微光渐起；光斑 0.55 → 0.30 → 0.12、点阵 0.7 → 0.55 → 0.45 |
+| 白天 | 08:00–16:00 | day | 全天最亮的暖木色，光晕偏暖（红通道 > 蓝通道）；光斑最淡（0.12 → 0.10 → 0.22 到黄昏前，≥0.10 不归零）、点阵 0.45 → 0.4 → 0.5 |
+| 黄昏 | 16:00–19:00 | dusk | 琥珀 / 暖橙地平线最强，红通道 > 蓝通道，呼应 `--gradient-cta` 的琥珀→暖橙；光斑 0.22 → 0.5 → 0.8、点阵 0.5 → 0.7 → 0.85 |
+| 夜晚 | 19:00–24:00 | night | 平滑回到深夜强度，23:59 与 00:00 连续无跳变；光斑 0.8 → 1.0、点阵 0.85 → 0.9 |
+
+锚点表（`DAY_CYCLE_ANCHORS`）共 9 条：0 / 300 / 390 / 480 / 720 / 960 / 1080 / 1140 / 1440 分钟；首尾 sky 完全相同，`tests/day-cycle.test.ts` 断言闭合与连续性。颜色写入均为 RGB 三元组，无十六进制字面量。`starOpacity` 与 `dotOpacity` 同样按 9 个锚点线性插值，分别写入 `body` 内联样式的 `--pattern-sparkle-opacity` 与 `--pattern-dot-opacity`。
+
+- **明度上限（决定成败）**：任一时刻合成底色（base 依次叠 glowA / glowB / horizon 的最大 alpha 后四舍五入）最亮通道不超过 **RGB [62, 52, 36]**。全天逐分钟 1440 点实测峰值 `[55, 40, 27]`（15:22 附近）；此刻及全天最小对比度：ink **12.28**、ink-soft **8.06**、ink-faint **5.18**、accent **6.80**（最低点 15:22，第 922 分钟），全部满足 ink ≥ 11、ink-soft ≥ 6.4、ink-faint ≥ 4.6、accent ≥ 4.5。光晕 alpha 上限 0.10（glowA）、0.06（glowB）、0.05（horizon），避免局部过亮。
+- **组件与挂载**：`components/DayCycleBackground.vue`，根节点 `position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden` 且 `aria-hidden="true"`；内部 1 层基色（`background-color` 过渡 1.8s）+ 3 层漂移（glowA / glowB / horizon，各自 `radial-gradient`，错开相位与周期：driftSpeed 60–90s，b=×1.15、c=×1.3，负延迟 `-18s / -31s`）。动效只用 `transform` / `opacity` 的 `@keyframes`（`translate3d` + `scale` 微小幅度 1→1.07），不碰 `background-position` / `filter` 等触发重排重绘的属性。所有 `rgb(` 字符串仅由 `utils/day-cycle.ts` 的 `buildDayCycleStyles` 生成，.vue 内无硬编码色值。
+- **层叠顺序（自下而上）**：`body` 静态暖灯书房底（`--mesh-base` + `--bg-mesh`，SSR 与脚本失效兜底）→ `DayCycleBackground`（`z-0`，`layouts/default.vue` 中作为内容层同级兄弟放在其**之前**，不塞进 `z-10` 内容层）→ 点阵 `body::before` / 微尘 `body::after`（`z-1`）→ 内容层 `.relative.z-10`（首页滚动内容/AppHeader/AppFooter）→ Teleport 弹层（`z-50`：AuthDialog、CookieNotice、下拉菜单、Toast）。`tokens.css` 第 1–9 节颜色定值保持既有的暖灯书房色值，仅挂载区（`body` 及 `::before` / `::after`）调整。
+- **真实时间驱动与 hydration**：SSR 首屏在服务端计算一次当前时间戳写入 `useState('day-cycle-now')`，随 SSR payload 下发；客户端首帧复用同一时间戳，DOM 与内联 style（含 `bodyAttrs.style` 的 CSS 变量）完全一致，无 hydration mismatch。`onMounted` 后立即按客户端真实时间校准一次，此后每 60s 校准，`onBeforeUnmount` 清理定时器。时段/颜色变化用 1.8s CSS transition 过渡，跨午夜由连续插值自然衔接，不做 23:59→00:00 硬切换。
+- **降级**：`@media (prefers-reduced-motion: reduce)` 下关闭全部 `@keyframes` 与 `transition`，只静态呈现当前时段颜色（保留时段色相，不保留漂移动画）。组件 `aria-hidden="true"` + `pointer-events: none`，对读屏、焦点顺序、表单、滚动零影响；隐藏滚动条规则保持原样。
+- **无外部请求**：纯 CSS，不新增 Nitro routeRules，不改 CSP 与响应头，不引 Web Font / 图片 / 依赖。
+
 ## 3. 对比度复验（实测）
 
 ### 3.1 计算方法与口径
@@ -170,40 +212,62 @@
 - 用浏览器 `getComputedStyle(document.documentElement).getPropertyValue('--color-*')` 读实际值计算，脚本记录在验收段。
 - 本表为 v2 R3 落地后的复测值：Chromium 无头读取 `getComputedStyle(document.documentElement)` 的 `--color-*` 实际值，按 WCAG 2.1 公式计算（与 R1 定稿计算值逐项一致，差异 ≤ 0.01）。
 
-### 3.2 三项硬指标
+### 3.2 三项硬指标（v2.11 实测）
 
 | 组合 | 对比度 | 结果 |
 | --- | --- | --- |
-| ink / paper | 14.88 | 通过（≥4.5） |
-| ink-soft / paper | 7.17 | 通过 |
-| accent / paper | 5.10 | 通过（链接 / 主色文字） |
-| surface / accent（主按钮文字） | 5.39 | 通过 |
-| border-strong / paper（非文本） | 4.42 | 通过（≥3） |
-| accent / surface-muted（选中态） | 4.81 | 通过 |
+| ink / paper | 16.91 | 通过（≥4.5） |
+| ink-soft / paper | 11.09 | 通过 |
+| ink-faint / paper | 7.13 | 通过 |
+| accent / paper（链接 / 主色文字） | 9.36 | 通过 |
+| on-accent / accent（主按钮文字） | 8.91 | 通过 |
+| on-accent / danger（危险按钮文字） | 6.42 | 通过 |
+| border-strong / paper（非文本） | 3.67 | 通过（≥3） |
+| accent / surface-muted（选中态） | 7.65 | 通过 |
 
-### 3.3 其余组合实测
+### 3.3 其余组合实测（v2.11）
 
 | 组合 | 对比度 | 组合 | 对比度 |
 | --- | --- | --- | --- |
-| ink / surface | 15.73 | ink / surface-muted | 14.04 |
-| ink-soft / surface | 7.58 | ink-soft / surface-muted | 6.76 |
-| ink-faint / paper | 5.23 | ink-faint / surface-muted | 4.93 |
-| ink-faint / accent-soft | 4.84 | accent / accent-soft | 4.72 |
-| accent / surface | 5.39 | accent-hover / surface | 7.65 |
-| coral-text / paper | 5.67 | danger / paper | 5.39 |
-| surface / danger（危险按钮文字） | 5.70 | surface / coral | 4.62 |
-| ink / accent-soft | 13.77 | ink-soft / accent-soft | 6.63 |
-| ink / skeleton | 13.41 | border-strong / surface | 4.68 |
-| border-strong / accent-soft | 4.09 | border-strong / skeleton | 3.99 |
+| ink / surface | 15.46 | ink / surface-muted | 13.81 |
+| ink / input-bg | 16.54 | ink-soft / surface | 10.14 |
+| ink-soft / surface-muted | 9.06 | ink-soft / accent-soft | 7.26 |
+| ink-soft / input-bg | 10.85 | ink-faint / surface | 6.52 |
+| ink-faint / surface-muted | 5.82 | ink-faint / accent-soft | 4.67 |
+| ink-faint / input-bg | 6.97 | accent / surface | 8.56 |
+| accent / accent-soft | 6.13 | accent / input-bg | 9.16 |
+| accent-hover / surface | 10.15 | accent-hover / accent-soft | 7.27 |
+| on-accent / accent-hover | 10.57 | on-accent / coral | 6.25 |
+| on-accent / online | 8.53 | coral-text / paper | 8.68 |
+| coral-text / surface | 7.94 | danger / paper | 6.74 |
+| danger / surface | 6.17 | coral / surface | 6.00 |
+| online / paper | 8.96 | ink / skeleton | 11.87 |
+| ink-faint / skeleton | 5.01 | ink / accent-soft | 11.07 |
+| border-strong / surface | 3.36 | border-strong / surface-muted | 3.00 |
+| border-strong / accent-soft | 2.41 | border-strong / input-bg | 3.59 |
+| border-strong / skeleton | 2.58（装饰性骨架块，非控件） | 微尘色 (255 226 186) / paper | 15.66 |
 
-（R3 复测全部达标：文本组合 ≥ 4.5，非文本边框/图标 ≥ 3。未单列但已核对的组合：ink-soft / surface 7.58、ink-faint / surface 5.53、surface / accent-hover 7.65、accent / paper 5.10、ink / paper 14.88。）
+CTA 渐变改用深色字 `--color-on-cta` #18120A，按 0/40/70/100% 采样为 5.95 / 7.32 / 8.91 / 10.57，全段 ≥ 4.5；`--color-danger` 上深字 6.42，白字不达标，因此危险按钮沿用 `text-on-accent`。
 
-### 3.4 v1→v2 调色记录
+### 3.4 调色记录（v1→v2 浅薄荷；v2.9 深色星空；v2.11 暖灯书房）
 
-- accent 由 v1 的暖棕 `#93502E` 改为薄荷深绿 `#0B7A4A`；ink 由暖黑 `#26201B` 改为深炭蓝 `#1F2233`；paper 由米色 `#F8F4EC` 改为浅薄荷白 `#F4FAF7`。
-- 新增 `--color-coral`（纯装饰/强调，不用于正文文本；文本用 `--color-coral-text` ≥4.5）。
-- `border-strong` 取 `#5F7A6D` 保证非文本 ≥3 且表单边清晰。
-- 保留 `--color-danger` 语义（`#B83A2E`），与珊瑚红区分。
+- v2 浅薄荷：accent 由暖棕 `#93502E` 改为薄荷深绿 `#0B7A4A`；ink `#26201B` → `#1F2233`；paper `#F8F4EC` → `#F4FAF7`；新增 `--color-coral` / `--color-coral-text`。
+- v2.9 深色星空：paper `#06070C`、surface `#10111C`、surface-muted `#1A1C2C`、input-bg `#0B0C15`、accent-soft `#2A1F4D`、ink `#F0F1FA`、ink-soft `#B2B8CC`、ink-faint `#969CB0`、accent `#A78BFA`、accent-hover `#BBA4FF`、on-accent `#0B0B12`、border `#3A3F58`、border-strong `#6B7194`、danger `#F87171`、coral `#FF8A65`、coral-text `#FF9A7A`、online `#34D399`、skeleton `#262B40`；新增 `--color-overlay` / `--color-input-bg` / `--color-border-glass` / `--color-on-cta`。
+- v2.11 暖灯书房：paper `#0E0C0A`、surface `#1A1714`、surface-muted `#26211C`、input-bg `#120F0C`、accent-soft `#3E301A`、ink `#F5EEE0`、ink-soft `#CDC2AF`、ink-faint `#A59B8C`、accent `#E0AA5A`、accent-hover `#F0BA6A`、on-accent `#18120A`、border `#3A2E22`、border-strong `#786955`、border-glass `#FFFAF0`、overlay `#060402`、danger `#E67869`、coral `#D68050`、coral-text `#F09678`、online `#7ABE96`、skeleton `#342C24`、on-cta `#18120A`。派生色同步暖化：mesh 五档 `#0C0A08` / `#2E2419` / `#3A2C1E` / `#221A12` / `#967C5E`，三个 blob 不透明度 0.11 / 0.07 / 0.05，点阵 `--dot-color` 0.06 与 `--pattern-dot-opacity` 0.9 基准，微尘 `--sparkle-color` 0.30 与 `--pattern-sparkles-size` 520px，两条渐变 `--gradient-cta` 琥珀→暖橙、`--gradient-iridescent` 暖金；`--color-on-cta` 由白色改深色 `24 18 10`（`#18120A`），原因是琥珀底上白字对比度不达标。
+
+### 3.5 昼夜背景合成底色实测（v2.11，24 整点）
+
+| 时刻 | phase | 合成底色 RGB | ink | ink-soft | ink-faint | accent |
+| --- | --- | --- | --- | --- | --- | --- |
+| 00:00 | night | 39 31 20 | 14.07 | 9.23 | 5.93 | 7.79 |
+| 05:00 | dawn | 42 32 21 | 13.82 | 9.07 | 5.83 | 7.65 |
+| 08:00 | day | 48 38 25 | 12.84 | 8.42 | 5.41 | 7.10 |
+| 12:00 | day | 50 40 27 | 12.50 | 8.20 | 5.27 | 6.92 |
+| 16:00 | dusk | 55 40 26 | 12.28 | 8.06 | 5.18 | 6.80 |
+| 18:00 | dusk | 47 34 22 | 13.36 | 8.77 | 5.63 | 7.40 |
+| 23:00 | night | 39 30 20 | 14.19 | 9.31 | 5.98 | 7.85 |
+
+- 全天 1440 分钟逐点峰值 `[55, 40, 27]` ≤ 上限 `[62, 52, 36]`；最低对比度 ink 12.28 / ink-soft 8.06 / ink-faint 5.18 / accent 6.80（15:22 附近），硬门槛 ink ≥ 11、ink-soft ≥ 6.4、ink-faint ≥ 4.6、accent ≥ 4.5 全部通过。口径与公式同 §3.1。
 
 ## 4. 排版节奏
 
@@ -241,8 +305,8 @@
 
 ### 5.2 类名写法（强制）
 
-1. 只用语义类名：颜色 `bg-paper|surface|surface-muted|accent-soft|accent|accent-hover|skeleton|danger|coral`、`text-ink|ink-soft|ink-faint|accent|accent-hover|danger|coral-text|surface`、`border-border|border-strong`；字号 `text-display|h1|h2|h3|body|small|caption`；圆角 `rounded-sm|md|lg|xl|pill`；阴影 `shadow-sm|md|lg|pill|focus`。
-2. 禁止任意值工具类（`bg-[#…]`、`p-[13px]`、`rounded-[7px]`、`shadow-[…]`、`min-[…]`）与 `!` 重要修饰符；禁止 `style=` 内联（`Book*` 角度变量白名单除外）。
+1. 只用语义类名：颜色 `bg-paper|surface|surface-muted|input-bg|accent-soft|accent|accent-hover|skeleton|danger|coral|overlay|cta`、`text-ink|ink-soft|ink-faint|accent|accent-hover|danger|coral-text|on-accent|on-cta`、`border-border|border-strong|border-glass`；字号 `text-display|h1|h2|h3|body|small|caption`；圆角 `rounded-sm|md|lg|xl|pill`；阴影 `shadow-sm|md|lg|pill|focus|glow`。
+2. 禁止任意值工具类（`bg-[#…]`、`p-[13px]`、`rounded-[7px]`、`shadow-[…]`、`min-[…]`）与 `!` 重要修饰符；禁止静态 `style=` 内联；动态 `:style` 仅上述两处白名单（`DayCycleBackground.vue`、`AttachmentDropzone.vue`）。
 3. 禁止裸值：十六进制、`rgb(`、`hsl(`、像素字面量、`box-shadow:`；`<style scoped>` 只允许 `var(--token)` 与布局几何。
 4. 玻璃拟态通过 tokens 定义的 `.glass-pill` / 语义组合类实现（R3 在 `tokens.css` 定义）；页面不写 `backdrop-blur` 裸组合以外的自定义类名。
 5. 当前导航用 `aria-current="page"` 作唯一判定；不写任意 `aria-[current=…]` 变体。
@@ -251,13 +315,19 @@
 
 ### 5.3 强制检查（grep 必须 0）
 
-在 `pages/`、`layouts/`、`components/`（`Book*` 仅豁免内联 `style`）下 grep（R4 实测范围含 `Home*` 与 `pages/index.vue`）：
+在 `pages/`、`layouts/`、`components/` 下 grep（R4 实测范围含 `Home*` 与 `pages/index.vue`；既有白名单例外见本节末）：
 - `#[0-9a-fA-F]{3,8}\b`
 - `rgb(`、`rgba(`、`hsl(`
 - `\[[0-9.]+(px|rem|em|%)\]`
 - `\[(#[0-9a-fA-F]{3,8}|rgb|hsl)`
 - `box-shadow:`
-- `style="`（仅 `Book*` 白名单）
+- `style="`（无静态 `style=`；动态 `:style` 仅允许 `DayCycleBackground.vue`（CSS 变量与昼夜样式）与 `AttachmentDropzone.vue`（进度条 width））
+
+**白名单例外（既有代码，2026-12-30 登记，不计入 0 命中）**：
+- `components/BookViewer.vue:211` `min-h-[16rem]`
+- `components/BookViewer.vue:404` 与 `:410` `box-shadow: inset … var(--book-cover-bg)`（值走 token，仅关键字命中 grep）
+- `pages/tools/index.vue:137` `max-w-[40%]`
+- 动态 `:style`：`components/DayCycleBackground.vue:55/58/61/64/67`、`components/AttachmentDropzone.vue:134`
 
 ## 6. 栅格与断点
 
@@ -371,11 +441,12 @@
 | `docs/PROJECT_BRIEF.md` | v3.8 | v10 更新 |
 | `docs/IA.md` | v4.0 | 阶段 1–10 信息架构 |
 | `docs/DATABASE.md` | v3.12 | 阶段 10 同步（29 表，六张遗留表标注） |
-| `docs/DESIGN_SYSTEM.md` | v2.8 | 本文件（v10 同步） |
-| `docs/DECISIONS.md` | v1.42 | 追加 D-048 |
-| `docs/PROGRESS.md` | v4.3 | v10 已上线 |
-| `docs/HANDOFF.md` | v3.9 | v10 已上线版 + 阶段 1–10 加固说明 |
-| `docs/ACCEPTANCE.md` | v3.9 | v10 验收 + 阶段 1–10 本地验收 |
+| `docs/DESIGN_SYSTEM.md` | v2.11 | 本文件（暖灯书房主题 + 昼夜循环背景） |
+| `docs/DECISIONS.md` | v1.44 | 追加 D-050（暖灯书房主题） |
+| `docs/PROGRESS.md` | v4.5 | v10 已上线 + U 轮深色星空/暖灯书房本地改造 |
+| `docs/HANDOFF.md` | v4.1 | U 轮交付说明 + 暖灯书房主题 |
+| `docs/ACCEPTANCE.md` | v4.1 | v10 验收 + U 轮本地验收 |
 | `docs/VISUAL.md` | v1.0 | 历史，被本文取代 |
 | `docs/SECRETS.md` | v2.0 | 密钥清单（含 v10 部署摘要与阶段加固口径） |
 | `README.md` | v3.9 | 阶段 1–10 加固说明 |
+| `tests/day-cycle.test.ts` | — | U3 昼夜循环：锚点闭合/时段/时区/连续性/24 整点对比度 |

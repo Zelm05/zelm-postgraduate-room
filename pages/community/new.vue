@@ -109,7 +109,7 @@ useHead({ title: computed(() => '发帖 · 公共空间 · ' + BRAND_NAME) })
                 :maxlength="POST_TITLE_MAX"
                 :aria-invalid="titleError ? 'true' : undefined"
                 :aria-describedby="titleError ? 'post-title-error' : undefined"
-                class="mt-2 min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+                class="mt-2 min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
                 placeholder="给帖子起个标题"
               />
               <div class="mt-1 flex items-start justify-between gap-3">
@@ -129,7 +129,7 @@ useHead({ title: computed(() => '发帖 · 公共空间 · ' + BRAND_NAME) })
                 :maxlength="POST_CONTENT_MAX"
                 :aria-invalid="contentError ? 'true' : undefined"
                 :aria-describedby="contentError ? 'post-content-error' : undefined"
-                class="mt-2 min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+                class="mt-2 min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
                 placeholder="分享你的经验、问题或进度…"
               />
               <div class="mt-1 flex items-start justify-between gap-3">

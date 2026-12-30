@@ -36,7 +36,7 @@ useHead({ title: computed(() => '考研倒计时卡 · 工具 · ' + BRAND_NAME)
       <div class="rounded-md border border-border p-4">
         <label class="text-small text-ink-soft">
           目标日期
-          <input v-model="countdownTarget" type="date" class="mt-1 block rounded-md border border-border bg-surface px-3 py-2 text-body text-ink">
+          <input v-model="countdownTarget" type="date" class="mt-1 block rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink">
         </label>
         <p class="mt-4 text-h2 text-ink tabular">
           <template v-if="countdownDays !== null">

@@ -8,7 +8,7 @@ const props = defineProps<{
 
 const linkClass = computed(() => [
   'inline-flex min-h-touch items-center rounded-pill px-3 text-small font-medium transition-colors focus-visible:outline-none focus-visible:shadow-focus',
-  props.active ? 'bg-accent text-surface' : 'text-ink-soft hover:bg-accent-soft hover:text-ink',
+  props.active ? 'bg-accent text-on-accent' : 'text-ink-soft hover:bg-accent-soft hover:text-ink',
 ])
 </script>
 

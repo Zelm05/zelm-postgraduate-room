@@ -59,7 +59,7 @@ const peerPath = computed(() =>
           <span class="truncate text-caption text-ink-soft">{{ preview }}</span>
           <span
             v-if="conversation.unread_count > 0"
-            class="tabular inline-flex min-w-5 shrink-0 items-center justify-center rounded-pill bg-accent px-2 text-caption font-semibold text-surface"
+            class="tabular inline-flex min-w-5 shrink-0 items-center justify-center rounded-pill bg-accent px-2 text-caption font-semibold text-on-accent"
             :aria-label="badgeLabel"
           >{{ conversation.unread_count > 99 ? '99+' : conversation.unread_count }}</span>
         </span>

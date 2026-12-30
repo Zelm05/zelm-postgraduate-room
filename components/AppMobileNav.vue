@@ -60,7 +60,7 @@ watch(() => route.fullPath, () => close())
             <AppSmartLink
               :to="item.path"
               class="flex min-h-touch items-center rounded-pill px-4 text-small font-medium transition-colors focus-visible:outline-none focus-visible:shadow-focus"
-              :class="isNavActive(item.key, route.path) ? 'bg-accent text-surface' : 'text-ink-soft hover:bg-accent-soft hover:text-ink'"
+              :class="isNavActive(item.key, route.path) ? 'bg-accent text-on-accent' : 'text-ink-soft hover:bg-accent-soft hover:text-ink'"
               :aria-current="isNavActive(item.key, route.path) ? 'page' : undefined"
               @click="close()"
             >

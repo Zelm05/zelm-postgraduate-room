@@ -40,7 +40,7 @@ const copy = computed(() => {
 <template>
   <div class="flex flex-col items-center gap-4 py-10 text-center">
     <svg
-      class="w-empty-art text-ink-faint"
+      class="w-empty-art text-accent/50"
       viewBox="0 0 112 112"
       fill="none"
       stroke="currentColor"
@@ -75,7 +75,7 @@ const copy = computed(() => {
       </template>
     </svg>
     <div class="space-y-2">
-      <component :is="headingTag" class="font-serif text-h3 text-ink">{{ copy.title }}</component>
+      <component :is="headingTag" class="font-serif-latin text-h3 tracking-[-0.02em] text-ink">{{ copy.title }}</component>
       <p v-if="copy.description" class="text-small text-ink-soft">{{ copy.description }}</p>
     </div>
     <button

@@ -173,7 +173,7 @@ async function removeItem(item: AnnouncementAdminItem) {
   }
 }
 
-const fieldClass = 'mt-2 min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus'
+const fieldClass = 'mt-2 min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus'
 const labelClass = 'text-small font-medium text-ink'
 
 useHead({ title: computed(() => '公告管理 · 管理后台 · ' + BRAND_NAME) })
@@ -280,7 +280,7 @@ useHead({ title: computed(() => '公告管理 · 管理后台 · ' + BRAND_NAME)
           <ul class="grid gap-4 lg:grid-cols-2">
             <BaseCard as="li" v-for="item in items" :key="item.id" class="flex flex-col gap-3 p-4 md:p-5">
               <div class="flex flex-wrap items-center gap-2">
-                <BaseTag :class="item.active ? 'bg-accent text-surface' : ''">{{ item.active ? '启用中' : '已停用' }}</BaseTag>
+                <BaseTag :class="item.active ? 'bg-accent text-on-accent' : ''">{{ item.active ? '启用中' : '已停用' }}</BaseTag>
                 <BaseTag v-if="item.pinned">置顶</BaseTag>
                 <span class="text-caption text-ink-faint">#{{ item.id }} · 更新于 {{ formatDateTime(item.updated_at) }}</span>
               </div>

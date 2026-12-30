@@ -33,14 +33,14 @@ function accept() {
     <section
       role="region"
       aria-label="Cookie 使用提示"
-      class="pointer-events-auto flex w-full max-w-wide flex-col gap-3 rounded-xl border border-border-strong bg-surface p-4 shadow-pill sm:flex-row sm:items-center sm:justify-between"
+      class="pointer-events-auto flex w-full max-w-wide flex-col gap-3 rounded-xl border border-border-glass/20 bg-surface p-4 shadow-pill sm:flex-row sm:items-center sm:justify-between"
     >
       <p class="text-small text-ink">
         本站仅使用必要会话 Cookie 维持登录，工具偏好保存在本机浏览器；无第三方追踪 Cookie。
       </p>
       <button
         type="button"
-        class="inline-flex min-h-touch min-w-touch shrink-0 items-center justify-center rounded-pill bg-accent px-4 py-2 text-small font-medium text-surface transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:shadow-focus"
+        class="inline-flex min-h-touch min-w-touch shrink-0 items-center justify-center rounded-pill bg-accent px-4 py-2 text-small font-medium text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:shadow-focus"
         @click="accept"
       >
         知道了

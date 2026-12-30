@@ -48,7 +48,7 @@ function dismiss() {
 <template>
   <section
     v-if="visible"
-    class="relative mb-6 overflow-hidden rounded-xl border border-accent bg-accent-soft/40 px-4 py-3 md:px-5"
+    class="relative mb-6 overflow-hidden rounded-xl border border-accent/60 bg-accent-soft px-4 py-3 md:px-5"
     aria-label="站点公告"
   >
     <ul class="space-y-2">
@@ -59,7 +59,7 @@ function dismiss() {
             <span>{{ item.title }}</span>
             <span
               v-if="item.pinned"
-              class="inline-flex items-center rounded-sm bg-accent px-2 py-0.5 text-caption font-medium text-surface"
+              class="inline-flex items-center rounded-sm bg-accent px-2 py-0.5 text-caption font-medium text-on-accent"
             >置顶</span>
           </p>
           <p class="mt-1 break-words text-small text-ink-soft">{{ item.content }}</p>

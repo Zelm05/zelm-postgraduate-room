@@ -255,7 +255,7 @@ useHead({ title: computed(() => (profile.value?.nickname || '用户名片') + ' 
             v-model="blockReason"
             type="text"
             maxlength="100"
-            class="min-h-touch min-w-0 flex-1 rounded-md border border-border-strong bg-surface px-3 py-2 text-small text-ink focus-visible:outline-none focus-visible:shadow-focus"
+            class="min-h-touch min-w-0 flex-1 rounded-md border border-border-strong bg-input-bg px-3 py-2 text-small text-ink focus-visible:outline-none focus-visible:shadow-focus"
           />
           <BaseButton variant="danger" size="sm" :disabled="blocking" @click="submitBlock">
             {{ blocking ? '处理中…' : '确认拉黑' }}

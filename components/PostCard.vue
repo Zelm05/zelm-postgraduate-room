@@ -36,7 +36,7 @@ const authorPath = computed(() =>
     </div>
 
     <div class="mt-3 flex flex-wrap items-center gap-2">
-      <span v-if="post.pinned" class="inline-flex items-center rounded-pill bg-accent px-2 py-0.5 text-caption font-medium text-surface">置顶</span>
+      <span v-if="post.pinned" class="inline-flex items-center rounded-pill bg-accent px-2 py-0.5 text-caption font-medium text-on-accent">置顶</span>
       <component :is="headingLevel === 2 ? 'h2' : 'h3'" class="font-serif text-h3 text-ink">
       <NuxtLink
         :to="postPath(post.id)"

@@ -1,9 +1,71 @@
 # Zelm Postgraduate Room · 全站验收报告（ACCEPTANCE）
 
-> 阶段：v10（已上线）+ 阶段 1–10 框架层加固（本地完成，未部署）
-> 文档版本：v3.9
-> 状态：本地验收通过，v10 部署并线上复验通过（2026-12-25，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；阶段 1–10 本地验收通过、未部署
+> 阶段：v10（已上线）+ 阶段 1–10 框架层加固（本地完成，未部署）+ U0–U4 深色星空换肤与昼夜循环背景（本地完成，未部署） + v2.11 暖灯书房换色（本地完成，未部署）
+> 文档版本：v4.1
+> 状态：本地验收通过，v10 部署并线上复验通过（2026-12-25，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；阶段 1–10 与 U0–U4 本地验收通过、未部署；v2.11 暖灯书房换色本地验收通过、未部署
 > 相关文档：[PROJECT_BRIEF](./PROJECT_BRIEF.md) · [IA](./IA.md) · [DATABASE](./DATABASE.md) · [DESIGN_SYSTEM](./DESIGN_SYSTEM.md) · [DECISIONS](./DECISIONS.md) · [PROGRESS](./PROGRESS.md) · [HANDOFF](./HANDOFF.md)
+
+## 0a. v2.11 暖灯书房换色验收（本地，未部署）
+
+- **结论**：本地通过；只改颜色与派生变量，不改布局、组件结构、API、迁移（仍 0000–0014）、seed 与依赖；未 commit / push / deploy。
+- **自动验证**：npm run typecheck exit 0；npm test 14 文件 118 测试全绿；NODE_ENV=production npm run build exit 0（Σ 1.25 MB / 400 kB gzip）；npm run smoke:http 26/26 PASS（2026-12-30 实测）。
+- **静态检查**：源码（*.vue / *.ts / *.css，排除 node_modules/.nuxt/.output/.wrangler）中旧紫蓝字面量 167 139 250、126 74 255、30 90 200、56 110 220 等命中 0；pages/layouts/components 硬编码色值 0。
+- **静态对比度**：ink/paper 16.91、ink-soft/paper 11.09、ink-faint/paper 7.13、accent/paper 9.36、on-accent/accent 8.91、on-accent/danger 6.42、border-strong/paper 3.67、accent/surface-muted 7.65，全部达标。
+- **昼夜背景**：峰值 [55, 40, 27] ≤ 上限 [62, 52, 36]；最低 15:22：ink 12.28 / ink-soft 8.06 / ink-faint 5.18 / accent 6.80。
+- **文档同步**：DESIGN_SYSTEM v2.11、DECISIONS v1.44（D-050）、PROGRESS v4.5、ACCEPTANCE v4.1、HANDOFF v4.1、README 索引。
+
+## 0. U 轮验收结论（本地，2026-12-30，未部署）
+
+- **通过（本地）**。U0–U4「深色星空换肤 + 全站主题换肤 + 昼夜循环背景」逐个阶段实施并复核；U4 只做本地验收与文档回写，未改任何代码逻辑与视觉、未改迁移（仍 0000–0014）、未改 seed / API / 依赖、未写密钥、未 commit / push / deploy；线上仍为 v10（Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）。
+
+### 改动面存证
+
+- `git status`：**42 个 M + 3 个新文件 = 45 项**，分支 `main`（`d0543d1`，与 origin/main 同步）。新文件：`utils/day-cycle.ts`、`components/DayCycleBackground.vue`、`tests/day-cycle.test.ts`。
+- 42 个 M 文件：`README.md`、`assets/css/tokens.css`、`components/{AnnouncementBar,AppFooter,AppHeader,AppMobileNav,AppNavItem,AppUserMenu,AuthDialog,BadgeCard,BaseButton,BookViewer,ChatComposer,ContentEditorDialog,ConversationItem,CookieNotice,EmptyState,HomeHero,HomeWordmark,PostCard,PostComposer,PostTabBar,SiteConfigForm}.vue`、`docs/DESIGN_SYSTEM.md`、`layouts/default.vue`、`pages/admin/{announcements,content,users}/index.vue`、`pages/chat/index.vue`、`pages/community/{index,[id],new}.vue`、`pages/notifications/index.vue`、`pages/settings/index.vue`、`pages/tools/{index,countdown,pomodoro,stopwatch,todo,week-plan}.vue`、`pages/u/[userId].vue`、`tailwind.config.ts`（U4 回写后再加 `docs/{PROGRESS,DECISIONS,ACCEPTANCE,HANDOFF}.md`）。
+- `git diff --stat`：42 files changed, 286 insertions(+), 201 deletions(-)。抽核 diff：`tokens.css` 只动第 1–9 节颜色/阴影/mesh/星点/玻璃/书本字面值（U1 换为深色 deep 值）与末尾 body / 伪元素挂载区（`z-index` 0→1、`--pattern-sparkle-opacity`）；`layouts/default.vue` 只增 `<DayCycleBackground />` 一行与一处 `text-on-accent`；`tailwind.config.ts` 只增映射键；`DESIGN_SYSTEM` 的 §2.12/§3.5 为新增；无越界改动；无迁移、seed、`package.json` 变更。
+- U1–U3 关键事实：`tokens.css` 深色值（paper `6 7 12`、surface `16 17 28`、surface-muted `26 28 44`、accent-soft `42 31 77`、ink `240 241 250`、ink-soft `178 184 204`、ink-faint `150 156 176`、accent `167 139 250`、accent-hover `187 164 255`、on-accent `11 11 18`、border `58 63 88`、border-strong `107 113 148`、border-glass `255 255 255`、overlay `0 0 0`、input-bg `11 12 21`、danger `248 113 113`、coral `255 138 101`、coral-text `255 154 122`、online `52 211 153`、skeleton `38 43 64`、on-cta `255 255 255`）；新工具类 `on-accent`/`overlay`/`input-bg`/`border-glass`/`on-cta`、`backgroundImage cta|iridescent|glass`、`boxShadow glow`、`tracking-display`；`BaseButton` 增 `variant="cta"`，`HomeHero` 主 CTA 用 `bg-cta text-on-cta`；19 处 `text-surface`→`text-on-accent`、3 处 `bg-ink/40|50`→`bg-overlay/65`。
+
+### 自动验证（U4 现场执行）
+
+| 命令 | 结果 |
+| --- | --- |
+| `npm run typecheck` | exit 0（余两条既有 WARN：`compileRouteTemplate` 重复导入 / `RateLimitRule` 重复导入） |
+| `npm test` | **14 文件 / 118 测试全绿**（1.53s；含 `tests/day-cycle.test.ts` 8 条） |
+| `$env:NODE_ENV='production'; npm run build` | exit 0，**Σ Total size 1.25 MB / 400 kB gzip** |
+| `npm run smoke:http` | **26/26 PASS** |
+| 进程清理 | 退出后 `workerd=0`、`wrangler=0`、无 87xx 监听；预览 job 已 kill，临时脚本已删 |
+
+### 静态检查与可访问性
+
+- 全站 `.vue`（97 个，排除 node_modules/.nuxt/.output/.wrangler）：`text-surface` = 0、`bg-ink/` = 0、硬编码 `#[0-9a-fA-F]{3,8}` = 0、`rgb(` = 0、`rgba(` = 0；`rgb(` 只出现在 `utils/day-cycle.ts:159/170` 的样式字符串生成处。
+- 语义类使用与映射：`bg-input-bg` 43 处 / 18 文件；`bg-surface/95` 1/1；`border-border-glass/20` 6/5；`bg-cta` 1/1；`text-on-cta` 1/1；`text-on-accent` 18/16；`font-serif-latin` 3/3；`tracking-[-0.02em]` 3/3；`text-accent/50` 1/1——全部在 `tailwind.config.ts` 有映射。
+- 聚焦可见性：`focus-visible:shadow-focus` 出现于 46 个文件（AppHeader 2、AuthDialog 6、BaseButton 1、ContentEditorDialog 12、AppUserMenu 4、BookViewer 5、AppMobileNav 3、settings 9 等）。
+- `prefers-reduced-motion: reduce` 下 `.day-cycle__drift` 动画与 `.day-cycle__base/.day-cycle__glow/.day-cycle__horizon` 过渡全部关闭，颜色仍按当前时段静态呈现。
+- 浏览器实测（dsh-browser 打开本地预览 8797）：console error / warn = 0；`.day-cycle` phase class `day-cycle--day`、漂移动画运行（62.3s）；AuthDialog teleport 到 body、`role=dialog` `z-50` 居中 448×404，点击中心落在 dialog 内，输入框 bg `rgb(11,12,21)` / color `rgb(240,241,250)` / border `rgb(107,113,148)`，Esc 关闭成功；AppHeader sticky `top-0 z-30`；CookieNotice `z-40`（外层 pointer-events-none、内层 pointer-events-auto）；AppUserMenu 下拉 `z-40`；`body::before/::after` pointer-events none；横向溢出 0。
+
+### 预览 SSR 实测（wrangler dev 127.0.0.1:8797，测完已停）
+
+- 首页 200（len 40872）：`<body style="--pattern-dot-opacity:0.423;--pattern-sparkle-opacity:0.109">`，对应当日 10:08（Asia/Shanghai）时段；`$sday-cycle-now` 进入 SSR payload；`.day-cycle` 节点位置 31421 < `relative z-10` 内容层 32339（同级兄弟在前）；HTML 内联 CSS 中 `body:before/body:after` 为 `position:fixed; inset:0; pointer-events:none; z-index:1`，`body:after` 读 `opacity:var(--pattern-sparkle-opacity,1)`；响应体无 `Hydration` / `mismatch` 文案。
+- 22 条静态路由（与 `scripts/smoke.mjs` `STATIC_ROUTES` 同集）全部 200、每页恰好 1 个 h1、无 mismatch；动态抽测 `/study-room/life/2026-12-25-91abab` 200 单 h1、`/community/3` 200 单 h1、`/community/999999` 404 单 h1、`/u/3` 200 单 h1、`/study-room/works/nonexistent` 404 单 h1、`/admin/announcements` 200 单 h1。API 匿名抽测：`/api/posts?tab=latest` 200、`/api/public-feed?kind=diary` 200（1 条）、`/api/public-feed?kind=work` 200（空）、`/api/users/search?q=a` 401、`/api/admin/announcements` 401。
+
+### 对比度复验
+
+| 组合 | 对比度 | 门槛 | 结论 |
+| --- | --- | --- | --- |
+| paper 上 ink / ink-soft / ink-faint / accent | 17.89 / 10.18 / 7.36 / 7.40 | ≥ 4.5 | 通过 |
+| on-accent 对 accent / danger | 7.21 / 7.09 | ≥ 4.5 | 通过 |
+| danger 对 paper | 7.28 | ≥ 4.5 | 通过 |
+| input-bg `[11,12,21]` 上 ink / ink-soft / ink-faint / accent | 17.32 / 9.86 / 7.13 / 7.16 | ≥ 4.5 | 通过（与 DESIGN_SYSTEM §3 一致） |
+| 昼夜背景逐分钟 1440 点合成色峰值 | `[29, 33, 63]` | ≤ 上限 `[32, 48, 92]` | 通过 |
+| 12:13 合成 `[21, 33, 63]`：ink / ink-soft / ink-faint / accent | 14.13 / 8.04 / 5.81 / 5.84 | ≥ 4.5 | 通过（全天最低） |
+| 12:00 合成 `[20, 33, 63]`：ink / ink-soft / ink-faint / accent | 14.15 / 8.05 / 5.82 / 5.85 | ≥ 4.5 | 通过（24 整点最低） |
+| 其他整点 00:00 / 06:00 / 08:00 / 16:00 / 18:00 / 23:00 | ink 15.61 / 15.16 / 14.67 / 14.67 / 15.61 / 15.61 | ≥ 4.5 | 通过 |
+| `border-border-glass/20` 对 surface | ≈ 1.05 | 非文本 3:1 仅适用于控件边界 | 装饰性玻璃描边，不作控件边界；控件边界用 `border-strong`，对 surface 3.95 ≥ 3 |
+
+### 文档回写与遗留项
+
+- 版本：PROGRESS v4.4、DECISIONS v1.43（D-049）、ACCEPTANCE v4.0、HANDOFF v4.0、README 索引；DESIGN_SYSTEM 保持 v2.10（规格与代码一致，未改）。
+- 遗留：① 全站未提交、未部署（45 项 + 本轮文档回写），下一轮独立部署；② 部署前核对远程迁移应无待应用；③ 星辰动效在真实设备上的主观观感需部署后目视确认；④ 阶段 1–10 与 U 轮改动合并一次部署。
 
 ## 0. 阶段 1–10 框架层加固验收结论（本地，2026-12-26，未部署）
 

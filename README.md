@@ -10,18 +10,20 @@
 | --- | --- | --- |
 | [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md) | v3.8 | 项目定位、目标、角色权限、功能域、约束（v10） |
 | [docs/IA.md](docs/IA.md) | v4.0 | 信息架构、路由表、页面规格、状态文案（阶段 1–10 同步） |
-| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | v2.8 | 设计 token、排版、栅格、组件与 §5.3 约束（v10） |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | v2.11 | 设计 token、排版、栅格、组件与 §5.3 约束（暖灯书房主题 + 昼夜循环背景） |
 | [docs/DATABASE.md](docs/DATABASE.md) | v3.12 | 29 表结构、迁移 0000–0014、seed 定稿（v10）、六张遗留表标注、导出/注销查询层、安全约束 |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | v1.42 | D-001 ~ D-048 决策、P-005 已关闭、D-048 v10 全项 |
-| [docs/PROGRESS.md](docs/PROGRESS.md) | v4.3 | v1–v10 全部阶段收口；v10 已上线 |
-| [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) | v3.9 | 全站验收报告（v10 本地 + 线上 + 阶段 1–10 本地验收） |
-| [docs/HANDOFF.md](docs/HANDOFF.md) | v3.9 | 交付说明、本地怎么跑、管理后台说明、部署记录（§7，含 §7.0d v10 + 阶段 1–10 加固说明） |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | v1.44 | D-001 ~ D-050 决策、P-005 已关闭、D-049 U0–U4 深色星空主题与昼夜循环背景、D-050 暖灯书房主题 |
+| [docs/PROGRESS.md](docs/PROGRESS.md) | v4.5 | v1–v10 全部阶段收口；v10 已上线；U0–U4 与 v2.11 本地完成未部署 |
+| [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) | v4.1 | 全站验收报告（v10 本地 + 线上 + 阶段 1–10 本地验收 + U0–U4 本地验收 + v2.11 暖灯书房本地验收） |
+| [docs/HANDOFF.md](docs/HANDOFF.md) | v4.1 | 交付说明、本地怎么跑、管理后台说明、部署记录（§7，含 §7.0d v10 + 阶段 1–10 加固说明 + §7.0f U 轮本地状态 + §7.0g v2.11 暖灯书房本地状态） |
 | [docs/SECRETS.md](docs/SECRETS.md) | v2.0 | 部署所需的密钥 / 资源清单（值不入库；含 Supabase 三项、v10 部署摘要、阶段加固密钥口径） |
+
+> 当前状态：v2.11 暖灯书房换色已本地完成、未部署；线上仍为 v10（Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）。
 
 ## 技术栈
 
 - Nuxt 3（Vue 3，SSR）+ Nitro，生产构建 preset `cloudflare_module`
-- Tailwind CSS（`@nuxtjs/tailwindcss`）+ `assets/css/tokens.css`（浅薄荷设计 token，换主题只改 tokens）
+- Tailwind CSS（`@nuxtjs/tailwindcss`）+ `assets/css/tokens.css`（暖灯书房设计 token，换主题只改 tokens）
 - Cloudflare D1（SQLite，binding `DB`）；Workers Assets（binding `ASSETS`，`.output/public`）
 - 原生 SQL 参数化查询（`queries/*.ts`）+ 原生 `.sql` 迁移（`migrations/0000–0014`）；**不引 drizzle**（P-005 已关闭）
 - 认证：自建邮箱 + 密码（PBKDF2-HMAC-SHA256，Web Crypto）、HttpOnly cookie `zelm_session`、会话表 `sessions`

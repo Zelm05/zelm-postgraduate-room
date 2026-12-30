@@ -44,10 +44,10 @@ function openLogin() {
     </p>
 
     <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-      <BaseButton v-if="loggedIn" :to="ROUTES.life">
+      <BaseButton v-if="loggedIn" variant="cta" :to="ROUTES.life">
         立即体验
       </BaseButton>
-      <BaseButton v-else @click="openLogin">
+      <BaseButton v-else variant="cta" @click="openLogin">
         立即体验
       </BaseButton>
       <BaseButton variant="secondary" :to="ROUTES.community">

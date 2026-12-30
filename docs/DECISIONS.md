@@ -1,7 +1,7 @@
 # Zelm Postgraduate Room · 决策记录
 
-> 阶段：v10（作品附件保存失败修复 / D1 真读写复验 / 去「我的空间 · 」前缀 / 跳转示例日期 2027-01-01 / 书页点击创建与键盘可达 / 心情改天气（迁移 0014）/ 删引导小字 / 设置页头部 / 回退优化 isPrimaryNavPath，D-048；v9 见 D-047）
-> 文档版本：v1.42（v1 阶段线止于阶段 20；自 v2 R1 起沿用本文件追加；历史条目原文保留）
+> 阶段：v10（已上线，D-048）+ U0–U4 深色星空换肤（D-049）+ v2.11 暖灯书房换色（D-050，本地完成，未部署）
+> 文档版本：v1.44（v1 阶段线止于阶段 20；自 v2 R1 起沿用本文件追加；历史条目原文保留）
 > 说明：记录已确定的产品、技术与协作决策，供后续阶段追溯；需求变化时先更新 [docs/PROJECT_BRIEF.md](./PROJECT_BRIEF.md) 再补充或修订这里。
 
 > v2 说明：D-001 ~ D-024 为 v1 阶段线的历史决策记录；凡与 D-025 或 v2 文档冲突之处（定位、用户与角色、数据库表、视觉风格、旧预留专区入口等），一律以 D-025 及 v2 版 PROJECT_BRIEF / IA / DATABASE / DESIGN_SYSTEM 为准。
@@ -265,3 +265,34 @@
 - **本地/线上验证**：`npx nuxt prepare`、`NODE_ENV=production npm run build`（1.15 MB / 370 kB gzip）、`wrangler deploy --dry-run` 通过；本地 `wrangler dev` 全路由 200/404、天气创建、空书页点击登录自动弹窗、键盘 Enter、回退实测；远程备份 `zelm-d1-backup-v10`（42477 B / 149 INSERT）→ `0014_v10_weather.sql` ✅（9 commands）→ site_config weather 行更新 → deploy Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`。
 - **线上复验**：作品附件 png/jpg/pdf 上传 200 + 公共 URL 200 + D1 attachments 行 + 详情恢复；非法魔数 400「文件内容与格式不符」、超 5MB 413「文件不能超过 5MB」；浏览器端作品创建成功（v10线上复验作品）；owner 推荐链接增改删 200；聊天发送刷新后仍在；线上快照无引导小字/心情/「我的空间 ·」；测试数据与临时 owner 会话已清理（u=4 w=0 att=2 m=4 c=5 sc=0 d=0）。
 - **边界**：不新增 npm 依赖、不引入 R2、不改 0000–0013、只新增 0014；不动 auth-db、不碰研究生入口、不改认证/隐私/头像/好友会话/滚动条/弹窗；令牌与 Secrets 仅进程内存，零落盘。
+
+## U 轮决策（D-049，2026-12-30，本地完成，未部署）
+
+### D-049 · U0–U4：深色星空主题换肤、全站语义类迁移、真实时间昼夜循环背景
+
+- **主题方向**：全站切换为深色星空主题——near-black 星底（paper `6 7 12`、surface `16 17 28`）+ 紫/蓝 mesh 光晕 + 星尘点阵；强调色走浅紫 `--color-accent: 167 139 250`，新增 `--color-on-accent: 11 11 18`；全站 `BaseButton` primary 用实心浅紫深字，仅首页 `HomeHero` 主 CTA 用红橙→紫渐变胶囊白字（`--gradient-cta` + `text-on-cta`）；纯 CSS，无位图、不新增依赖。
+- **token 与工具类映射**：`assets/css/tokens.css` 第 1–9 节颜色/阴影/mesh/星点/玻璃胶囊/书本阴影全部换为深色值，新增 `--color-overlay` `--color-input-bg` `--color-border-glass` `--shadow-glow` `--gradient-cta|iridescent|glass` `--tracking-display`；`tailwind.config.ts` 只做变量→工具类映射（on-accent / overlay / input-bg / border-glass / on-cta、backgroundImage cta|iridescent|glass、boxShadow glow），不动断点/间距/字号/圆角。
+- **语义类迁移**：19 处 `text-surface` → `text-on-accent`（浅底深字改为浅紫底深字）；3 处遮罩 `bg-ink/50|40` → `bg-overlay/65`；全站 .vue 无 `text-surface`、`bg-ink/`、硬编码 hex / `rgb(`。`HomeWordmark` 用 `font-serif-latin` + `tracking-[-0.02em]`，`font-serif-latin` 改本地衬线栈，中文不斜体。
+- **昼夜循环背景（U3）**：`utils/day-cycle.ts` 以 9 个锚点（0/300/390/480/720/960/1080/1140/1440 分钟）线性插值 RGB 三元组，时区固定 `Asia/Shanghai`（`Intl.DateTimeFormat en-GB hourCycle h23`），导出 `sampleDayCycle` / `compositeBackground` / `contrastRatio` / `buildDayCycleStyles` / `buildDayCycleBodyStyle`；`components/DayCycleBackground.vue` 为 `fixed inset-0 z-0 pointer-events-none`（`aria-hidden`）的基色层（1.8s transition）+ 3 层漂移（`glowA/glowB/horizon`，只动 transform/opacity，周期 60–90s ×1.15/×1.3）；`prefers-reduced-motion: reduce` 关闭全部 keyframes 与 transition，颜色仍按当前时段静态呈现。
+- **层叠顺序**：`DayCycleBackground`（z-0）挂在 `layouts/default.vue` 中 `relative z-10` 内容层的**同级兄弟之前**，不放进内容层；`body::before` / `body::after`（星尘点阵与稀疏亮星）`z-index: 1`、`pointer-events: none`，`body::after` 读 `--pattern-sparkle-opacity`（由 `day-cycle` 的 body style 注入）；星点可见度随昼夜调低（白天最淡）。
+- **明度上限（对比度门禁）**：逐分钟 1440 点合成色任一通道不超过 `[32, 48, 92]`（由 `tests/day-cycle.test.ts` 固化）；实测峰值 `[29, 33, 63]`（≤ 上限），最低对比度在 12:13：ink 14.13 / ink-soft 8.04 / ink-faint 5.81 / accent 5.84（均 ≥ 4.5）；24 整点最低 12:00 合成 `[20, 33, 63]`：ink 14.15 / soft 8.05 / faint 5.82 / accent 5.85。黄昏 18:00 锚点由原稿红通道 34 调至合成 29（glowA `[126,80,220]` α0.075 / glowB `[80,75,180]` α0.05 / horizon `[206,105,85]` α0.05）以守住上限。
+- **SSR 与 hydration**：`DayCycleBackground` 用 `useState('day-cycle-now')`，服务端与客户端首帧取同一时间戳，`useHead bodyAttrs style` 输出 `--pattern-dot-opacity` 与 `--pattern-sparkle-opacity`；`onMounted` 后才启动 60s 定时器；`$sday-cycle-now` 进入 SSR payload，实测无 hydration mismatch。
+- **验证**：`npm test` 14 文件 118 测试全绿；`npm run typecheck` exit 0；`NODE_ENV=production npm run build` exit 0（Σ 1.25 MB / 400 kB gzip）；`npm run smoke:http` 26/26 PASS；预览 22 静态路由 + 6 动态路由均 200/404 且单 h1；AuthDialog / CookieNotice / AppHeader / AppUserMenu / Toast 层叠与 Esc、焦点实测通过。
+- **边界**：不改代码逻辑与视觉以外的结构（U1–U3 仅 tokens / tailwind 映射 / 语义类名 / 布局一行挂载 / 新增 3 文件）；不改迁移（仍 0000–0014）、不改 seed、不改 API 契约与依赖；不触碰线上 Worker / 远程 D1；累计 45 项改动（42 M + 3 新文件）未提交、未部署。
+- **状态**：本地完成并通过 U4 验收；下一步为独立部署轮——覆盖部署到既有 Worker `zelm-postgraduate-study-room`（域名 luminae.dpdns.org），令牌只经环境变量注入，部署前先核对远程迁移（应无待应用）。
+
+## v2.11 决策（D-050，2026-12-30，本地完成，未部署）
+
+### D-050 · v2.11：主题换成暖灯书房（夜自习室）（本地完成，未部署）
+
+- **主题方向**：在 U 轮深色星空基础上整体换成「暖灯书房」——深胡桃木底（paper 14 12 10 / surface 26 23 20 / surface-muted 38 33 28 / input-bg 18 15 12）+ 琥珀台灯光（accent 224 170 90 / accent-hover 240 186 106）+ 暖白纸字（ink 245 238 224 / ink-soft 205 194 175 / ink-faint 165 155 140）；纯 CSS 无位图，不改布局与组件结构，不新增依赖。
+- **改动文件**：
+  - assets/css/tokens.css：17 个颜色变量改暖色，并派生 accent-soft 62 48 26、border 58 46 34、border-strong 120 105 85、border-glass 255 250 240、overlay 6 4 2、danger 230 120 105、coral 214 128 80、coral-text 240 150 120、online 122 190 150、skeleton 52 44 36、on-cta 24 18 10；--shadow-glow 改 rgb(224 170 90 / 0.30)；mesh-base 12 10 8、mesh-1/2/3/4 46 36 25 / 58 44 30 / 34 26 18 / 150 124 94；blob 不透明度 0.11 / 0.07 / 0.05；dot 255 236 214 / 0.06、sparkle 255 226 186 / 0.30；--gradient-cta 改琥珀→暖橙、--gradient-iridescent 同调。
+  - utils/day-cycle.ts：9 个时间锚点（0/300/390/480/720/960/1080/1140/1440）全部改暖色，phase 名称与时段边界（0/300/480/960/1140 分钟）保持不变；全天明度上限改为 RGB 62 52 36。
+  - tests/day-cycle.test.ts：INK 245 238 224、INK_SOFT 205 194 175、INK_FAINT 165 155 140、ACCENT 224 170 90；MAX_R 改 [62, 52, 36]；白天光晕断言改为红通道 > 蓝通道（glowA[0] > glowA[2]）。
+  - docs/DESIGN_SYSTEM.md v2.11：§2.1 颜色表、§2.7 阴影、§2.8 mesh 与点阵、§2.9 按钮说明、§2.12 时段表与明度上限、§3.2–§3.5、§9 索引。
+- **关键决策**：--color-on-accent 与 --color-on-cta 都为深色 24 18 10；琥珀底上白字对比度不达标，深字 8.91；danger 上深字 6.42。昼夜背景只在深色区间内换色相，不把白天提亮，浅色文字对比度不退化。
+- **实测**：静态对比度 ink/paper 16.91、ink-soft/paper 11.09、ink-faint/paper 7.13、accent/paper 9.36、on-accent/accent 8.91、on-accent/danger 6.42、border-strong/paper 3.67、accent/surface-muted 7.65；昼夜逐分钟 1440 点峰值 [55, 40, 27] ≤ [62, 52, 36]，最低对比度在 15:22：ink 12.28 / ink-soft 8.06 / ink-faint 5.18 / accent 6.80。
+- **边界**：不改迁移（仍 0000–0014）、不改 seed、不改 API 与业务内容、不新增 npm 依赖、不改布局与组件结构；不动线上 Worker 与远程 D1，令牌不落盘。
+- **验证**：npm run typecheck exit 0；npm test 14 文件 118 测试全绿；NODE_ENV=production npm run build exit 0（Σ 1.25 MB / 400 kB gzip）；npm run smoke:http 26/26 PASS。
+- **状态**：本地完成（D5 验证已回填）；线上仍 v10（Version ID 6676ea0c-f0df-449b-a5c0-6c90206a4354，回滚点 v9 c17ad966-51cf-4981-9f80-c38398589332），部署另开一轮。

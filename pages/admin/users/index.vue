@@ -157,7 +157,7 @@ useHead({ title: computed(() => '用户管理 · 管理后台 · ' + BRAND_NAME)
             name="q"
             maxlength="60"
             placeholder="昵称或邮箱"
-            class="mt-2 min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
+            class="mt-2 min-h-touch w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-body text-ink focus-visible:outline-none focus-visible:shadow-focus"
           >
         </div>
         <BaseButton type="submit" size="md">搜索</BaseButton>

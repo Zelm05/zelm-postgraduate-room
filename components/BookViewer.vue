@@ -330,7 +330,7 @@ function onRootKeydown(event: KeyboardEvent) {
             inputmode="text"
             autocomplete="off"
             :placeholder="'页码 1–' + Math.max(count, 1) + ' 或 2027-01-01'"
-            class="min-h-touch w-52 min-w-0 rounded-md border border-border-strong bg-surface px-3 py-1.5 text-small text-ink focus-visible:outline-none focus-visible:shadow-focus"
+            class="min-h-touch w-52 min-w-0 rounded-md border border-border-strong bg-input-bg px-3 py-1.5 text-small text-ink focus-visible:outline-none focus-visible:shadow-focus"
             @keydown.left.stop
             @keydown.right.stop
             @keydown.home.stop
