@@ -20,7 +20,7 @@ const toneClass = computed(() => {
 
 <template>
   <span
-    class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-caption"
+    class="inline-flex items-center gap-1 rounded-pill px-2 py-0.5 text-caption"
     :class="toneClass"
     :data-visibility="state"
   >

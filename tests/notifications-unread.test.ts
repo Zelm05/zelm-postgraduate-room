@@ -26,18 +26,29 @@ function createFakeDb(initial: NotificationRow[] = []) {
 
   function run(sql: string, args: unknown[]) {
     log.push({ sql, args })
-    if (sql.startsWith('SELECT COUNT(*)')) {
+    // F2：未读数 COUNT（is_read = 0）仍按 userId 统计
+    if (sql.includes('COUNT(*) AS c') && sql.includes('is_read = 0')) {
       const [userId] = args as [number]
       const c = rows.filter((r) => r.user_id === userId && r.is_read === 0).length
       return { results: [{ c }] }
     }
-    if (sql.startsWith('SELECT')) {
+    // F2：分页 total COUNT（同筛选条件全部条数，非未读）
+    if (sql.startsWith('SELECT COUNT(*) AS total')) {
       const userId = args[0] as number
-      const types = args.slice(1, -1) as string[]
-      const limit = args[args.length - 1] as number
+      const types = args.slice(1) as string[]
       let list = rows.filter((r) => r.user_id === userId)
       if (types.length) list = list.filter((r) => types.includes(r.type))
-      list = [...list].sort((a, b) => (a.created_at < b.created_at ? 1 : -1) || b.id - a.id).slice(0, limit)
+      return { results: [{ total: list.length }] }
+    }
+    if (sql.startsWith('SELECT')) {
+      const hasOffset = sql.includes('OFFSET ?')
+      const userId = args[0] as number
+      const types = hasOffset ? (args.slice(1, -2) as string[]) : (args.slice(1, -1) as string[])
+      const limit = hasOffset ? (args[args.length - 2] as number) : (args[args.length - 1] as number)
+      const offset = hasOffset ? (args[args.length - 1] as number) : 0
+      let list = rows.filter((r) => r.user_id === userId)
+      if (types.length) list = list.filter((r) => types.includes(r.type))
+      list = [...list].sort((a, b) => (a.created_at < b.created_at ? 1 : -1) || b.id - a.id).slice(offset, offset + limit)
       return {
         results: list.map((r) => ({ ...r, actor_nickname: null, actor_avatar: null })),
       }
@@ -153,6 +164,23 @@ describe('countUnreadNotifications / 已读回执后的 unreadCount', () => {
     // 越权改他人通知不生效
     expect(await markNotificationRead(db, 4, 2)).toBe(false)
     expect(rows.find((r) => r.id === 4)?.is_read).toBe(0)
+  })
+
+  it('F2：分页返回 total/hasMore，offset 生效且未读数仍为全量', async () => {
+    const { db } = createFakeDb(makeRows())
+    const first = await listNotifications(db, 2, { limit: 2, offset: 0 })
+    expect(first.items.map((n) => n.id)).toEqual([2, 1])
+    expect(first.total).toBe(3)
+    expect(first.hasMore).toBe(true)
+    expect(first.unreadCount).toBe(2)
+    const second = await listNotifications(db, 2, { limit: 2, offset: 2 })
+    expect(second.items.map((n) => n.id)).toEqual([3])
+    expect(second.total).toBe(3)
+    expect(second.hasMore).toBe(false)
+    const filtered = await listNotifications(db, 2, { types: ['system'], limit: 20, offset: 0 })
+    expect(filtered.total).toBe(1)
+    expect(filtered.items.map((n) => n.id)).toEqual([2])
+    expect(filtered.unreadCount).toBe(2)
   })
 
   it('全部已读返回变化条数，之后未读数为 0，且不影响他人', async () => {

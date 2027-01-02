@@ -24,6 +24,9 @@ export const ROUTES = {
   settings: '/settings',
   admin: '/admin',
   adminAnnouncements: '/admin/announcements',
+  meFavorites: '/me/favorites',
+  adminReports: '/admin/reports',
+  adminDashboard: '/admin/dashboard',
 
   tools: '/tools',
 } as const
@@ -84,6 +87,9 @@ export const ROUTE_AUTH_META = {
   notifications: { requiresAuth: true, requiresAdmin: false },
   me: { requiresAuth: true, requiresAdmin: false },
   myBadges: { requiresAuth: true, requiresAdmin: false },
+  myFavorites: { requiresAuth: true, requiresAdmin: false },
+  adminReports: { requiresAuth: true, requiresAdmin: true },
+  adminDashboard: { requiresAuth: true, requiresAdmin: true },
   settings: { requiresAuth: true, requiresAdmin: false },
   admin: { requiresAuth: true, requiresAdmin: true },
   tools: { requiresAuth: false, requiresAdmin: false },

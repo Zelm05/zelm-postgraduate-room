@@ -21,7 +21,7 @@ const authorPath = computed(() =>
 <template>
   <BaseCard as="article" interactive class="p-4 md:p-6">
     <div class="flex items-start gap-3">
-      <AppSmartLink :to="authorPath" :aria-label="'查看 ' + post.author.nickname + ' 的主页'" class="shrink-0 rounded-full focus-visible:outline-none focus-visible:shadow-focus">
+      <AppSmartLink :to="authorPath" :aria-label="'查看 ' + post.author.nickname + ' 的主页'" class="shrink-0 rounded-pill focus-visible:outline-none focus-visible:shadow-focus">
         <BaseAvatar :name="post.author.nickname" :src="post.author.avatar_url" size="md" />
       </AppSmartLink>
       <div class="min-w-0 flex-1">

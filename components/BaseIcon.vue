@@ -35,6 +35,12 @@ type IconName =
   | 'award'
   | 'mail'
   | 'ban'
+  | 'timer'
+  | 'breath'
+  | 'countdown'
+  | 'flag'
+  | 'chart'
+  | 'cloud'
 
 const props = withDefaults(defineProps<{
   name: IconName
@@ -80,6 +86,16 @@ const PATHS: Record<IconName, string[]> = {
   'award': ['M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM8.5 13L7 21l5-2 5 2-1.5-8'],
   'mail': ['M4 6h16v12H4zM4 7l8 6 8-6'],
   'ban': ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM6 6l12 12'],
+  // 番茄钟：带芽叶的计时盘
+  'timer': ['M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z', 'M12 5c0-2 1.4-3 3.4-3.2', 'M12 5c-.2-1.7-1.4-2.8-3.2-3', 'M12 9.5V13l2.4 1.8'],
+  // 4-7-8 呼吸：三道气流
+  'breath': ['M4 8.5c1.8-2 3.8-2 5.6 0s3.8 2 5.6 0 3.2-1.6 4.8-1.2', 'M4 12.5c1.8-2 3.8-2 5.6 0s3.8 2 5.6 0 3.2-1.6 4.8-1.2', 'M5.5 16.5c1.5-1.6 3.2-1.6 4.7 0s3.2 1.6 4.7 0'],
+  // 考研倒计时：沙漏
+  'countdown': ['M7 4h10M7 20h10', 'M8 4c0 4 4 5 4 8s-4 4-4 8', 'M16 4c0 4-4 5-4 8s4 4 4 8', 'M9.5 18.5h5'],
+  // F4：举报旗帜 / 数据看板 / 云同步
+  'flag': ['M5 21V4', 'M5 5h10l-1.5 3.5L15 12H5'],
+  'chart': ['M4 20h16', 'M7 16v-5', 'M12 16V6', 'M17 16v-8'],
+  'cloud': ['M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18Z'],
 }
 
 const SIZE_CLASS: Record<NonNullable<typeof props.size>, string> = {

@@ -55,23 +55,33 @@ export async function createNotification(db: D1DatabaseLike, input: CreateNotifi
     .run()
 }
 
+export interface NotificationListOptions {
+  types?: NotificationType[]
+  limit?: number
+  /** F2：分页偏移（默认 0），与 limit 一起做 LIMIT ? OFFSET ? */
+  offset?: number
+}
+
 export async function listNotifications(
   db: D1DatabaseLike,
   userId: number,
-  opts: { types?: NotificationType[]; limit?: number } = {},
-): Promise<{ items: NotificationItem[]; unreadCount: number }> {
+  opts: NotificationListOptions = {},
+): Promise<{ items: NotificationItem[]; unreadCount: number; total: number; hasMore: boolean }> {
   const limit = Math.min(Math.max(Math.trunc(opts.limit ?? 50) || 50, 1), 100)
-  let sql = "SELECT n.id, n.type, n.title, n.content, n.link, n.is_read, n.created_at, n.actor_id, u.nickname AS actor_nickname, u.avatar_url AS actor_avatar FROM notifications n LEFT JOIN users u ON u.id = n.actor_id WHERE n.user_id = ?"
-  const binds: unknown[] = [userId]
+  const offset = Math.max(Math.trunc(opts.offset ?? 0) || 0, 0)
   const types = (opts.types ?? []).filter((t) => NOTIFICATION_TYPES.includes(t))
-  if (types.length) {
-    sql += " AND n.type IN (" + types.map(() => '?').join(', ') + ')'
-    binds.push(...types)
-  }
-  sql += ' ORDER BY n.created_at DESC, n.id DESC LIMIT ?'
-  binds.push(limit)
+  const whereSql = 'n.user_id = ?' + (types.length ? ' AND n.type IN (' + types.map(() => '?').join(', ') + ')' : '')
+  const whereBinds: unknown[] = [userId, ...types]
 
-  const { results } = await db.prepare(sql).bind(...binds).all<NotificationRow>()
+  let sql = "SELECT n.id, n.type, n.title, n.content, n.link, n.is_read, n.created_at, n.actor_id, u.nickname AS actor_nickname, u.avatar_url AS actor_avatar FROM notifications n LEFT JOIN users u ON u.id = n.actor_id WHERE " + whereSql + ' ORDER BY n.created_at DESC, n.id DESC LIMIT ? OFFSET ?'
+  const { results } = await db.prepare(sql).bind(...whereBinds, limit, offset).all<NotificationRow>()
+
+  // F2：total 为同筛选条件的全部条数（非未读数），未读数仍由 countUnreadNotifications 全量统计
+  const totalRow = await db
+    .prepare('SELECT COUNT(*) AS total FROM notifications n WHERE ' + whereSql)
+    .bind(...whereBinds)
+    .first<{ total: number }>()
+  const total = Number(totalRow?.total ?? 0)
   const unreadCount = await countUnreadNotifications(db, userId)
 
   const items: NotificationItem[] = results.map((row) => ({
@@ -87,7 +97,7 @@ export async function listNotifications(
       : null,
   }))
 
-  return { items, unreadCount }
+  return { items, unreadCount, total, hasMore: offset + items.length < total }
 }
 
 // 阶段 7（m15398）：未读数唯一统计入口——通知列表、未读数接口、已读回执统一复用本函数

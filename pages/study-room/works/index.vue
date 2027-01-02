@@ -23,11 +23,24 @@ if (import.meta.server) await mineAsync
 
 const works = computed<WorkItem[]>(() => mineAsync.data.value ?? [])
 
-const listState = computed<'login' | 'error' | 'empty' | 'loading' | 'ready'>(() => {
+// F1 轻量搜索：客户端对 title/tags/description/content/url 做不区分大小写子串匹配
+const keyword = ref('')
+const filteredWorks = computed<WorkItem[]>(() => {
+  const list = works.value
+  const needle = keyword.value.trim().toLowerCase()
+  if (!needle) return list
+  return list.filter((item) => {
+    const fields = [item.title, item.description, Array.isArray(item.tags) ? item.tags.join(' ') : '']
+    return fields.some((field) => (field ?? '').toLowerCase().includes(needle))
+  })
+})
+
+const listState = computed<'login' | 'error' | 'empty' | 'empty-search' | 'loading' | 'ready'>(() => {
   if (!loggedIn.value) return 'login'
   if (mineAsync.error.value) return 'error'
   if (mineAsync.status.value === 'pending') return 'loading'
   if (!works.value.length) return 'empty'
+  if (!filteredWorks.value.length) return 'empty-search'
   return 'ready'
 })
 
@@ -135,16 +148,38 @@ useHead({ title: computed(() => `项目作品 · ${config.value['site.title']}`)
         title="还没有项目作品"
         description=""
       />
-      <WorkGrid
-        v-else
-        :works="works"
-        :heading-level="3"
-        owner
-        :busy="busyId !== null"
-        @edit="openEdit"
-        @toggle="togglePublic"
-        @remove="removeWork"
-      />
+      <template v-else>
+        <div class="mb-4 flex flex-wrap items-center gap-2">
+          <label for="work-search" class="sr-only">搜索项目作品</label>
+          <input
+            id="work-search"
+            v-model="keyword"
+            type="search"
+            name="q"
+            autocomplete="off"
+            maxlength="60"
+            placeholder="搜索项目作品标题、简介或标签"
+            class="min-h-touch min-w-0 flex-1 rounded-md border border-border-strong bg-input-bg px-3 py-2 text-small text-ink focus-visible:outline-none focus-visible:shadow-focus sm:max-w-md"
+          >
+          <BaseButton v-if="keyword" variant="ghost" size="sm" @click="keyword = ''">清空</BaseButton>
+        </div>
+        <EmptyState
+          v-if="listState === 'empty-search'"
+          preset="L-6"
+          title="没有匹配的项目作品"
+          description="换个关键词试试，或清空搜索。"
+        />
+        <WorkGrid
+          v-else
+          :works="filteredWorks"
+          :heading-level="3"
+          owner
+          :busy="busyId !== null"
+          @edit="openEdit"
+          @toggle="togglePublic"
+          @remove="removeWork"
+        />
+      </template>
     </BaseSection>
 
     <ContentEditorDialog

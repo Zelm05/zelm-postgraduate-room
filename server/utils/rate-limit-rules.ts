@@ -39,6 +39,9 @@ export const RATE_LIMIT_RULES: readonly RateLimitRule[] = [
   { id: 'me:delete', methods: ['POST'], match: { kind: 'path', value: '/api/me/delete' }, windowMs: 10 * MINUTE, max: 3, scope: 'me:delete' },
   // 阶段 6（公告系统）：后台公告写接口（站长 + 管理员），账号维度限流 10 分钟 60 次
   { id: 'admin-announcements:write', methods: ['POST'], match: { kind: 'regex', source: '^/api/admin/announcements(?:/[^/]+/(?:update|delete|toggle))?$' }, windowMs: 10 * MINUTE, max: 60, scope: 'admin-announcements:write' },
+  // F4（v11 D-055）：工具云同步与帖子举报
+  { id: 'me:tools', methods: ['PUT'], match: { kind: 'path', value: '/api/me/tools' }, windowMs: 10 * MINUTE, max: 60, scope: 'me:tools' },
+  { id: 'reports:create', methods: ['POST'], match: { kind: 'path', value: '/api/reports' }, windowMs: 10 * MINUTE, max: 10, scope: 'reports:create' },
 ]
 
 export function rateLimitRuleMatches(rule: RateLimitRule, pathname: string): boolean {

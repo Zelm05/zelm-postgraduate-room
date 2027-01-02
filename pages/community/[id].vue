@@ -154,6 +154,50 @@ async function toggleFavorite() {
   }
 }
 
+// —— F4（D-055）：举报帖子 ——
+const reportOpen = ref(false)
+const reportReason = ref('')
+const reportPending = ref(false)
+const reportNotice = ref('')
+const reportTargetType = ref<'post' | 'comment'>('post')
+const reportTargetId = ref(0)
+
+function openReport() {
+  if (!requireLogin() || !post.value) return
+  reportTargetType.value = 'post'
+  reportTargetId.value = post.value.id
+  reportReason.value = ''
+  reportNotice.value = ''
+  reportOpen.value = true
+}
+
+function openCommentReport(commentId: number) {
+  if (!requireLogin()) return
+  reportTargetType.value = 'comment'
+  reportTargetId.value = commentId
+  reportReason.value = ''
+  reportNotice.value = ''
+  reportOpen.value = true
+}
+
+async function submitReport() {
+  if (!post.value || reportPending.value) return
+  const reason = reportReason.value.trim()
+  if (!reason || Array.from(reason).length > 500) { reportNotice.value = '请填写 1–500 字的举报理由'; return }
+  reportPending.value = true
+  reportNotice.value = ''
+  try {
+    await $fetch('/api/reports', { method: 'POST', body: { targetType: reportTargetType.value, targetId: reportTargetId.value, reason } })
+    reportOpen.value = false
+    actionError.value = '举报已提交，感谢反馈'
+  } catch (e) {
+    const data = (e as { data?: { message?: string } })?.data
+    reportNotice.value = data?.message || '举报提交失败，请稍后再试'
+  } finally {
+    reportPending.value = false
+  }
+}
+
 // —— 评论：提交 / 删除 ——
 const commentText = ref('')
 const commentError = ref('')
@@ -311,7 +355,28 @@ useHead({
                 <BaseIcon name="shield" size="sm" />
                 {{ post.pinned ? '取消置顶' : '置顶' }}
               </BaseButton>
+
+              <BaseButton variant="ghost" size="sm" @click="openReport">
+                <BaseIcon name="flag" size="sm" />
+                举报
+              </BaseButton>
             </div>
+            <form v-if="reportOpen" class="mt-4 rounded-md border border-border bg-surface-muted p-4" @submit.prevent="submitReport">
+              <label for="report-reason" class="block text-small font-medium text-ink">举报理由</label>
+              <textarea
+                id="report-reason"
+                v-model="reportReason"
+                rows="3"
+                maxlength="500"
+                placeholder="请说明举报原因（1–500 字）"
+                class="mt-2 w-full rounded-md border border-border-strong bg-input-bg px-3 py-2 text-small text-ink"
+              />
+              <p v-if="reportNotice" role="alert" class="mt-2 text-small text-danger">{{ reportNotice }}</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <BaseButton type="submit" size="sm" :disabled="reportPending">提交举报</BaseButton>
+                <BaseButton type="button" variant="secondary" size="sm" @click="reportOpen = false">取消</BaseButton>
+              </div>
+            </form>
             <p v-if="actionError" role="alert" class="mt-3 text-small text-danger">{{ actionError }}</p>
           </article>
 
@@ -337,6 +402,7 @@ useHead({
                   :comment="comment"
                   :deleting="deletingId === comment.id"
                   @delete="deleteComment"
+                  @report="openCommentReport"
                 />
               </ul>
               <div v-else class="mt-2">

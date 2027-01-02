@@ -65,6 +65,10 @@ export const WRITE_ROUTE_TEMPLATES: Array<{ method: string; path: string }> = [
   { method: 'POST', path: '/api/admin/announcements/:id/update' },
   { method: 'POST', path: '/api/admin/announcements/:id/delete' },
   { method: 'POST', path: '/api/admin/announcements/:id/toggle' },
+  // F4（v11 D-055）：工具云同步 / 举报 / 举报审核
+  { method: 'PUT', path: '/api/me/tools' },
+  { method: 'POST', path: '/api/reports' },
+  { method: 'POST', path: '/api/admin/reports/:id/status' },
 ]
 
 /** 模板 → 正则（:param 匹配一个非 / 段）；纯函数，无 Node API，供中间件与测试共用 */

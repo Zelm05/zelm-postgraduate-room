@@ -13,7 +13,7 @@ withDefaults(defineProps<{
   <component
     :is="as"
     class="rounded-lg border border-border bg-surface shadow-sm"
-    :class="interactive ? 'transition-shadow hover:shadow-md' : ''"
+    :class="interactive ? 'transition-[box-shadow,border-color] duration-200 ease-out hover:shadow-md hover:border-border-strong motion-reduce:transition-none' : ''"
   >
     <slot />
   </component>

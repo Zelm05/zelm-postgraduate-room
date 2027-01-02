@@ -27,10 +27,23 @@ const subjects = computed<SubjectOption[]>(() => config.value['resources.subject
 const subjectCodes = computed(() => subjects.value.map((s) => s.value))
 const selected = ref<SubjectCode | null>(null)
 
+// F1 轻量搜索：客户端对 title/tags/description/content/url 做不区分大小写子串匹配，与科目筛选叠加
+const keyword = ref('')
+function normalizeSearch(raw: string): string {
+  return raw.trim().toLowerCase()
+}
+function matchText(haystack: string, needle: string): boolean {
+  return haystack.toLowerCase().includes(needle)
+}
 const filtered = computed<ResourceItem[]>(() => {
   const list = resources.value ?? []
-  if (!selected.value) return list
-  return list.filter((item) => item.subject === selected.value)
+  const bySubject = selected.value ? list.filter((item) => item.subject === selected.value) : list
+  const needle = normalizeSearch(keyword.value)
+  if (!needle) return bySubject
+  return bySubject.filter((item) => {
+    const fields = [item.title, Array.isArray(item.tags) ? item.tags.join(' ') : '', item.url]
+    return fields.some((field) => matchText(field ?? '', needle))
+  })
 })
 
 const listState = computed<'login' | 'error' | 'empty-all' | 'empty-filter' | 'loading' | 'ready'>(() => {
@@ -58,6 +71,7 @@ function onSelect(value: SubjectCode | null) {
 
 function resetFilter() {
   selected.value = null
+  keyword.value = ''
 }
 
 function retryResources() {
@@ -159,6 +173,21 @@ useHead({ title: computed(() => `资料库 · ${config.value['site.title']}`) })
       <SkeletonResourceList v-else-if="listState === 'loading'" />
 
       <template v-else>
+        <div class="mb-4 flex flex-wrap items-center gap-2">
+          <label for="resource-search" class="sr-only">搜索资料</label>
+          <input
+            id="resource-search"
+            v-model="keyword"
+            type="search"
+            name="q"
+            autocomplete="off"
+            maxlength="60"
+            placeholder="搜索资料标题、标签或链接"
+            class="min-h-touch min-w-0 flex-1 rounded-md border border-border-strong bg-input-bg px-3 py-2 text-small text-ink focus-visible:outline-none focus-visible:shadow-focus sm:max-w-md"
+          >
+          <BaseButton v-if="keyword" variant="ghost" size="sm" @click="keyword = ''">清空</BaseButton>
+        </div>
+
         <SubjectFilter :subjects="subjects" :current="selected" @select="onSelect" />
 
         <EmptyState
@@ -171,6 +200,7 @@ useHead({ title: computed(() => `资料库 · ${config.value['site.title']}`) })
         <EmptyState
           v-else-if="listState === 'empty-filter'"
           preset="L-5"
+          :description="keyword.trim() ? '没有匹配关键词的资料，清空搜索或换个关键词试试。' : ''"
           @action="resetFilter"
         />
 

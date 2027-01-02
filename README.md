@@ -1,31 +1,31 @@
 # Zelm Postgraduate Room
 
-> 面向考研伙伴的**考研交友学习社区**：三类个人内容空间（生活记录直接是一本 3D 摊开的书 / 资料库四科 / 项目作品）、公共空间帖子广场（最新 / 最热 / 公开内容 / 我的四 tab，页码分页，站长可置顶）与「公开内容」（聚合日记 / 作品 / 资料）、任意同学可发的私信与通知、个人主页、设置（含修改密码 / 黑名单 / 8 个预设头像 / 从电脑上传头像）、学习工具（`/tools` 六卡 + 6 个独立工具页 + 站长推荐快捷网页）、勋章墙与管理后台（用户 / 内容 5 tab / 站点配置 / 公告管理）。v5 起时光胶囊、情绪树洞、每日打卡入口已下线（数据表保留，阶段 10 标注为「已建表未启用」）。阶段 1–10 框架层加固（本地完成，未部署）：安全响应头与分类缓存、全量写接口限流 + 429 结构化日志、过期数据惰性清理、私域 robots noindex、导航单源化 + typecheck/smoke 脚本、canonical 白名单 + sitemap、公告管理后台、通知未读计数与 5s 轮询、删除内容级联清理附件、401 自动弹登录框、后台内容 5 tab 分页搜索、公开流 kind/q 契约收敛 + 账号导出/注销。v6 新增正文附件与头像上传（Supabase Storage，5MB 上限、图片压缩到 400KB 内）、头部精简（去「更多」/全屏/浅薄荷主题）、首页双 CTA、生活记录唯一一本书、弹窗居中。
+> 面向考研伙伴的**考研交友学习社区**：三类个人内容空间（生活记录直接是一本 3D 摊开的书 / 资料库四科 / 项目作品）、公共空间帖子广场（最新 / 最热 / 公开内容 / 我的四 tab，页码分页，站长可置顶）与「公开内容」（聚合日记 / 作品 / 资料）、任意同学可发的私信与通知、个人主页、设置（含修改密码 / 黑名单 / 8 个预设头像 / 从电脑上传头像）、学习工具（`/tools` 六卡 + 6 个独立工具页 + 站长推荐快捷网页）、勋章墙与管理后台（用户 / 内容 5 tab / 站点配置 / 公告管理 / 举报审核 / 数据看板）。v5 起时光胶囊、情绪树洞、每日打卡入口已下线（数据表保留，阶段 10 标注为「已建表未启用」）。阶段 1–10 框架层加固（本地完成，未部署）：安全响应头与分类缓存、全量写接口限流 + 429 结构化日志、过期数据惰性清理、私域 robots noindex、导航单源化 + typecheck/smoke 脚本、canonical 白名单 + sitemap、公告管理后台、通知未读计数与 5s 轮询、删除内容级联清理附件、401 自动弹登录框、后台内容 5 tab 分页搜索、公开流 kind/q 契约收敛 + 账号导出/注销。v6 新增正文附件与头像上传（Supabase Storage，5MB 上限、图片压缩到 400KB 内）、头部精简（去「更多」/全屏/浅薄荷主题）、首页双 CTA、生活记录唯一一本书、弹窗居中。
 >
-> Nuxt 3 + Nitro（`cloudflare_module`）构建，运行于 Cloudflare Workers，数据存于 Cloudflare D1（29 张表）。**v10 已上线**：**https://luminae.dpdns.org**（2026-12-25 作品附件保存失败修复、D1 真读写复验、去「我的空间 · 」前缀、跳转示例日 2027-01-01、书页点击创建、心情改天气（迁移 0014）、删引导小字、设置页头部、回退优化，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`），更早 `e9e7048c`（v6）/ `9e94d060`（v4）/ `87a18f81`（v3））。
+> Nuxt 3 + Nitro（`cloudflare_module`）构建，运行于 Cloudflare Workers，数据存于 Cloudflare D1（线上 29 张表 / 本地含 F4 迁移 0015 共 31 张表）。**v10 已上线**：**https://luminae.dpdns.org**（2026-12-25 作品附件保存失败修复、D1 真读写复验、去「我的空间 · 」前缀、跳转示例日 2027-01-01、书页点击创建、心情改天气（迁移 0014）、删引导小字、设置页头部、回退优化，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`），更早 `e9e7048c`（v6）/ `9e94d060`（v4）/ `87a18f81`（v3））。
 
 ## 文档索引
 
 | 文档 | 版本 | 用途 |
 | --- | --- | --- |
 | [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md) | v3.8 | 项目定位、目标、角色权限、功能域、约束（v10） |
-| [docs/IA.md](docs/IA.md) | v4.0 | 信息架构、路由表、页面规格、状态文案（阶段 1–10 同步） |
-| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | v2.12 | 设计 token、排版、栅格、组件与 §5.3 约束（苔绿窗台主题 + 昼夜循环背景 + 苔绿箭头光标） |
-| [docs/DATABASE.md](docs/DATABASE.md) | v3.12 | 29 表结构、迁移 0000–0014、seed 定稿（v10）、六张遗留表标注、导出/注销查询层、安全约束 |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | v1.45 | D-001 ~ D-051 决策、P-005 已关闭、D-049 深色星空、D-050 暖灯书房、D-051 T1–T5 苔绿窗台主题整改 |
-| [docs/PROGRESS.md](docs/PROGRESS.md) | v4.6 | v1–v10 全部阶段收口；v10 已上线；T1–T5 苔绿窗台本地完成、部署轮另开 |
-| [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) | v4.2 | 全站验收报告（v10 本地 + 线上 + 阶段 1–10 + U0–U4 + T1–T5 苔绿窗台本地验收） |
-| [docs/HANDOFF.md](docs/HANDOFF.md) | v4.2 | 交付说明、本地怎么跑、管理后台说明、部署记录（§7，含 §7.0d v10 + §7.0e 加固 + §7.0f U 轮 + §7.0g v2.11 + §7.0h T1–T5 苔绿窗台） |
+| [docs/IA.md](docs/IA.md) | v4.1 | 信息架构、路由表、页面规格、状态文案（F4 同步） |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | v2.16 | 设计 token、排版、栅格、组件与 §5.3 约束（苔绿窗台主题 + 昼夜循环背景 + 苔绿箭头光标 + P0–P3 打磨 + F4 零新增硬编码色值） |
+| [docs/DATABASE.md](docs/DATABASE.md) | v3.13 | 31 表结构（线上 29）、迁移 0000–0015（0015 仅本地）、seed 定稿（v10）、六张遗留表标注、导出/注销查询层、安全约束 |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | v1.49 | D-001 ~ D-055 决策、P-005 已关闭、D-049 深色星空、D-050 暖灯书房、D-051 T1–T5 苔绿窗台、D-052 T6 视觉修正、D-053 P0–P3 打磨、D-054 F1–F3 零迁移功能增强、D-055 F4 六项功能增强 |
+| [docs/PROGRESS.md](docs/PROGRESS.md) | v4.10 | v1–v10 全部阶段收口；v10 已上线；T1–T6、P0–P3、F1–F4 本地完成、部署轮另开 |
+| [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) | v4.7 | 全站验收报告（v10 本地 + 线上 + 阶段 1–10 + U0–U4 + T1–T6 + P0–P3 + F1–F4 本地验收） |
+| [docs/HANDOFF.md](docs/HANDOFF.md) | v4.7 | 交付说明、本地怎么跑、管理后台六模块说明、部署记录（§7，含 §7.0d v10 + §7.0e 加固 + §7.0f U 轮 + §7.0g v2.11 + §7.0h T1–T5 苔绿窗台） |
 | [docs/SECRETS.md](docs/SECRETS.md) | v2.0 | 部署所需的密钥 / 资源清单（值不入库；含 Supabase 三项、v10 部署摘要、阶段加固密钥口径） |
 
-> 当前状态：T1–T5 苔绿窗台主题整改已本地完成、部署轮另开；线上仍为 v10（Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）。
+> 当前状态：T1–T6 主题、P0–P3 打磨与 F1–F4 功能增强已本地完成、部署轮另开；线上仍为 v10（Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）。
 
 ## 技术栈
 
 - Nuxt 3（Vue 3，SSR）+ Nitro，生产构建 preset `cloudflare_module`
 - Tailwind CSS（`@nuxtjs/tailwindcss`）+ `assets/css/tokens.css`（苔绿窗台设计 token，换主题只改 tokens）
 - Cloudflare D1（SQLite，binding `DB`）；Workers Assets（binding `ASSETS`，`.output/public`）
-- 原生 SQL 参数化查询（`queries/*.ts`）+ 原生 `.sql` 迁移（`migrations/0000–0014`）；**不引 drizzle**（P-005 已关闭）
+- 原生 SQL 参数化查询（`queries/*.ts`）+ 原生 `.sql` 迁移（`migrations/0000–0015`，0015 仅本地）；**不引 drizzle**（P-005 已关闭）
 - 认证：自建邮箱 + 密码（PBKDF2-HMAC-SHA256，Web Crypto）、HttpOnly cookie `zelm_session`、会话表 `sessions`
 - 改邮箱：v7 起图形验证码人机验证（`GET /api/captcha` + `POST /api/me/email`，`human_checks` 表，迁移 0011），不发邮件、无邮件依赖；`server/utils/resend.ts` 已删除（阶段 5，如需恢复见 DATABASE.md）
 - 附件存储：Supabase Storage（原生 fetch，`SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` / `SUPABASE_BUCKET` 运行时读取，线上已配置；未配置时上传 503「存储服务尚未配置，请联系站长」）
@@ -37,7 +37,7 @@
 
 ```bash
 npm install                 # 安装依赖（postinstall 自动执行 nuxt prepare 生成 .nuxt 类型）
-npm run db:migrate:local    # 本地 D1 应用 migrations/0000–0014（29 表）
+npm run db:migrate:local    # 本地 D1 应用 migrations/0000–0015（31 表）
 npm run db:seed:local       # 本地 D1 灌入 seeds/seed.sql（幂等：先清空 29 表再插固定 id）
 npx nuxt dev --port 3020 --host 127.0.0.1   # 开发服务器（Nitro 自动按 cloudflare-dev 模拟，注入 event.context.cloudflare.env.DB）
 ```
@@ -85,7 +85,7 @@ npx nuxt dev --port 3020 --host 127.0.0.1   # 开发服务器（Nitro 自动按 
 
 ## 部署
 
-> **当前状态（v10 已上线，T1–T5 苔绿窗台主题整改本地完成、部署轮另开）**：线上为 2026-12-25 的 v10 覆盖部署（Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）。阶段 1–10 的改动（安全头/缓存/限流/清理/robots/导航单源/typecheck+smoke/canonical+sitemap/公告后台/通知未读轮询/附件级联清理/401 弹框/后台 5 tab/导出注销）尚未部署，部署前先 `npm test` → `npm run typecheck` → `NODE_ENV=production npm run build` → `npm run smoke:http`。
+> **当前状态（v10 已上线，T1–T6 苔绿窗台主题与视觉修正本地完成、部署轮另开）**：线上为 2026-12-25 的 v10 覆盖部署（Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）。阶段 1–10 的改动（安全头/缓存/限流/清理/robots/导航单源/typecheck+smoke/canonical+sitemap/公告后台/通知未读轮询/附件级联清理/401 弹框/后台 5 tab/导出注销）尚未部署，部署前先 `npm test` → `npm run typecheck` → `NODE_ENV=production npm run build` → `npm run smoke:http`。
 > （历史 v6 部署摘要）v6 统一覆盖部署（Worker `zelm-postgraduate-study-room`，自定义域 **https://luminae.dpdns.org**，Version ID `e9e7048c-a24d-4ea0-bba2-6d471bc5cb74`，回滚点 `7a8acb3c-2273-4676-abaa-d356428c42f6`（v5），更早 `9e94d060-b69b-4888-8f80-83a4d583b09f`（v4）、`87a18f81-d98d-458f-95d7-489b0c0f2ac0`（v3）、`6fa07333-049d-4e7f-b01f-94e449c962e1`；远程 D1 备份 `C:/Users/17632.YU-7/.dsh/zelm-d1-backup-v6/zelm-study-room-before-v6.sql`，已应用 0000–0010，灌入 v6 seed：users 4（id1 Zelm）、friendships 5、diaries/resources/works 0、checkins/time_capsules/tree_holes 0、attachments/tool_shortcuts 0、announcements active 0、posts 3（pinned=0）、nav.items 7 项含 tools、site_config 10 键、sessions/rate_limits 0）。后续部署沿用 `npm run db:migrate:remote` → 按需 `npm run db:seed:remote`（清空 28 表慎用）→ `npm run build` → `npm run deploy`。
 > `wrangler.toml` 的 `database_id` 为 `zelm-study-room`（`9cc127cb-8c75-4b6d-9d03-429ca0f80daa`），`name = zelm-postgraduate-study-room`。
 > 部署记录见 [docs/HANDOFF.md §7](docs/HANDOFF.md)（§7.0d v10、§7.0c v9、§7.0a v7、§7.0 v6）与 [docs/DECISIONS.md D-048](docs/DECISIONS.md)。

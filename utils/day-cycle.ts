@@ -288,6 +288,24 @@ const rgbCss = (c: Rgb, alpha = 1): string => {
   return alpha >= 1 ? 'rgb(' + r + ' ' + g + ' ' + b + ')' : 'rgb(' + r + ' ' + g + ' ' + b + ' / ' + alpha.toFixed(3) + ')'
 }
 
+/** 柔光束：从日轮位置向外的锥形渐变（每条窄束用近透明边过渡，再叠 blur，避免硬边斜条纹） */
+function buildSunRays(sky: DaySky): string {
+  const beams: Array<[number, number, number]> = [
+    [126, 9, 0.55], [148, 6, 0.34], [170, 10, 0.5], [194, 5, 0.3],
+    [214, 8, 0.4], [238, 6, 0.26], [258, 7, 0.2],
+  ]
+  const stops: string[] = ['transparent 0deg']
+  for (const [center, half, alpha] of beams) {
+    const a = center - half
+    const b = center + half
+    stops.push('transparent ' + (a - 4).toFixed(1) + 'deg')
+    stops.push(rgbCss(sky.raysC, alpha) + ' ' + a.toFixed(1) + 'deg ' + b.toFixed(1) + 'deg')
+    stops.push('transparent ' + (b + 4).toFixed(1) + 'deg')
+  }
+  stops.push('transparent 360deg')
+  return 'conic-gradient(from 0deg at ' + pct(sky.sunX) + ' ' + pct(sky.sunY) + ', ' + stops.join(', ') + ')'
+}
+
 export interface DayCycleStyles {
   base: string
   orb: string
@@ -302,7 +320,7 @@ export function buildDayCycleStyles(sky: DaySky): DayCycleStyles {
   return {
     base: 'linear-gradient(158deg, ' + rgbCss(sky.bg3) + ', ' + rgbCss(sky.bg1) + ' 48%, ' + rgbCss(sky.bg2) + ')',
     orb: 'radial-gradient(circle, ' + rgbCss(sky.orb) + ' 0%, transparent 62%)',
-    sunRays: 'repeating-linear-gradient(112deg, transparent 0 64px, ' + rgbCss(sky.raysC) + ' 64px 118px, transparent 118px 232px)',
+    sunRays: buildSunRays(sky),
     sun: 'radial-gradient(circle at 42% 42%, ' + rgbCss([255, 255, 255], 0.92) + ' 0%, ' + rgbCss(sky.sunC) + ' 44%, transparent 74%)',
     leaf: rgbCss(sky.leafC),
     vignette: 'radial-gradient(120% 95% at 50% 42%, transparent 54%, ' + rgbCss([12, 30, 14], sky.vgOp) + ' 100%)',
@@ -321,7 +339,8 @@ const triplet = (c: Rgb): string => c.map((v) => Math.round(v)).join(' ')
 /** 写进 body 的完整时段 CSS 变量串；--color-* 写 RGB 三元组供 tailwind rgb(var()/<alpha>) 使用；昼夜驱动的星尘点阵/星点透明度也由此下发 */
 export function buildDayCycleBodyStyle(sky: DaySky): string {
   const hover = mixRgb(sky.acc, [255, 255, 255], 0.14)
-  const strong = mixRgb(sky.bd, sky.acc, 0.42)
+  const strong = mixRgb(sky.bd, sky.acc, 0.65)
+  const accentSoft = mixRgb(sky.card, sky.acc, 0.16)
   const dot = clamp01(0.35 - sky.starOp * 0.35)
   const star = clamp01(sky.starOp)
   const nightPalette = sky.bg1[0] < 60
@@ -334,6 +353,7 @@ export function buildDayCycleBodyStyle(sky: DaySky): string {
     ['--color-ink-faint', triplet(sky.faint)],
     ['--color-accent', triplet(sky.acc)],
     ['--color-accent-hover', triplet(hover)],
+    ['--color-accent-soft', triplet(accentSoft)],
     ['--color-on-accent', triplet(sky.on)],
     ['--color-border', triplet(sky.bd)],
     ['--color-border-strong', triplet(strong)],

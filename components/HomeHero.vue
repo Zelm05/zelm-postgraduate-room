@@ -33,11 +33,11 @@ function openLogin() {
 
     <HomeWordmark class="mt-6" />
 
-    <p class="mt-4 text-body text-ink-soft">考研交友学习社区 <span aria-hidden="true" class="text-accent">|</span> <span class="text-accent">陪伴</span> <span aria-hidden="true" class="text-accent">·</span> <span class="text-accent">分享</span> <span aria-hidden="true" class="text-accent">·</span> <span class="text-accent">一起上岸</span></p>
+    <p class="mt-4 text-body text-ink-soft text-balance">考研交友学习社区 <span aria-hidden="true" class="text-accent">|</span> <span class="text-accent">陪伴</span> <span aria-hidden="true" class="text-accent">·</span> <span class="text-accent">分享</span> <span aria-hidden="true" class="text-accent">·</span> <span class="text-accent">一起上岸</span></p>
 
     <p
       v-if="slogan"
-      class="mt-3 max-w-prose text-small text-ink-faint transition-opacity motion-reduce:transition-none"
+      class="mt-3 max-w-prose text-small text-ink-faint text-pretty transition-opacity motion-reduce:transition-none"
       :class="sloganFading ? 'opacity-0' : 'opacity-100'"
     >
       {{ slogan }}

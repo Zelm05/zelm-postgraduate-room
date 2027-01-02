@@ -19,6 +19,42 @@ const mineAsync = useAsyncData<DiarySummary[]>(
 if (import.meta.server && loggedIn.value) await mineAsync
 
 const diaries = computed<DiarySummary[]>(() => mineAsync.data.value ?? [])
+
+// F1 轻量搜索：与 BookViewer 同一排序（date 升序，同日按 id）后计算命中下标，只提示命中数与跳转，不破坏翻书交互
+const keyword = ref('')
+const orderedDiaries = computed<DiarySummary[]>(() => [...diaries.value].sort((a, b) => {
+  const da = a.date || ''
+  const db = b.date || ''
+  if (da !== db) return da < db ? -1 : 1
+  return a.id - b.id
+}))
+const hitIndices = computed<number[]>(() => {
+  const needle = keyword.value.trim().toLowerCase()
+  if (!needle) return []
+  const hits: number[] = []
+  orderedDiaries.value.forEach((item, index) => {
+    const fields = [item.title, item.content, item.date]
+    if (fields.some((field) => (field ?? '').toLowerCase().includes(needle))) hits.push(index)
+  })
+  return hits
+})
+const hitPos = ref(0)
+const focusIndex = ref(-1)
+watch(hitIndices, () => {
+  hitPos.value = 0
+  focusIndex.value = hitIndices.value.length ? hitIndices.value[0]! : -1
+})
+function goHit(step: number) {
+  const hits = hitIndices.value
+  if (!hits.length) return
+  hitPos.value = (hitPos.value + step + hits.length) % hits.length
+  focusIndex.value = hits[hitPos.value]!
+}
+function clearKeyword() {
+  keyword.value = ''
+  hitPos.value = 0
+  focusIndex.value = -1
+}
 const diariesStatus = computed(() => mineAsync.status.value)
 const diariesError = computed(() => mineAsync.error.value)
 
@@ -143,6 +179,27 @@ useHead({ title: computed(() => `生活记录 · ${config.value['site.title']}`)
 <template>
   <BaseContainer>
     <h1 class="sr-only">生活记录</h1>
+    <div v-if="loggedIn && diariesState === 'ready' && diaries.length" class="mb-4 flex flex-wrap items-center gap-2">
+      <label for="life-search" class="sr-only">搜索生活记录</label>
+      <input
+        id="life-search"
+        v-model="keyword"
+        type="search"
+        name="q"
+        autocomplete="off"
+        maxlength="60"
+        placeholder="搜索生活记录标题或正文"
+        class="min-h-touch min-w-0 flex-1 rounded-md border border-border-strong bg-input-bg px-3 py-2 text-small text-ink focus-visible:outline-none focus-visible:shadow-focus sm:max-w-md"
+      >
+      <BaseButton v-if="keyword" variant="ghost" size="sm" @click="clearKeyword">清空</BaseButton>
+      <div v-if="keyword.trim()" class="flex w-full flex-wrap items-center gap-2 text-small text-ink-soft" role="status" aria-live="polite">
+        <span class="tabular">命中 {{ hitIndices.length }} 篇<template v-if="hitIndices.length"> · 第 {{ hitPos + 1 }} / {{ hitIndices.length }} 处</template></span>
+        <BaseButton variant="secondary" size="sm" :disabled="!hitIndices.length" @click="goHit(-1)">上一处</BaseButton>
+        <BaseButton variant="secondary" size="sm" :disabled="!hitIndices.length" @click="goHit(1)">下一处</BaseButton>
+        <span v-if="!hitIndices.length" class="text-ink-faint">没有匹配关键词的日记</span>
+      </div>
+    </div>
+
     <p v-if="notice" role="status" class="mb-4 rounded-md bg-accent-soft px-4 py-2 text-small text-ink">{{ notice }}</p>
     <p v-if="actionError" role="alert" class="mb-4 rounded-md border border-danger px-4 py-2 text-small text-danger">{{ actionError }}</p>
 
@@ -168,6 +225,7 @@ useHead({ title: computed(() => `生活记录 · ${config.value['site.title']}`)
         :weather="config['weather']"
         :heading-level="3"
         :busy="busyId !== null"
+        :focus-index="focusIndex"
         label="生活记录"
         jump
         @edit="openEdit"

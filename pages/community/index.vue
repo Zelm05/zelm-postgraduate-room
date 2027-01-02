@@ -5,6 +5,7 @@ import type { PostListItem, PublicFeedItem, PublicFeedPage } from '~/types/conte
 import { isPostTabKey, POST_PAGE_SIZE, PUBLIC_FEED_PAGE_SIZE, PUBLIC_FEED_TAB, type PostTabKey } from '~/constants/community'
 import { openAuthDialog } from '~/composables/useAuthDialog'
 import { BRAND_NAME } from '~/constants/site-config'
+import { normalizeKeyword } from '~/utils/search'
 
 interface PostsPage { items: PostListItem[]; page: number; pageSize: number; total: number; hasMore: boolean }
 interface FeedListPage { items: PublicFeedItem[]; page: number; pageSize: number; total: number; hasMore: boolean }
@@ -35,6 +36,34 @@ const currentPage = computed<number>(() => {
   const n = Number(queryValue('page') ?? '1')
   return Number.isFinite(n) && n >= 1 ? Math.trunc(n) : 1
 })
+const searchTerm = computed<string>(() => normalizeKeyword(queryValue('q')) ?? '')
+const searchInput = ref(searchTerm.value)
+watch(searchTerm, (value) => {
+  if (value !== searchInput.value.trim()) searchInput.value = value
+})
+let searchTimer: ReturnType<typeof setTimeout> | null = null
+function applySearch() {
+  if (searchTimer) { clearTimeout(searchTimer); searchTimer = null }
+  const next = normalizeKeyword(searchInput.value) ?? ''
+  if (next === searchTerm.value) return
+  router.replace({
+    query: {
+      ...route.query,
+      q: next || undefined,
+      tab: activeTab.value === 'latest' ? undefined : activeTab.value,
+      page: undefined,
+    },
+  })
+}
+function onSearchInput() {
+  if (searchTimer) clearTimeout(searchTimer)
+  searchTimer = setTimeout(applySearch, 300)
+}
+function clearSearch() {
+  searchInput.value = ''
+  applySearch()
+}
+onBeforeUnmount(() => { if (searchTimer) clearTimeout(searchTimer) })
 const isFeedTab = computed(() => activeTab.value === PUBLIC_FEED_TAB)
 const needsLogin = computed(() => activeTab.value === 'mine' && !loggedIn.value)
 const listHeading = computed(() => {
@@ -50,21 +79,21 @@ async function fetchPosts(tab: PostTabKey, page: number): Promise<PostsPage> {
   if (tab === PUBLIC_FEED_TAB) return emptyPage()
   if (tab === 'mine' && !loggedIn.value) return emptyPage()
   const res = await requestFetch<{ data: PostsPage }>('/api/posts', {
-    query: { tab, page, pageSize: POST_PAGE_SIZE },
+    query: { tab, page, pageSize: POST_PAGE_SIZE, ...(searchTerm.value ? { q: searchTerm.value } : {}) },
   })
   return res.data
 }
 
 async function fetchFeed(page: number): Promise<FeedListPage> {
   const res = await requestFetch<{ data: PublicFeedPage }>('/api/public-feed', {
-    query: { page, pageSize: PUBLIC_FEED_PAGE_SIZE },
+    query: { page, pageSize: PUBLIC_FEED_PAGE_SIZE, ...(searchTerm.value ? { q: searchTerm.value } : {}) },
   })
   return res.data
 }
 
 // key 含 tab / page / 登录态：切 tab、翻页或登录态变化都会重新取数
 const listAsync = useAsyncData<PostsPage | FeedListPage>(
-  () => 'community-posts-' + activeTab.value + '-' + currentPage.value + '-' + (loggedIn.value ? 'u' : 'g'),
+  () => 'community-posts-' + activeTab.value + '-' + currentPage.value + '-' + searchTerm.value + '-' + (loggedIn.value ? 'u' : 'g'),
   () => (isFeedTab.value ? fetchFeed(currentPage.value) : fetchPosts(activeTab.value, currentPage.value)),
   { default: emptyPage },
 )
@@ -136,6 +165,23 @@ useHead({ title: computed(() => '公共空间 · ' + BRAND_NAME) })
       </BaseButton>
     </div>
 
+    <form role="search" class="mt-4 flex flex-wrap items-center gap-2" @submit.prevent="applySearch">
+      <label for="community-search" class="sr-only">搜索帖子</label>
+      <input
+        id="community-search"
+        v-model="searchInput"
+        type="search"
+        name="q"
+        autocomplete="off"
+        maxlength="60"
+        placeholder="搜索帖子标题、正文或标签"
+        class="min-h-touch min-w-0 flex-1 rounded-md border border-border-strong bg-input-bg px-3 py-2 text-small text-ink focus-visible:outline-none focus-visible:shadow-focus sm:max-w-md"
+        @input="onSearchInput"
+      >
+      <BaseButton variant="secondary" size="sm" type="submit">搜索</BaseButton>
+      <BaseButton v-if="searchTerm" variant="ghost" size="sm" @click="clearSearch">清空</BaseButton>
+    </form>
+
     <section id="post-list-panel" role="tabpanel" :aria-labelledby="'post-tab-' + activeTab" class="mt-6" aria-live="polite">
       <ErrorState v-if="listState === 'error'" preset="E-1" @retry="retryList" />
 
@@ -156,8 +202,8 @@ useHead({ title: computed(() => '公共空间 · ' + BRAND_NAME) })
       <EmptyState
         v-else-if="listState === 'empty'"
         preset="C-1"
-        :description="isFeedTab ? '同学们把日记、资料或项目作品设为公开后会出现在这里。' : activeTab === 'mine' ? '你还没有发过帖子，来发第一帖吧。' : '来发第一帖吧。'"
-        :action-label="isFeedTab ? '' : '发帖'"
+        :description="searchTerm ? (isFeedTab ? '没有匹配关键词的公开内容。' : '没有匹配关键词的帖子。') : (isFeedTab ? '同学们把日记、资料或项目作品设为公开后会出现在这里。' : activeTab === 'mine' ? '你还没有发过帖子，来发第一帖吧。' : '来发第一帖吧。')"
+        :action-label="searchTerm ? '' : (isFeedTab ? '' : '发帖')"
         @action="openNewPost"
       />
 

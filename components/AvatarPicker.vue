@@ -26,11 +26,11 @@ function pick(src: string) {
         :aria-checked="selected === src ? 'true' : 'false'"
         :aria-label="'预设头像 ' + (index + 1)"
         :disabled="disabled"
-        class="inline-flex min-h-touch items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-60"
+        class="inline-flex min-h-touch items-center justify-center rounded-pill transition-colors focus-visible:outline-none focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-60"
         :class="selected === src ? 'ring-2 ring-accent ring-offset-2 ring-offset-surface' : 'hover:bg-accent-soft'"
         @click="pick(src)"
       >
-        <img :src="src" alt="" class="h-10 w-10 rounded-full" draggable="false">
+        <img :src="src" alt="" class="h-10 w-10 rounded-pill" draggable="false">
       </button>
     </div>
   </div>

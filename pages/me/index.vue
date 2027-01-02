@@ -39,6 +39,7 @@ const pageState = computed<'error' | 'loading' | 'ready'>(() => {
 const entries = computed(() => [
   { key: 'posts', title: '我的动态', description: '看看我发布过的帖子', to: ROUTES.community + '?tab=mine', icon: 'file-text' },
   { key: 'badges', title: '勋章墙', description: '已获得的勋章与获得条件', to: '/me/badges', icon: 'award' },
+  { key: 'favorites', title: '我的收藏', description: '收藏过的帖子列表', to: ROUTES.meFavorites, icon: 'bookmark' },
   { key: 'settings', title: '编辑资料', description: '修改昵称、签名与简介', to: ROUTES.settings, icon: 'edit' },
 ] as const)
 

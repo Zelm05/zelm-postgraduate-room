@@ -1,7 +1,7 @@
 # Zelm Postgraduate Room · 决策记录
 
-> 阶段：v10（已上线，D-048）+ U0–U4 深色星空换肤（D-049）+ v2.11 暖灯书房换色（D-050）+ T1–T5 苔绿窗台主题整改（D-051，本地完成，部署轮另开）
-> 文档版本：v1.45（v1 阶段线止于阶段 20；自 v2 R1 起沿用本文件追加；历史条目原文保留）
+> 阶段：v10（已上线，D-048）+ U0–U4 深色星空换肤（D-049）+ v2.11 暖灯书房换色（D-050）+ T1–T5 苔绿窗台（D-051）+ T6 视觉修正（D-052）+ P0–P3 打磨（D-053）+ F1–F3 零迁移增强（D-054）+ F4 六项功能增强（D-055，以上均本地完成，部署轮另开）
+> 文档版本：v1.49（v1 阶段线止于阶段 20；自 v2 R1 起沿用本文件追加；历史条目原文保留）
 > 说明：记录已确定的产品、技术与协作决策，供后续阶段追溯；需求变化时先更新 [docs/PROJECT_BRIEF.md](./PROJECT_BRIEF.md) 再补充或修订这里。
 
 > v2 说明：D-001 ~ D-024 为 v1 阶段线的历史决策记录；凡与 D-025 或 v2 文档冲突之处（定位、用户与角色、数据库表、视觉风格、旧预留专区入口等），一律以 D-025 及 v2 版 PROJECT_BRIEF / IA / DATABASE / DESIGN_SYSTEM 为准。
@@ -311,3 +311,50 @@
 - **D-010 例外登记**：D-010「换主题 ≤ 2 文件」本次因昼夜浅色色板、光标与胶囊结构落点扩展到 7 个代码文件（`assets/css/tokens.css`、`components/AppHeader.vue`、`components/BookPage.vue`、`components/BookViewer.vue`、`components/DayCycleBackground.vue`、`tests/day-cycle.test.ts`、`utils/day-cycle.ts`）；未来纯色板微调仍为 `tokens.css` + `day-cycle.ts` 两文件。
 - **验证**：typecheck 0、npm test 14 文件 119 全绿、生产构建 Σ 1.26 MB (402 kB gzip)、smoke:http 26/26 PASS；1440 分钟文本对比度最低 ink/bg1 13.18、soft 7.40、faint 5.93、acc 5.54、含 orb 最低 4.84（全 ≥4.5）；§5.3 grep 命中 14 项全在白名单，cursor 声明 9 处、cursor:none 0；浏览器四时段与光标 hotspot 实测通过。
 - **状态**：本地完成，未 commit / push / deploy；线上仍 v10（Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`），正式部署另开一轮。
+
+## v2.13 决策（D-052，2027-01-02，本地完成，部署轮另开）
+
+### D-052 · 工具页图标细化 + 背景柔光束 + 真叶形（T6 视觉修正）
+
+- **触发**：用户反馈三条视觉问题——工具页六个图标不随主题变化、与苔绿窗台不符；背景斜线（sun-rays）很奇怪；绿色叶子是方形没有叶子形状。
+- **根因**：① 工具页图标只用 clock/check/calendar/heart 四种，且图标壳写 `rounded-full`，但 tailwind.config.ts 的 borderRadius 整体替换为 none/sm/md/lg/xl/pill 五档，`rounded-full` 是无效类（计算值 0px，图标壳成了方形），全站另有 6 个文件同样误用 `rounded-full`；② `utils/day-cycle.ts` 的 sunRays 用 `repeating-linear-gradient(112deg…)` 硬边条纹；③ `.moss-bg__leaf` 的 border-radius 被写成 `0 var(--radius-xl) 0 var(--radius-xl)`（28px 圆角），而非预览基准的 `0 100% 0 100%`。
+- **改动**：`components/BaseIcon.vue` 新增 timer（带芽叶计时盘）、breath（三道气流）、countdown（沙漏）三个路径；`pages/tools/index.vue` ToolCard.icon 联合类型扩为 `timer|clock|check|calendar|breath|countdown`，六卡分别用 timer/clock/check/calendar/breath/countdown，图标壳 `rounded-full`→`rounded-pill`；`utils/day-cycle.ts` 新增 `buildSunRays(sky)` 生成 conic-gradient 7 束柔光（每束锥形角 5–10deg、近透明边、中心跟随 `--sunX/--sunY`），并派生 `--color-accent-soft = mixRgb(card, acc, 0.16)` 随昼夜变化；`components/DayCycleBackground.vue` rays 改 inset 0 + 80vw 径向遮罩（white→transparent）+ blur 10px，leaf 改 `0 100% 0 100%`（c/d `100% 0 100% 0`）+ blur 9px；全站 6 文件 `rounded-full` 改 `rounded-pill`（AvatarPicker、ContentStatusBadge、ConversationItem、PostCard、PostCommentItem、chat/index、tools/index）。
+- **验证**：typecheck 0；npm test 14 文件 121 全绿（新增 2 用例：柔光束非 repeating-linear、四时段 accent-soft 派生对比度 ≥4.5）；生产构建 exit 0；smoke:http 26/26 PASS；1440px 浏览器实测图标壳圆角 9999px、rays computed background 为 conic-gradient 且 mask-image 生效（此前因 mask 用 rgb 三元组变量写法失效）、leaf border-radius 0px 100%。
+- **状态**：本地完成，未 commit / push / deploy；线上仍 v10。
+
+## v2.14 决策（D-053，2027-01-02，本地完成，部署轮另开）
+
+### D-053 · P0–P3 交互与可访问性打磨（一次性落地）
+
+- **背景**：用户要求「提供当前前端优化建议，美化建议，尽可能运用 skill」，加载 impeccable + emil-design-eng 结合 DESIGN_SYSTEM v2.13 下钻代码得到 P0–P3 建议，随后以任务书一次性落地全部。三处实测校正：全站 `transition-colors` 实际 25 处（非 39），缓动由 `tailwind.config.ts` 一处接管；`border-strong` 0.55 仍不足（dawn/day/dusk 对 bg1 2.67/2.77/2.83），必须 0.65；`will-change` 6 处全在 `DayCycleBackground.vue`，仅 :102/:113 含多余 opacity。
+- **P0 交互**：`assets/css/tokens.css` 新增 `--ease-out: cubic-bezier(0.22, 1, 0.36, 1)`、`--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1)`；`tailwind.config.ts` `extend.transitionTimingFunction` 映射 `DEFAULT/out/spring`（不改顶层）；`BaseButton` 过渡改为 color/bg/border/shadow/transform 150ms ease-out，加 `active:scale-[0.98]` 与 motion-reduce 降级；`BaseCard` interactive 改 `transition-[box-shadow,border-color] duration-200 ease-out hover:shadow-md hover:border-border-strong motion-reduce:transition-none`。
+- **P1 可访问性**：`:root` 加 `color-scheme: light`、`accent-color: rgb(var(--color-accent))`；`body[data-phase="night"]` 覆写 `color-scheme: dark` 与同一 accent-color；`html { scroll-padding-top: calc(var(--size-nav-pill) + 24px) }`；`::selection` 用 accent 22%；`border-strong` 派生 `mixRgb(bd, acc, 0.42)`→`0.65`，1440 分钟逐点最低 3.11（dawn 3.11/day 3.26/dusk 3.31/night 5.67），`tests/day-cycle.test.ts` 新增断言；**D-010 例外登记**：本次 P0–P3 共改 13 个代码文件（tokens.css、tailwind.config.ts、nuxt.config.ts、BaseButton.vue、BaseCard.vue、BaseHeading.vue、BaseProse.vue、HomeHero.vue、pages/tools/index.vue、DayCycleBackground.vue、BookViewer.vue、utils/day-cycle.ts、tests/day-cycle.test.ts），超出 D-010「换主题 ≤2 文件」范围，按 D-051 先例登记为交互/可访问性专项例外；纯色板微调仍为 tokens.css + day-cycle.ts 两文件。
+- **P2 排版**：`tokens.css` `--text-display` 改 `clamp(2.5rem, 6vw, 3.5rem)` 并删除 1024px 覆盖；`BaseHeading` 四档加 `text-balance`；`BaseProse` 与 `HomeHero` slogan 加 `text-pretty`；`HomeHero` 副标题加 `text-balance`；`HomeWordmark` 保持原样由 clamp 接管。
+- **P3 细节**：`pages/tools/index.vue` 快捷网页 section 加 `v-if="shortcuts.length || isOwner"` 并删除非站长空态提示（非站长无推荐时整段不渲染）；`nuxt.config.ts` `app.pageTransition = { name: 'page', mode: 'out-in' }` 配 120ms page 过渡（reduced-motion 硬切）；`DayCycleBackground.vue` will-change 仅 transform，≤768px 隐藏 dapple/rays，reduced-motion 两者 animation none；`BookViewer.vue` `.book-leaf` 200ms `var(--ease-out)`、翻页抬起 `translateY(-2px)`、reduced-motion 补 turning 规则，clearTurningSoon ms+80（560+80）≥200ms。
+- **验证**：typecheck 0；npm test 14 文件 122 全绿（新增 border-strong 1440 分钟采样用例）；生产构建 Σ 1.27 MB (404 kB gzip)；smoke:http 26/26 PASS；1440 分钟逐点对比度 ink 13.183 / soft 7.395 / faint 5.929 / acc 5.544 / on 5.993 / ink-card 13.326 / acc-card 6.07 / border-strong 3.112；§5.3 白名单 grep 复核；文档回写 DESIGN_SYSTEM v2.14、DECISIONS v1.47、PROGRESS v4.8、ACCEPTANCE v4.4、HANDOFF v4.4、README 与 DATABASE/IA 索引。
+- **状态**：本地完成，未 commit / push / deploy；线上仍 v10；停在部署轮 Q1–Q3 决策前。
+
+## v2.15 决策（D-054，2027-01-02，F1–F3 零迁移功能增强，本地完成，部署轮另开）
+
+### D-054 · F1 搜索 / F2 通知分页 / F3 工具导出导入与增强 / 聊天体验（零迁移批次）
+
+- **边界**：不改 migrations/、seeds/、现有 API 契约（只增可选 q/offset/limit 入参与响应体 total/hasMore）、业务数据、D1 表结构；零新增依赖、无 Web Font、无外链图片；保留苔绿窗台主题、昼夜循环与既有改动。
+- **F1 内容搜索**：新增 utils/search.ts（normalizeKeyword(raw, max=60) trim + Array.from 截断；likePattern 先转义反斜杠再转义 %/_）；queries/posts.ts listPosts 增 q?: string 并对 p.title/p.content/p.tags 用 LIKE ? ESCAPE 三次绑定，COUNT 与 SELECT 共用 whereSql；server/api/posts/index.get.ts 与 public-feed.get.ts 复用 normalizeKeyword；社区页 300ms 防抖搜索框复用 ?q=（含公开内容 tab）；资料库/作品/生活记录三页加客户端搜索并与科目筛选叠加，生活记录以命中数提示 + 上一处/下一处 + BookViewer focusIndex 高亮（outline 走 token，不新增 §5.3 白名单命中）。
+- **F2 通知分页**：queries/notifications.ts listNotifications 增 offset?: number，返回 { items, unreadCount, total, hasMore }，LIMIT ? OFFSET ? 与同条件 COUNT(*)，未读数仍由 countUnreadNotifications 全量统计；server/api/notifications/index.get.ts 默认 limit 20、offset 0；pages/notifications/index.vue 按 route.query.page 翻页，底部上一页/第 X / Y 页/下一页/共 N 条带 aria-current=page，切换类型重置 page=1。
+- **F3 工具与聊天**：composables/useToolStore.ts 导出 TOOL_KEYS 与 exportTools/importTools（version=1 + 白名单校验，非法不覆盖）、normalizeTodoList/normalizeWeekPlan 兼容旧格式；工具页无推荐且非站长显示「还没有站长推荐网页」并加导出/导入按钮；待办就地编辑/上下移/清空已完成/计数/截止与优先级；周计划勾选完成、一键复制上周、清空本周；番茄钟当日完成数、可选系统通知（仅用户点击授权后）、专注25→短休5→长休15 自动循环提示；聊天按会话 sessionStorage 草稿、发送失败保留文本并「重试」、轮询未读写 document.title、消息列表 role=log aria-live=polite、按日期分组。
+- **验证**：typecheck 0；npm test 15 文件 128 全绿（新增 tests/f1-f3.test.ts 5 用例、通知分页用例、假 DB 适配 LIMIT ? OFFSET ?）；生产构建 Σ 1.31 MB (414 kB gzip)；smoke:http 26/26 PASS；§5.3 grep 15 项全白名单，cursor 声明 9 / cursor:none 0；1440px 浏览器实测工具页导出导入与空态、待办增删编辑与计数、社区 %_\ 搜索 0 报错、通知页 0 控制台错误。
+- **F4 决策点（本轮不执行）**：工具云同步（新表 user_tools）、帖子举报（新表 reports）、勋章自动发放、管理数据看板、我的收藏列表、可访问性与首屏核对；涉及新表/迁移/写接口白名单与限流计数调整者需确认后再做。
+- **状态**：本地完成，未 commit / push / deploy；线上仍 v10；F4 已由用户确认并执行，见 D-055。
+
+## v2.16 决策（D-055，2027-01-02，F4 六项功能增强，本地完成，部署轮另开）
+
+### D-055 · 工具云同步 / 举报审核 / 勋章自动发放 / 管理看板 / 我的收藏 / 可访问性核对
+
+- **边界**：F4 允许新增迁移；零新增依赖、无 Web Font、无外链图片；保留苔绿窗台主题、昼夜循环与既有改动；不 commit / push / deploy、不写密钥。
+- **迁移 0015_v11_f4.sql**（仅本地应用，0000–0014 不动）：新增 `user_tools`（`user_id` FK ON DELETE CASCADE、`tool_key` CHECK IN (todo,week,pomodoro,stopwatch,breathing,countdown)、`payload` CHECK json_valid、`UNIQUE(user_id,tool_key)`）与 `reports`（`target_type` CHECK IN (post,comment)、`target_id`、`reporter_id` FK、`reason` 1–500、`status` pending|resolved|dismissed、`handled_by`、`handled_at`）+ 4 索引；全 15 迁移在 SQLite `:memory:` 应用通过（31 表），本地 D1 `wrangler d1 migrations apply DB --local` 7 commands 成功。
+- **查询与触发点**：新增 `queries/f4.ts`（getUserTools/saveUserTools UPSERT、createReport 仅可见目标、listReports/setReportStatus 仅 pending 流转、listMyFavorites JOIN 帖子、awardBadgesForUser 仅 post_count/like_received 按 badges.condition_value INSERT OR IGNORE，checkin_streak 因 checkins 停用保持 manual、getAdminDashboard 7 只读指标）；`queries/posts.ts` 在 createPost 与 togglePostLike(liked) 后调用 awardBadgesForUser。
+- **API 与守卫**：新增 7 个接口 `GET/PUT /api/me/tools`、`GET /api/me/favorites`、`POST /api/reports`、`GET /api/admin/reports`、`POST /api/admin/reports/:id/status`、`GET /api/admin/dashboard`；`write-route-registry.ts` 登记 3 条写路由（合计 49），`rate-limit-rules.ts` 增 `me:tools`（10min/60）与 `reports:create`（10min/10）；`tests/api-whitelist.test.ts` 严格对账 83 handlers / 49 writeHandlers / 7 uncovered。
+- **界面**：`BaseIcon` 增 flag/chart/cloud；`/tools` 登录后「上传云端 / 下载云端」手动同步（localStorage 仍为主存储）；帖子详情与评论举报入口；新页 `/me/favorites`（分页 + aria-current）、`/admin/reports`（状态筛选/审核/分页）、`/admin/dashboard`（7 卡只读）；`constants/routes.ts` 与 `/me`、`/admin` 入口同步；空态文案独立，不复用 C-2。
+- **可访问性核对**：skip-link、main#main-content、聊天 role=log、分页 aria-current、静态资源长缓存均已存在，未重复实现。
+- **验证**：typecheck 0；npm test 16 文件 133 全绿（新增 tests/f4.test.ts 5 用例）；production build Σ 1.36 MB (427 kB gzip)；smoke:http 29/29 PASS；§5.3 grep 14 项全白名单、cursor:none 0；1440px 浏览器复核 F4 页面与工具页控制台 error 0。
+- **状态**：本地完成，未 commit / push / deploy；线上仍 v10（0015 未上远程 D1）；停在部署轮决策前。

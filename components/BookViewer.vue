@@ -14,6 +14,8 @@ const props = withDefaults(defineProps<{
   busy?: boolean
   createLabel?: string
   jump?: boolean
+  /** 生活记录搜索（F1）：命中条目在 orderedItems 里的下标；变化时自动翻到所在屏并高亮 */
+  focusIndex?: number
 }>(), {
   weather: () => [],
   headingLevel: 3,
@@ -21,6 +23,7 @@ const props = withDefaults(defineProps<{
   busy: false,
   createLabel: '',
   jump: false,
+  focusIndex: -1,
 })
 
 const emit = defineEmits<{
@@ -185,6 +188,12 @@ function jumpToSpread(target: number) {
   clearTurningSoon()
 }
 
+// F1：搜索命中定位（不改书本结构与翻页逻辑，只借用已有的翻屏）
+watch(() => props.focusIndex, (index) => {
+  if (typeof index !== 'number' || index < 0) return
+  jumpToSpread(Math.floor(index / 2))
+})
+
 function emitCreatePending() {
   const date = pendingDate.value
   pendingDate.value = ''
@@ -249,7 +258,7 @@ function onRootKeydown(event: KeyboardEvent) {
       <div class="book-spine" aria-hidden="true"></div>
 
       <!-- 左页 -->
-      <div class="book-leaf book-leaf--left book-shadow" :aria-hidden="leftItem ? undefined : 'true'">
+      <div class="book-leaf book-leaf--left book-shadow" :class="leftItem && focusIndex === leftIndex ? 'book-leaf--hit' : ''" :aria-hidden="leftItem ? undefined : 'true'">
         <template v-if="leftItem">
           <BookPage
             :kind="kind"
@@ -267,7 +276,7 @@ function onRootKeydown(event: KeyboardEvent) {
       </div>
 
       <!-- 右页 -->
-      <div class="book-leaf book-leaf--right book-shadow" :aria-hidden="rightItem ? undefined : 'true'">
+      <div class="book-leaf book-leaf--right book-shadow" :class="rightItem && focusIndex === rightIndex ? 'book-leaf--hit' : ''" :aria-hidden="rightItem ? undefined : 'true'">
         <template v-if="rightItem">
           <BookPage
             :kind="kind"
@@ -395,7 +404,7 @@ function onRootKeydown(event: KeyboardEvent) {
     var(--book-rule-line) var(--space-5)
   );
   background-size: 100% var(--space-5);
-  transition: transform var(--book-duration) var(--book-ease), opacity var(--book-duration) var(--book-ease);
+  transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out);
 }
 
 .book-leaf--left {
@@ -445,13 +454,25 @@ function onRootKeydown(event: KeyboardEvent) {
 }
 
 .book-spread--turning .book-leaf--left {
-  transform: translateY(1px);
+  transform: translateY(-2px);
   opacity: 0.92;
 }
 
 .book-spread--turning .book-leaf--right {
-  transform: translateY(1px);
+  transform: translateY(-2px);
   opacity: 0.92;
+}
+
+/* F1：搜索命中页高亮（浅色下用 accent-soft 底，夜间同样自动跟随 token） */
+.book-leaf--hit {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-leaf { transition: none; }
+  .book-spread--turning .book-leaf--left,
+  .book-spread--turning .book-leaf--right { transform: none; }
 }
 
 .book-page-no {

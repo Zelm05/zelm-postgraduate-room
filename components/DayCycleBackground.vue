@@ -99,17 +99,18 @@ onBeforeUnmount(() => {
   filter: blur(16px);
   animation: moss-orb-pulse 15s ease-in-out infinite alternate;
   transition: left 2.4s ease, top 2.4s ease, opacity 1.6s ease, background-image 1.6s ease;
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 .moss-bg__rays {
-  inset: -30% -20%;
+  inset: 0;
   opacity: var(--raysOp);
-  -webkit-mask-image: radial-gradient(62% 58% at 66% 8%, var(--color-ink) 0%, transparent 80%);
-  mask-image: radial-gradient(62% 58% at 66% 8%, var(--color-ink) 0%, transparent 80%);
+  -webkit-mask-image: radial-gradient(80vw 80vw at var(--sunX) var(--sunY), white 0%, transparent 92%);
+  mask-image: radial-gradient(80vw 80vw at var(--sunX) var(--sunY), white 0%, transparent 92%);
+  filter: blur(10px);
   animation: moss-rays-drift 30s ease-in-out infinite alternate;
   transition: opacity 1.6s ease, background-image 1.6s ease;
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 .moss-bg__sun {
@@ -159,8 +160,8 @@ onBeforeUnmount(() => {
 .moss-bg__star--8 { left: 58%; top: 9%; --star-d: 3s; --star-dl: 2.8s; }
 
 .moss-bg__leaf {
-  border-radius: 0 var(--radius-xl) 0 var(--radius-xl);
-  filter: blur(16px);
+  border-radius: 0 100% 0 100%;
+  filter: blur(9px);
   opacity: var(--leafOp);
   transform-origin: top center;
   transition: background-color 1.6s ease, opacity 1.6s ease;
@@ -168,8 +169,8 @@ onBeforeUnmount(() => {
 }
 .moss-bg__leaf--a { width: 34vw; height: 60vh; left: -10vw; top: -14vh; animation: moss-sway 11s ease-in-out infinite alternate; }
 .moss-bg__leaf--b { width: 26vw; height: 46vh; left: 6vw; top: -16vh; transform: rotate(24deg); animation: moss-sway 9s ease-in-out infinite alternate; animation-delay: -3s; }
-.moss-bg__leaf--c { width: 30vw; height: 52vh; right: -12vw; top: -16vh; border-radius: var(--radius-xl) 0 var(--radius-xl) 0; animation: moss-sway 13s ease-in-out infinite alternate; animation-delay: -5s; }
-.moss-bg__leaf--d { width: 22vw; height: 40vh; right: 8vw; bottom: -16vh; border-radius: var(--radius-xl) 0 var(--radius-xl) 0; animation: moss-sway 10s ease-in-out infinite alternate; animation-delay: -2s; }
+.moss-bg__leaf--c { width: 30vw; height: 52vh; right: -12vw; top: -16vh; border-radius: 100% 0 100% 0; animation: moss-sway 13s ease-in-out infinite alternate; animation-delay: -5s; }
+.moss-bg__leaf--d { width: 22vw; height: 40vh; right: 8vw; bottom: -16vh; border-radius: 100% 0 100% 0; animation: moss-sway 10s ease-in-out infinite alternate; animation-delay: -2s; }
 
 .moss-bg__dapple-dot {
   width: calc(90px * var(--dapple-s));
@@ -220,6 +221,9 @@ onBeforeUnmount(() => {
 @keyframes moss-twinkle { 0%, 100% { opacity: calc(var(--starOp) * 0.18); } 50% { opacity: var(--starOp); } }
 @keyframes moss-mote-float { from { transform: translate(0, 0); } to { transform: translate(2.2vw, -2.6vh); } }
 
+@media (max-width: 768px) {
+  .moss-bg__dapple, .moss-bg__rays { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .moss-bg *,
   .moss-bg *::before,
@@ -227,5 +231,6 @@ onBeforeUnmount(() => {
     animation: none !important;
     transition: none !important;
   }
+  .moss-bg__dapple, .moss-bg__rays { animation: none; }
 }
 </style>

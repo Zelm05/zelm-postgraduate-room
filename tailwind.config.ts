@@ -94,6 +94,11 @@ export default {
       width: { 'empty-art': 'var(--size-empty-art)', 'avatar-sm': 'var(--avatar-sm)', 'avatar-md': 'var(--avatar-md)', 'avatar-lg': 'var(--avatar-lg)' },
       height: { 'avatar-sm': 'var(--avatar-sm)', 'avatar-md': 'var(--avatar-md)', 'avatar-lg': 'var(--avatar-lg)' },
       spacing: { 'nav-pill': 'var(--size-nav-pill)', 'icon-tile': 'var(--size-icon-tile)', 'online-pill': 'var(--size-online-pill)' },
+      transitionTimingFunction: {
+        DEFAULT: 'var(--ease-out)',
+        out: 'var(--ease-out)',
+        spring: 'var(--ease-spring)',
+      },
     },
   },
 } satisfies Config

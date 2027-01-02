@@ -1,9 +1,42 @@
 # Zelm Postgraduate Room · 全站验收报告（ACCEPTANCE）
 
-> 阶段：v10（已上线）+ 阶段 1–10 框架层加固（本地完成，未部署）+ U0–U4 + v2.11 历史主题 + T1–T5 苔绿窗台主题整改（本地完成，部署轮另开）
-> 文档版本：v4.2
-> 状态：本地验收通过，v10 部署并线上复验通过（2026-12-25，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；阶段 1–10、U0–U4 与 T1–T5 本地验收通过、未部署；v2.11 暖灯书房换色本地验收通过、未部署
+> 阶段：v10（已上线）+ 阶段 1–10 框架层加固（本地完成，未部署）+ U0–U4 + v2.11 历史主题 + T1–T6 苔绿窗台 + P0–P3 打磨 + F1–F4 功能增强（本地完成，部署轮另开）
+> 文档版本：v4.7（遗留表与交叉索引一致性修订）
+> 状态：本地验收通过，v10 部署并线上复验通过（2026-12-25，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；阶段 1–10、U0–U4、T1–T6、P0–P3 与 F1–F4 本地验收通过、未部署
 > 相关文档：[PROJECT_BRIEF](./PROJECT_BRIEF.md) · [IA](./IA.md) · [DATABASE](./DATABASE.md) · [DESIGN_SYSTEM](./DESIGN_SYSTEM.md) · [DECISIONS](./DECISIONS.md) · [PROGRESS](./PROGRESS.md) · [HANDOFF](./HANDOFF.md)
+
+## 0f. F4 六项功能增强验收（本地，部署轮另开）
+
+- **结论**：本地通过；迁移 0015 仅本地应用，线上仍 v10（0000–0014，29 表）；零新增依赖、无 Web Font、无外链图片；保留苔绿窗台主题与昼夜循环。
+- **自动验证**：npm run typecheck exit 0；npm test 16 文件 133 全绿（api-whitelist 83/49 严格对账、新增 tests/f4.test.ts 5 用例）；production build exit 0（Σ 1.36 MB / 427 kB gzip）；npm run smoke:http 29/29 PASS（新增 /me/favorites、/admin/reports、/admin/dashboard）。
+- **门禁复核**：§5.3 grep 14 项全白名单（未新增硬编码色值、任意值或 box-shadow）；cursor 声明 14 处、cursor:none 0；1440 分钟对比度与昼夜循环用例全部通过。
+- **浏览器实测（localhost:8801，1440x900）**：/tools、/me/favorites、/admin/reports、/admin/dashboard、/community 各恰 1 个 h1，空态文案为「还没有收藏的帖子」「暂无待处理举报」，data-phase=day，控制台 error 0；未登录 GET /api/me/tools、/api/me/favorites、/api/admin/dashboard、/api/admin/reports 均 401，POST /api/reports 404（只读守卫）。
+- **可访问性核对**：skip-link、main#main-content、聊天 role=log、分页 aria-current 与静态资源长缓存均已存在。
+
+## 0e. F1–F3 零迁移功能增强验收（本地，F4 决策点）
+
+- **结论**：本地通过；零迁移批次，不改 migrations/seed/现有 API 契约/业务数据/D1 表结构；零新增依赖、无 Web Font、无外链图片；保留苔绿窗台主题、昼夜循环与既有改动。
+- **自动验证**：npm run typecheck exit 0；npm test 15 文件 128 全绿（api-whitelist 严格对账 76/46 未变）；production build exit 0（Σ 1.31 MB / 414 kB gzip）；npm run smoke:http 26/26 PASS。
+- **门禁复核**：§5.3 grep 15 项全白名单（BookViewer 新命中高亮改 outline，未新增 box-shadow 命中）；cursor 声明 9 处、cursor:none 0；1440 分钟对比度与昼夜循环用例全部通过。
+- **浏览器实测（localhost:8801，1440x900）**：/tools 显示「还没有站长推荐网页」及导出/导入按钮与隐藏 file input；/tools/todo 新增、就地编辑、计数「共 1 项 · 已完成 0 项」与 localStorage 持久化正常；/community?q=%25_%5C 特殊字符搜索 0 报错、输入框回显 %_\；/notifications 渲染 0 控制台错误；全站控制台 error 0。
+- **F4 决策点**：工具云同步（user_tools）、举报（reports）、勋章自动发放、管理看板、我的收藏列表、可访问性核对，本轮不执行。
+## 0d. P0–P3 交互与可访问性打磨验收（本地，部署轮另开）
+
+- **结论**：本地通过；只改样式/组件交互/可访问性/排版/细节与文档，不改 migrations/、seeds/、server/api/、queries/、数据库、业务数据与文案；零新增依赖、零位图、零 Web Font、零新增硬编码色值。
+- **改动面（13 代码文件）**：`assets/css/tokens.css`、`tailwind.config.ts`、`nuxt.config.ts`、`components/BaseButton.vue`、`components/BaseCard.vue`、`components/BaseHeading.vue`、`components/BaseProse.vue`、`components/HomeHero.vue`、`pages/tools/index.vue`、`components/DayCycleBackground.vue`、`components/BookViewer.vue`、`utils/day-cycle.ts`、`tests/day-cycle.test.ts`。
+- **自动验证**：`npm run typecheck` exit 0；`npm test` 14 文件 122 测试全绿（新增 border-strong 1440 分钟采样断言）；`$env:NODE_ENV='production'; npm run build` exit 0（Σ 1.27 MB / 404 kB gzip）；`npm run smoke:http` 26/26 PASS。
+- **对比度复验（1440 分钟逐点最低）**：ink 13.183、soft 7.395、faint 5.929、acc 5.544、on/acc 5.993、ink/card 13.326、acc/card 6.07；border-strong/bg1 **3.112**（dawn 3.11 / day 3.26 / dusk 3.31 / night 5.67）≥3，v2.12 遗留项「过渡段 2.22/2.28/2.31」**已关闭**（mix 0.42→0.65）。
+- **实测要点**：BaseButton 过渡属性含 color/background-color/border-color/box-shadow/transform 150ms var(--ease-out)，active scale 0.98，motion-reduce 降级；BaseCard interactive hover shadow-md + border-border-strong 200ms；:root color-scheme light / accent-color accent，night 覆写 dark；html scroll-padding-top calc(nav-pill+24px)；::selection accent 22%；--text-display clamp(2.5rem,6vw,3.5rem) 连续缩放；BaseHeading 四档 text-balance；BaseProse/HomeHero slogan text-pretty；HomeHero 副标题 text-balance；/tools 非站长无推荐时不渲染推荐 section；pageTransition page out-in 120ms，reduced-motion 硬切；DayCycleBackground will-change 仅 transform（6 处），≤768px 隐藏 dapple/rays，reduced-motion 两者 animation none；BookViewer .book-leaf 200ms ease-out、turning translateY(-2px) opacity 0.92、reduced-motion 无位移，clearTurningSoon ms+80（560+80）≥200。
+- **浏览器补充复核（1440px，dev server localhost:8801）**：HomeHero h1 56px、副标题 text-wrap balance 单行、slogan pretty；CTA computed transition-property 含 color/background-color/border-color/box-shadow/transform 0.15s cubic-bezier(0.22,1,0.36,1)，class 含 min-h-touch/min-w-touch；:root color-scheme light、accent-color rgb(57,106,40)，scroll-padding-top 76px；胶囊中心 720 / 导航中心 724（差 ≤4）；body[data-phase=night] 时 color-scheme dark；临时插入原生 checkbox/select 在日间 computed accent 为 rgb(57,106,40)，夜间随 accent 变量变化；`.page-enter-active` 规则已加载；/tools 非站长不渲染推荐 section，六卡图标壳 border-radius 9999px 且均含 svg；`.moss-bg` 内 will-change 全为 transform（18 元素，无 opacity）；≤768px 隐藏 dapple/rays 规则存在于已加载 CSS；控制台 error 0。
+- **遗留/待办**：cta hover 阴影与按下 scale 的逐帧实测、375/768/1024 三档视口下字标与 HomeHero 孤字、锚点跳转不被胶囊遮挡、路由切换 120ms 逐帧、翻页 200ms 抬起逐帧待在浏览器中人工抽查；部署另开一轮，线上仍 v10。品牌词仍是 Zelm Postgraduate Room（文案未动，属既有决策）。
+
+## 0c. T6 视觉修正验收（本地，部署轮另开）
+
+- **结论**：本地通过；只改样式/主题/背景/图标/文档，不改 migrations/、seeds/、server/api/、queries/、数据库、业务数据与文案；零新增依赖、零位图。
+- **改动面（11 代码文件）**：`components/BaseIcon.vue`、`components/DayCycleBackground.vue`、`components/AvatarPicker.vue`、`components/ContentStatusBadge.vue`、`components/ConversationItem.vue`、`components/PostCard.vue`、`components/PostCommentItem.vue`、`pages/tools/index.vue`、`pages/chat/index.vue`、`tests/day-cycle.test.ts`、`utils/day-cycle.ts`。
+- **自动验证**：`npm run typecheck` exit 0；`npm test` 14 文件 121 测试全绿（新增 2 用例）；`$env:NODE_ENV='production'; npm run build` exit 0；`npm run smoke:http` 26/26 PASS。
+- **浏览器实测（1440px）**：工具页 6 个图标壳 border-radius `9999px`（此前 `rounded-full` 未在 Tailwind 配置中定义，计算值 0px，呈方形）；六卡图标分别为 timer/clock/check/calendar/breath/countdown；背景 `.moss-bg__rays` computed backgroundImage 为 conic-gradient，mask-image 生效（此前写法在 Chromium 失效导致斜条纹整块铺出），filter blur(10px)；`.moss-bg__leaf` computed border-radius `0px 100%`（c/d 对称），blur 9px；`--color-accent-soft` 由 body 变量随昼夜下发，夜间自然变深（对比度 ≥4.5）。
+- **遗留项**：border-strong 昼夜过渡段对 bg1 2.22/2.28/2.31 仍 <3（v2.12 记录，未改）；部署另开一轮，线上仍 v10。
 
 ## 0b. T1–T5 苔绿窗台主题整改验收（本地，部署轮另开）
 
@@ -186,7 +219,7 @@
 - **V5 部署**：远程 D1 补迁移 0006–0008 + v3 seed；build exit 0；deploy 成功（Version ID `87a18f81…`）；线上路由 / API E2E / 浏览器 E2E 复验通过。
 - `§5.3` grep 仅 `BookViewer.vue` 历史豁免；页面 / 组件 `getDb` / `.prepare` 0 命中；依赖仍仅 `nuxt`、`@nuxtjs/tailwindcss`、`tailwindcss`；console error 0、hydration 0。
 
-> 遗留（非阻塞，见 §6）：（阶段 6 已补公告管理后台，见 `/admin/announcements`）私信无 WebSocket、好友无搜索、通知无分页、注册不做邮箱验证、勋章无自动发放、`public/images` 与 `public/files` 无真实内容、无举报 / 数据看板；线上站长初始密码与演示账号待用户自行处理；Resend 线上未配置（改邮箱发码 503）。
+> 历史遗留（v3 V1–V5 当时状态，见 §6 与 §0d–§0f 更新）：公告管理后台、通知分页、勋章自动发放、举报审核与数据看板已于阶段 6 / F1–F4 本地补齐；当时仍存：私信无 WebSocket、注册不做邮箱验证、`public/images` 与 `public/files` 无真实内容；线上站长初始密码与演示账号待用户自行处理。
 
 ## 2. 需求逐条核对（v3 V1–V5 对照任务书与 docs/PROJECT_BRIEF.md §2 / §4）
 
@@ -355,13 +388,14 @@ v3 未改布局壳与状态组件，沿用 v2 R10 终验结论（附录 A）；v
 | 项 | 状态 | 说明 |
 | --- | --- | --- |
 | 站长初始密码 / 演示账号 | 待用户执行 | 站长 `admin@example.com`（Zelm）初始密码由部署时环境变量 `OWNER_INITIAL_PASSWORD` 注入、上线后需在 `/settings` → 修改密码改掉；`user1/2/3@example.com` 为 seed 演示账号，按需清理 |
+| 部署轮（Q1–Q3） | 未做 | 65 项改动未 commit / push；迁移 0015 仅本地应用，远程 D1 仍 29 表；未覆盖部署，线上仍 v10；线上复验待执行 |
 | 邮件配置（v7 起关闭） | 已关闭（D-045） | v7 改邮箱改人机验证，不再发送邮件；`POST /api/me/email-code` 已删除（线上 405），`RESEND_API_KEY` 可保留或删除；`email_verify_codes` 表与 `server/utils/resend.ts` 保留不用 |
 | 附件存储（Supabase） | 已执行（v7 前补齐，2026-12-25） | 线上已配 `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` / `SUPABASE_BUCKET=zelm-attachments`（公开读 bucket），实测 `POST /api/attachments` 200 → 公共 URL 200 → `DELETE /api/attachments/:id` 200 |
-| 公告管理后台 | 未做 | 公告卡只读展示；改 `announcements` 表维护 |
-| 举报 / 数据看板 / 勋章发放 | 未做 | 勋章仅展示（v5 seed 重写为 5 枚 + user_badges 3 行），无自动发放逻辑 |
+| 公告管理后台 | 已做（阶段 6） | `/admin/announcements` 支持发布、编辑、启停与删除；启用公告展示在首页与公共空间顶部 |
+| 举报 / 数据看板 / 勋章发放 | 本地完成（F4，未部署） | reports 表 + 举报审核页、只读 /admin/dashboard、发帖与获赞自动发放 post_count/like_received 勋章；checkin_streak 保持 manual |
 | 注册邮箱验证 | 已取消（D-046 / D-047） | v8 改昵称登录、删改邮箱与人机验证入口（`human_checks` 表与 `resend.ts` 保留但无调用方）；v9 隐私四开关、八选预设头像、好友即会话已上线 |
 | 私信实时性 | 轮询 5 秒 | 无 WebSocket / Durable Objects（架构约束） |
-| 通知分页 / 好友列表页 | 未做 | 当前数据量下可接受；`/friends` 页面已下线（接口保留）；v5 起聊天页提供昵称搜索加好友（`GET /api/users/search`，30/min/uid） |
+| 通知分页 / 好友列表页 | 通知分页已做（F2）/ 好友列表页未做 | `/notifications` 支持 limit/offset 分页；`/friends` 页面已下线（接口保留）；v5 起聊天页提供昵称搜索加好友（`GET /api/users/search`，30/min/uid） |
 | 限流实现 | D1 计数 | `rate_limits` 表按窗口 UPSERT，无内存 / KV 加速；窗口过期后自动重置 |
 | `public/images`、`public/files` | 部分占位 | 预设头像 8 个 SVG 已提供；其余封面 / 文件仍占位，外链可用 |
 | 工程标识 / LEGACY_TITLES | 保留 | `zelm-postgraduate-study-room` 与 `LEGACY_TITLES` 为历史兼容，不属页面文案 |
@@ -373,7 +407,7 @@ v3 未改布局壳与状态组件，沿用 v2 R10 终验结论（附录 A）；v
 # 1) 安装（postinstall 自动 nuxt prepare）
 npm install
 
-# 2) 本地 D1 迁移 + 重灌 seed（幂等；清空 28 表后插固定 id；v6 seed 保留 4 张历史表结构但无样例）
+# 2) 本地 D1 迁移 + 重灌 seed（幂等；清空 29 表后插固定 id；v6 seed 保留 4 张历史表结构但无样例）
 npm run db:migrate:local
 npm run db:seed:local
 

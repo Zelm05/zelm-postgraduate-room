@@ -142,4 +142,42 @@ describe('T3 真实时间昼夜循环曲线（utils/day-cycle.ts）', () => {
     expect(dawn.orb).not.toBe(night.orb)
     expect(dawn.leaf).not.toBe(night.leaf)
   })
+
+  it('T6 柔光束用 conic-gradient 且不含硬边 repeating-linear', () => {
+    for (const phase of ['dawn', 'day', 'dusk', 'night'] as const) {
+      const s = buildDayCycleStyles(PHASES[phase])
+      expect(s.sunRays).toContain('conic-gradient')
+      expect(s.sunRays).not.toContain('repeating-linear-gradient')
+      expect(s.sunRays).toContain('transparent')
+    }
+  })
+
+  it('T6 四时段 accent-soft 派生值对比度达标（accent / ink 对 accent-soft）', () => {
+    for (const phase of ['dawn', 'day', 'dusk', 'night'] as const) {
+      const sky = PHASES[phase]
+      const style = buildDayCycleBodyStyle(sky)
+      const part = style.split('--color-accent-soft: ')[1]?.split(';')[0]?.trim()
+      expect(part).toBeTruthy()
+      const softBg = part!.split(' ').map(Number) as Rgb
+      expect(softBg).toHaveLength(3)
+      expect(contrastRatio(sky.acc, softBg)).toBeGreaterThanOrEqual(4.5)
+      expect(contrastRatio(sky.ink, softBg)).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it('T7 border-strong 派生值对 bg1 对比度在 1440 分钟逐点 ≥ 3.0', () => {
+    let worst = { minute: 0, ratio: Infinity }
+    for (let m = 0; m < DAY_MINUTES; m++) {
+      const sky = interpolateAt(m).sky
+      const style = buildDayCycleBodyStyle(sky)
+      const part = style.split('--color-border-strong: ')[1]?.split(';')[0]?.trim()
+      expect(part).toBeTruthy()
+      const strong = part!.split(' ').map(Number) as Rgb
+      expect(strong).toHaveLength(3)
+      const ratio = contrastRatio(strong, sky.bg1)
+      if (ratio < worst.ratio) worst = { minute: m, ratio }
+      expect(ratio).toBeGreaterThanOrEqual(3.0)
+    }
+    expect(worst.ratio).toBeGreaterThanOrEqual(3.0)
+  })
 })

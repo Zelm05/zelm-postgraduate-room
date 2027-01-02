@@ -15,9 +15,12 @@ definePageMeta({ middleware: 'auth', requiresAuth: true })
 interface NotificationListResult {
   items: Notification[]
   unreadCount: number
+  total: number
+  hasMore: boolean
 }
 
-const emptyResult = (): NotificationListResult => ({ items: [], unreadCount: 0 })
+const NOTIFICATION_PAGE_SIZE = 20
+const emptyResult = (): NotificationListResult => ({ items: [], unreadCount: 0, total: 0, hasMore: false })
 
 const route = useRoute()
 const router = useRouter()
@@ -29,18 +32,24 @@ const activeFilter = computed<NotificationFilterKey>(() => {
   return (NOTIFICATION_FILTER_KEYS as readonly string[]).includes(raw ?? '') ? (raw as NotificationFilterKey) : 'all'
 })
 
-function fetchNotifications(filter: NotificationFilterKey) {
+const currentPage = computed<number>(() => {
+  const raw = Array.isArray(route.query.page) ? route.query.page[0] : route.query.page
+  const n = Number(raw ?? '1')
+  return Number.isFinite(n) && n >= 1 ? Math.trunc(n) : 1
+})
+
+function fetchNotifications(filter: NotificationFilterKey, page: number) {
   const type = NOTIFICATION_FILTER_TYPES[filter]
-  return requestFetch<{ data: NotificationListResult }>('/api/notifications', {
-    query: type ? { type, limit: 50 } : { limit: 50 },
-  })
+  const query: Record<string, string | number> = { offset: (page - 1) * NOTIFICATION_PAGE_SIZE, limit: NOTIFICATION_PAGE_SIZE }
+  if (type) query.type = type
+  return requestFetch<{ data: NotificationListResult }>('/api/notifications', { query })
 }
 
 const listAsync = useAsyncData<NotificationListResult>(
-  () => 'notifications-' + activeFilter.value + '-' + (user.value?.id ?? 0),
+  () => 'notifications-' + activeFilter.value + '-' + currentPage.value + '-' + (user.value?.id ?? 0),
   async () => {
     if (!user.value) return emptyResult()
-    const res = await fetchNotifications(activeFilter.value)
+    const res = await fetchNotifications(activeFilter.value, currentPage.value)
     return res.data
   },
   { default: emptyResult },
@@ -52,6 +61,8 @@ const { data: listData, status: listStatus, error: listError, refresh: refreshLi
 
 const items = ref<Notification[]>([])
 const unreadCount = ref(0)
+const total = ref(0)
+const totalPages = computed(() => Math.max(1, Math.ceil(total.value / NOTIFICATION_PAGE_SIZE)))
 
 // 阶段 7（m15398）：路由进入 /notifications 后以页面列表结果同步全站未读数（AppHeader 徽章同一份 useState）
 // SSR 阶段只更新本页显示；全局 useState 在客户端挂载后再同步，避免 AppHeader 首屏 HTML 与 payload 不一致的 hydration mismatch
@@ -66,6 +77,7 @@ onMounted(() => {
 watch(listData, (value) => {
   items.value = [...(value?.items ?? [])]
   unreadCount.value = normalizeUnreadCount(value?.unreadCount)
+  total.value = Math.max(0, Math.trunc(value?.total ?? 0) || 0)
   syncGlobalUnread(unreadCount.value)
 }, { immediate: true })
 
@@ -91,7 +103,15 @@ async function selectFilter(filter: NotificationFilterKey) {
   if (filter === activeFilter.value) return
   actionError.value = ''
   actionNotice.value = ''
-  await router.replace({ query: { ...route.query, type: filter === 'all' ? undefined : filter } })
+  await router.replace({ query: { ...route.query, type: filter === 'all' ? undefined : filter, page: undefined } })
+}
+
+function goPage(page: number) {
+  const target = Math.min(Math.max(1, page), totalPages.value)
+  if (target === currentPage.value) return
+  actionError.value = ''
+  actionNotice.value = ''
+  void router.replace({ query: { ...route.query, page: target > 1 ? String(target) : undefined } })
 }
 
 function filterClass(filter: NotificationFilterKey): string {
@@ -245,6 +265,13 @@ useHead({ title: computed(() => '通知 · ' + BRAND_NAME) })
             @open="openNotification"
           />
         </ul>
+
+        <nav v-if="totalPages > 1" class="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label="通知分页">
+          <BaseButton variant="secondary" size="sm" :disabled="currentPage <= 1" @click="goPage(currentPage - 1)">上一页</BaseButton>
+          <span class="tabular text-small text-ink-soft" aria-current="page">第 {{ currentPage }} / {{ totalPages }} 页</span>
+          <BaseButton variant="secondary" size="sm" :disabled="currentPage >= totalPages" @click="goPage(currentPage + 1)">下一页</BaseButton>
+          <span class="w-full text-center text-caption text-ink-faint tabular">共 {{ total }} 条</span>
+        </nav>
       </template>
     </section>
   </BaseContainer>

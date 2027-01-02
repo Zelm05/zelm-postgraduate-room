@@ -1,8 +1,8 @@
 # Zelm Postgraduate Room · 数据库设计（DATABASE）
 
-> 阶段：v10 + 阶段 1–10 框架层加固（本地完成，未部署）
-> 文档版本：v3.12（阶段 10 同步：六张遗留表标注「已建表未启用」、账号导出/注销查询层 `queries/account.ts`；表结构未变，仍 0000–0014、29 张表）
-> 状态：本地与线上均已应用 0000–0014，29 张表；线上仍为 v10（2026-12-25，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；v10 未重灌 seed（只更新 site_config weather 行，保留真实数据）；阶段 1–10 不改迁移、不改 seed、不新增表
+> 阶段：v10 + 阶段 1–10 框架层加固 + F4 迁移 0015（本地完成，未部署）
+> 文档版本：v3.13（F4 迁移 0015：新增 `user_tools` / `reports` 两表，共 31 张表，0000–0015）
+> 状态：线上已应用 0000–0014（29 张表）；本地已应用 0000–0015（31 张表，F4 迁移 0015 未部署）；线上仍为 v10（2026-12-25，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；v10 未重灌 seed（只更新 site_config weather 行，保留真实数据）；阶段 1–10 不改迁移、不改 seed、不新增表
 > **v10 数据口径**：迁移 `0014_v10_weather.sql` 重建 `diaries` 表把列 `mood` 改名为 `weather`（默认 `sunny`，CHECK IN sunny/cloudy/overcast/rain/windy，旧值映射 happy→sunny、calm→cloudy、tired→overcast、low→rain、excited→sunny；重建四条索引）；表数仍 29；`site_config` 的 `moods` 行线上更名为 `weather`（晴 ☀️ / 多云 ⛅ / 阴 ☁️ / 小雨 🌧️ / 大风 💨）；`seeds/seed.sql` 同步改为 weather 配置，远程未重灌。
 > **v9 数据口径**：迁移 `0013_v9_privacy.sql` 给 `users` 加 `show_profile` / `show_diaries` / `show_resources` / `show_works` 四列（INTEGER NOT NULL DEFAULT 1 CHECK IN (0,1)，5 commands）；表数仍 29；`seeds/seed.sql` 四行用户补 `avatar_url` 为 `/images/avatars/avatar-1..4.svg`；隐私口径 = 用户级开关 AND 原有每篇 is_public=1/published=1；`GET/POST /api/me/privacy`。
 > **v8 数据口径**：迁移 `0012_v8_nickname_unique.sql` 仅新增 `CREATE UNIQUE INDEX idx_users_nickname ON users (nickname)`，不改表数（29 张）；`users.email` 保留，注册时写占位 `u-<uuid>@placeholder.local`；`human_checks` / `email_verify_codes` 两表保留（已无接口调用）。
@@ -425,15 +425,15 @@ console.log(Buffer.from(salt).toString('base64'), Buffer.from(bits).toString('ba
 | 文档 | 当前版本 | 状态 |
 | --- | --- | --- |
 | `docs/PROJECT_BRIEF.md` | v3.8 | v10 更新 |
-| `docs/IA.md` | v4.0 | 阶段 1–10 信息架构 |
-| `docs/DATABASE.md` | v3.12 | 本文件（阶段 10 同步） |
-| `docs/DESIGN_SYSTEM.md` | v2.12 | 苔绿窗台主题 |
-| `docs/DECISIONS.md` | v1.42 | 追加 D-048（v10） |
-| `docs/PROGRESS.md` | v4.3 | v10 已上线 |
-| `docs/HANDOFF.md` | v3.9 | 阶段 1–10 加固（本地，未部署） |
-| `docs/ACCEPTANCE.md` | v3.9 | 阶段 1–10 本地验收 |
+| `docs/IA.md` | v4.1 | F4 同步：/me/favorites、/admin/reports、/admin/dashboard 与工具云同步入口 |
+| `docs/DATABASE.md` | v3.13 | 本文件（F4 迁移 0015，31 表） |
+| `docs/DESIGN_SYSTEM.md` | v2.16 | 苔绿窗台主题 + F4 |
+| `docs/DECISIONS.md` | v1.49 | 追加 D-055（F4） |
+| `docs/PROGRESS.md` | v4.10 | v10 已上线；T1–T6、P0–P3、F1–F4 本地完成 |
+| `docs/HANDOFF.md` | v4.7 | 交付说明、部署清单、管理后台六模块权限表 |
+| `docs/ACCEPTANCE.md` | v4.7 | v10 验收 + 阶段 1–10 + U0–U4 + T1–T6 + P0–P3 + F1–F4 本地验收 |
 | `docs/SECRETS.md` | v2.0 | v10 部署摘要 + 阶段加固密钥口径 |
-| `README.md` | v3.9 | 阶段 1–10 加固说明 |
+| `README.md` | v4.0 | 仓库说明与本地使用（苔绿窗台主题 + F1–F4） |
 
 12a. `migrations/0011_v7_email_captcha.sql`（v7，3 commands）：`CREATE TABLE human_checks`（id TEXT PK / code_hash / expires_at / consumed_at / attempts DEFAULT 0 / created_at）+ `idx_human_checks_expires (expires_at)`；本地已应用（表 29 张），远程 apply --remote 成功。
 13a. **v7 seed**（`seeds/seed.sql`）：DELETE 增 `human_checks`（共 29 表）；v7 未重灌远程 seed（保留用户数据）。
@@ -441,6 +441,8 @@ console.log(Buffer.from(salt).toString('base64'), Buffer.from(bits).toString('ba
 15. `migrations/0013_v9_privacy.sql`（v9，5 commands）：`ALTER TABLE users ADD COLUMN show_profile/show_diaries/show_resources/show_works INTEGER NOT NULL DEFAULT 1 CHECK (... IN (0,1))`；本地与远程均已应用，表数仍 29。
 16. **v9 seed**（`seeds/seed.sql`）：users 四行补 `avatar_url`（`/images/avatars/avatar-1..4.svg`）；远程重灌。
 17. **v9 接口**：`GET/POST /api/me/privacy`（登录，60/10min/uid；POST 校验四布尔）；公开流与 `/api/diaries|resources|works`（authorId）与单条详情按作者开关裁剪；注册 `POST /api/auth/register` 与 `POST /api/me/profile` 的 `avatar_url` 限八预设白名单（非预设 422）。
+19. `migrations/0015_v11_f4.sql`（F4，7 commands）：新增 `user_tools`（id / user_id FK ON DELETE CASCADE / tool_key CHECK IN (todo,week,pomodoro,stopwatch,breathing,countdown) / payload TEXT CHECK json_valid / updated_at / UNIQUE(user_id,tool_key) + idx_user_tools_user）与 `reports`（id / target_type CHECK IN (post,comment) / target_id / reporter_id FK / reason 1–500 / status pending|resolved|dismissed / handled_by / handled_at / created_at + 3 索引）；31 张表；仅本地 D1 已应用，未部署；0000–0014 不动。
+
 18. `migrations/0014_v10_weather.sql`（v10，9 commands）：重建 `diaries` 表——`diaries_new`（id / title / date / content / **weather TEXT NOT NULL DEFAULT 'sunny' CHECK IN ('sunny','cloudy','overcast','rain','windy')** / slug UNIQUE / published / created_at / user_id / is_public）→ INSERT SELECT 映射旧 mood → DROP 旧表 → RENAME → 重建 `idx_diaries_published` / `idx_diaries_date` / `idx_diaries_owner` / `idx_diaries_public`；表数仍 29；不改 0000–0013。
 19. **v10 seed**：`seeds/seed.sql` 的 site_config `moods` 行改 `weather`（5 项天气含 emoji）；远程未重灌 seed，仅把远程 site_config 的 moods 行 UPDATE 为 weather 行；旧日记数据（远程现有 0 条）按映射保留。
 20. **v10 接口/查询**：`queries/diaries.ts`、`queries/publicFeed.ts`、`server/api/diaries/**`、`server/utils/content.ts`（`parseWeather`）全链路列名改 `weather`；`GET /api/site-config` 返回 `weather` 键（无 `moods`）。

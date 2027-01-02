@@ -1,12 +1,51 @@
 # Zelm Postgraduate Room · 进展
 
-> 文档版本：v4.6（阶段线自 v2 R1 起改用 R1–R11；R1–R10 全部收口，R11 并入 R10；v3 V1–V5、v4、v5、v6、v7、v8、v9、v10 全部收口并已上线；U0–U4 深色星空换肤 + 昼夜循环背景本地完成，未部署；v2.11 暖灯书房换色本地完成，未部署；T1–T5 苔绿窗台主题整改本地完成，未部署）
-> 最后更新：T1–T5 苔绿窗台主题整改（2026-12-30，本地完成，部署轮另开）——以 03-moss-sill.html 为视觉基准重做日间浅苔绿 + 夜间深墨绿昼夜循环、苔绿箭头光标与胶囊三列居中，补夜间危险色覆写并全站验收；Version ID 仍为 v10 `6676ea0c-f0df-449b-a5c0-6c90206a4354`
+> 文档版本：v4.10（阶段线自 v2 R1 起改用 R1–R11；R1–R10 全部收口，R11 并入 R10；v3 V1–V5、v4、v5、v6、v7、v8、v9、v10 全部收口并已上线；U0–U4 深色星空换肤 + 昼夜循环背景本地完成，未部署；v2.11 暖灯书房换色本地完成，未部署；T1–T5 苔绿窗台主题整改本地完成，未部署；T6 视觉修正本地完成，未部署；P0–P3 打磨与 F1–F4 功能增强本地完成，未部署）
+> 最后更新：F4 六项功能增强（2027-01-02，本地完成，部署轮另开）——迁移 0015 新增 user_tools/reports、工具云同步、举报审核、勋章自动发放、管理看板、我的收藏与可访问性核对；Version ID 仍为 v10 `6676ea0c-f0df-449b-a5c0-6c90206a4354`
 > **当前状态：v10 已上线** —— https://luminae.dpdns.org（Worker `zelm-postgraduate-study-room`，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）
 >
 > **U 轮状态：U0–U4 本地完成，未部署**（深色星空换肤 + 全站主题换肤 + 昼夜循环背景 + 本地全站验收）—— 42 个已有文件修改 + 3 个新文件（`utils/day-cycle.ts`、`components/DayCycleBackground.vue`、`tests/day-cycle.test.ts`），共 45 项改动，全部未提交、未部署；线上仍是 v10。
 > **v2.11 状态：暖灯书房换色本地完成，未部署**（tokens.css + utils/day-cycle.ts + tests/day-cycle.test.ts + DESIGN_SYSTEM v2.11 + DECISIONS D-050）；未 commit、未 push、未 deploy。
 > **T1–T5 状态：苔绿窗台主题整改本地完成，部署轮另开**；未 commit、未 push、未 deploy。
+> **T6 状态：工具页图标细化 + 背景柔光束 + 真叶形 本地完成**；未 commit、未 push、未 deploy。
+> **P0–P3 状态：交互与可访问性打磨 本地完成**；未 commit、未 push、未 deploy；停在部署轮 Q1–Q3 决策前。
+> **F1–F3 状态：零迁移功能增强 本地完成**；未 commit、未 push、未 deploy。
+> **F4 状态：六项功能增强 本地完成**；迁移 0015 仅本地应用，未 commit、未 push、未 deploy；停在部署轮决策前。
+
+## F4 六项功能增强（done · 本地 · 未部署）
+
+- **迁移与表**：migrations/0015_v11_f4.sql 新增 `user_tools`、`reports` 两表（31 表，仅本地 D1 已应用）；0000–0014 不动。
+- **代码**：queries/f4.ts + queries/posts.ts 发帖/获赞触发勋章；7 个新 API（me/tools GET/PUT、me/favorites GET、reports POST、admin/reports GET、admin/reports/:id/status POST、admin/dashboard GET）；写路由 49、限流规则 +2；BaseIcon 增 flag/chart/cloud；/tools 云同步按钮；/community/[id] 与 PostCommentItem 举报入口；新页 /me/favorites、/admin/reports、/admin/dashboard；routes 与入口同步。
+- **文档**：DESIGN_SYSTEM v2.16、DECISIONS v1.49（D-055）、PROGRESS v4.10、ACCEPTANCE v4.6、HANDOFF v4.6、README 与 DATABASE v3.13 / IA v4.1 索引。
+- **验证**：typecheck 0；npm test 16 文件 133 全绿；production build Σ 1.36 MB (427 kB gzip)；smoke:http 29/29 PASS；§5.3 14 项全白名单；1440px 浏览器实测控制台 error 0。
+
+## F1–F3 零迁移功能增强（done · 本地 · 未部署）
+
+- **F1 内容搜索**：utils/search.ts、queries/posts.ts q 参数、server/api/posts/index.get.ts 与 public-feed.get.ts、pages/community/index.vue 防抖 ?q=、资料库/作品/生活记录三页客户端搜索（生活记录命中数 + 上一处/下一处 + BookViewer focusIndex 高亮）。
+- **F2 通知分页**：queries/notifications.ts offset/total/hasMore、server/api/notifications/index.get.ts 默认 20、pages/notifications/index.vue 底部翻页并保留全量未读数。
+- **F3 工具与聊天**：composables/useToolStore.ts TOOL_KEYS/exportTools/importTools/归一化函数、pages/tools/index.vue 导出导入与空态提示、tools/todo.vue、tools/week-plan.vue、tools/pomodoro.vue、pages/chat/index.vue 草稿/重试/未读标题/日期分组。
+- **文档**：DESIGN_SYSTEM v2.15（§5.3 行号校正）、DECISIONS v1.48（D-054）、PROGRESS v4.9、ACCEPTANCE v4.5、HANDOFF v4.5、README 与 DATABASE/IA 索引。
+- **验证**：typecheck 0；npm test 15 文件 128 全绿；production build Σ 1.31 MB (414 kB gzip)；smoke:http 26/26 PASS；F4 待确认。
+
+
+## P0–P3 交互与可访问性打磨（done · 本地 · 未部署）
+
+| 项 | 内容 |
+| --- | --- |
+| 代码（13） | `assets/css/tokens.css`（ease-out/spring、color-scheme、accent-color、--text-display clamp、scroll-padding-top、::selection、page 过渡）、`tailwind.config.ts`（extend.transitionTimingFunction）、`nuxt.config.ts`（pageTransition）、`components/BaseButton.vue`、`components/BaseCard.vue`、`components/BaseHeading.vue`、`components/BaseProse.vue`、`components/HomeHero.vue`、`pages/tools/index.vue`、`components/DayCycleBackground.vue`、`components/BookViewer.vue`、`utils/day-cycle.ts`（border-strong mix 0.65）、`tests/day-cycle.test.ts`（新增 1440 分钟 border-strong ≥3 断言） |
+| 文档（8） | DESIGN_SYSTEM v2.14、DECISIONS v1.47（D-053）、PROGRESS v4.8、ACCEPTANCE v4.4、HANDOFF v4.4、README、DATABASE.md:430、IA.md:343 |
+| 验证 | typecheck 0；npm test 14 文件 122 全绿；生产构建 Σ 1.27 MB (404 kB gzip)；smoke:http 26/26 PASS；1440 分钟逐点对比度 ink 13.183 / soft 7.395 / faint 5.929 / acc 5.544 / on 5.993 / ink-card 13.326 / acc-card 6.07 / border-strong 3.112；§5.3 白名单复核中 |
+| 状态 | 本地完成，未 commit / push / deploy；线上仍 v10；等部署轮 Q1–Q3 |
+
+## T6 视觉修正（done · 本地 · 未部署）
+
+| 项 | 内容 |
+| --- | --- |
+| 问题 | 工具页六图标不随主题变化、背景斜线 hard stripe 奇怪、叶子是方形 |
+| 代码 | `components/BaseIcon.vue`（新增 timer/breath/countdown 3 图标）、`pages/tools/index.vue`（六卡图标映射 + 图标壳 rounded-pill）、`utils/day-cycle.ts`（`buildSunRays` conic 柔光束 + `--color-accent-soft` 派生）、`components/DayCycleBackground.vue`（rays 软遮罩/blur + leaf 100% 叶形）、6 文件 `rounded-full`→`rounded-pill`（AvatarPicker、ContentStatusBadge、ConversationItem、PostCard、PostCommentItem、chat/index） |
+| 文档 | DESIGN_SYSTEM v2.13、DECISIONS v1.46（D-052）、PROGRESS v4.7、ACCEPTANCE v4.3、HANDOFF v4.3、README |
+| 验证 | typecheck 0；npm test 14 文件 121 全绿；build exit 0；smoke 26/26 PASS；浏览器 1440px 图标圆角 9999px、rays conic-gradient+mask 生效、leaf 100% 叶形 |
+| 状态 | 本地完成，未 commit / push / deploy；线上仍 v10 |
 
 ## T1–T5 苔绿窗台主题整改（done · 本地 · 部署轮另开）
 

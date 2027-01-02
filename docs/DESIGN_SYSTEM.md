@@ -1,8 +1,8 @@
 # Zelm Postgraduate Room · 设计系统（DESIGN_SYSTEM）
 
 > 阶段：v10（`BookViewer` 空书页点击与 Enter/Space 创建、跳转示例日 2027-01-01、去「我的空间 · 」前缀、弹窗/空态去引导小字、设置页 sr-only 头部、天气选择、回退规范；v9 八选头像/隐私/滚动条/弹窗高度；v2 R4 浅薄荷基线）
-> 文档版本：v2.12
-> 状态：定稿并已落地（T1–T5 苔绿窗台主题：浅苔绿日光为主、夜间深墨绿静谧；纯 CSS 无位图；v2.11 暖灯书房与 v2.10 深色星空保留为历史记录（U2 全局壳与表单控件换肤；U3 真实时间昼夜循环背景层 `DayCycleBackground` + `utils/day-cycle.ts`，v2.10 新增 §2.12，纯 CSS 无位图无外部请求）；`EmptyState` description 为空不渲染 `<p>`；`ContentEditorDialog` 「天气」select；`BookViewer` 可聚焦空书页；页面标题去前缀；全站回退按 `isPrimaryNavPath`）
+> 文档版本：v2.16
+> 状态：定稿并已落地（T6 修正：工具页六图标细化为 timer/clock/check/calendar/breath/countdown、背景光束改柔光锥形渐变、叶影恢复 100% 椭圆角；T1–T5 苔绿窗台主题：浅苔绿日光为主、夜间深墨绿静谧；纯 CSS 无位图；v2.11 暖灯书房与 v2.10 深色星空保留为历史记录（U2 全局壳与表单控件换肤；U3 真实时间昼夜循环背景层 `DayCycleBackground` + `utils/day-cycle.ts`，v2.10 新增 §2.12，纯 CSS 无位图无外部请求）；`EmptyState` description 为空不渲染 `<p>`；`ContentEditorDialog` 「天气」select；`BookViewer` 可聚焦空书页；页面标题去前缀；全站回退按 `isPrimaryNavPath`）
 > 品牌说明：标题沿用 v2 旧名「研友自习室」作历史工程标识，自 v3 V1 起对外品牌为 **Zelm Postgraduate Room**。
 > 视觉方向：浅苔绿日光为主、夜间深墨绿静谧；纯 CSS 无位图；v2.11 暖灯书房与 v2.10 深色星空保留为历史记录
 > 相关文档：[PROJECT_BRIEF](./PROJECT_BRIEF.md) · [IA](./IA.md) · [DATABASE](./DATABASE.md) · [DECISIONS](./DECISIONS.md) · [PROGRESS](./PROGRESS.md)
@@ -17,7 +17,7 @@
 6. **零新增依赖**：只用 Tailwind 3.4 + `tokens.css`；不引入 CSS-in-JS、图标库、动画库；图标用内联 SVG（`BaseIcon`）或 emoji。
 7. **可访问性**：焦点环 `focus-visible:shadow-focus`；触摸目标 ≥ 44px（`--size-touch`）；动效尊重 `prefers-reduced-motion: reduce`（过渡时长归零 / 关闭装饰动画）；装饰层 `aria-hidden`。
 
-## 2. Token 定值表（v2.12 苔绿窗台）
+## 2. Token 定值表（v2.16 苔绿窗台）
 
 ### 2.1 颜色（RGB 三元组 + hex）
 
@@ -68,7 +68,7 @@
 
 | Token | 移动 | 行高 | 桌面（≥1024） | 行高 |
 | --- | --- | --- | --- | --- |
-| `--text-display` / `--leading-display` | 2.25rem (36) | 1.15 | 3rem (48) | 1.15 |
+| `--text-display` / `--leading-display` | `clamp(2.5rem, 6vw, 3.5rem)`（40–56） | 1.15 | 同左（clamp 连续缩放） | 1.15 |
 | `--text-h1` / `--leading-h1` | 1.75rem (28) | 1.2 | 2.25rem (36) | 1.2 |
 | `--text-h2` / `--leading-h2` | 1.375rem (22) | 1.3 | 1.625rem (26) | 1.3 |
 | `--text-h3` / `--leading-h3` | 1.125rem (18) | 1.35 | 1.25rem (20) | 1.35 |
@@ -76,7 +76,7 @@
 | `--text-small` / `--leading-small` | 0.875rem (14) | 1.6 | 0.875rem | 1.6 |
 | `--text-caption` / `--leading-caption` | 0.75rem (12) | 1.5 | 0.75rem | 1.5 |
 
-- 首页 Hero 主标题可使用 display 档（48px）+ `font-bold`；不允许第 8 档字号。
+- 首页 Hero 主标题可使用 display 档（v2.14 起由 `clamp(2.5rem, 6vw, 3.5rem)` 连续缩放，40–56px）+ `font-bold`；不允许第 8 档字号；`@media (min-width:1024px)` 不再单独覆盖 `--text-display`，其余字号档保持两档不变。
 - 字标内的渐变心形是装饰（`aria-hidden`），不占可读文本。
 
 ### 2.4 圆角
@@ -168,6 +168,7 @@
 - 3D 条件不变：仅桌面精细指针 + 非 reduce + 支持 3D transform 时启用，否则降级列表（SSR 先降级，`onMounted` 升级）。
 - **v4 摊开双页**：`BookViewer` 默认一屏两页（`leftIndex = 2 * spread`、`rightIndex = 2 * spread + 1`，`spreadCount = ceil(count / 2)`），左右 `.book-leaf--left` / `.book-leaf--right` 各放一个 `BookPage`，空位 `.book-blank`，中缝 `.book-spine` 叠 `--book-gutter-shadow`，纸页底 `repeating-linear-gradient` 横线（`--book-rule-line`） + `--book-paper-tint` 叠色；作者操作按钮（编辑 / 公开|设为私有 / 删除）直接渲染在书页顶部 `.book-page-action`，正文整体为指向详情的 `NuxtLink replace`；控制条为「上一页 / 第 X / N 页 · 标题 / 下一页」+ 页码点。降级分支（`.book-fallback`）逐页渲染 `BookPage` 列表。
 - 内联 `style`：v4 重写后 `BookViewer.vue` 已无内联 style（翻页由 `.book-spread--turning` 类驱动），除 §5.3 所列 4 条既有白名单外 0 命中；白名单条目保留为历史说明。
+- v2.14：`.book-leaf` 过渡改为 200ms `var(--ease-out)`（transform+opacity），翻页抬起 `translateY(-2px)`（原 +1px）、opacity 0.92；`prefers-reduced-motion` 下 `.book-leaf` transition none 且 turning 不位移；`clearTurningSoon` 定时 `ms + 80` 读取 `--book-duration` 560ms，640 ≥ 200ms，保证动画播完再撤 turning class。
 
 ### 2.11 动效（v2 轻量）
 
@@ -176,20 +177,25 @@
 | `--motion-fast` | `150ms` | hover / 焦点 / 按钮 |
 | `--motion-base` | `240ms` | 胶囊菜单 / 折叠 |
 | `--motion-ease` | `cubic-bezier(0.25, 0.1, 0.25, 1)` | 统一缓动 |
+| `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` | v2.14 新增：离开/进入缓动（Tailwind `ease-out` 映射） |
+| `--ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | v2.14 新增：回弹缓动（Tailwind `ease-spring` 映射） |
 
 - 只做 opacity / transform / color / shadow；不做位移动画；不做自动轮播；`transition-*` 在 `motion-reduce:transition-none` 下关闭。
+- v2.14：`tailwind.config.ts` 的 `extend.transitionTimingFunction` 增加 `DEFAULT/out/spring` 映射到 `var(--ease-out)` / `var(--ease-spring)`，不覆盖 Tailwind 顶层默认缓动；全站 25 处 `transition-colors` 由该映射统一接管，不逐处扫改。
 - 首页 Hero 入场只用一次淡入（≤ 300ms），不做视差滚动。
 
-### 2.12 真实时间昼夜循环背景层（v2.12 苔绿窗台）
+#- v2.14 可访问性与细节：`:root` 增加 `color-scheme: light` 与 `accent-color: rgb(var(--color-accent))`（原生 checkbox/radio/select 跟随苔绿）；`body[data-phase="night"]` 覆写 `color-scheme: dark` 与同一 `accent-color`；新增 `html { scroll-padding-top: calc(var(--size-nav-pill) + 24px); }`（锚点跳转不被胶囊导航遮挡）、`::selection { background: rgb(var(--color-accent) / 0.22); }`；页面过渡 `.page-enter-active/.page-leave-active` 120ms `--ease-out` 的 opacity+transform（±4px），`prefers-reduced-motion` 下硬切；`nuxt.config.ts` `app.pageTransition = { name: 'page', mode: 'out-in' }`。`BaseCard` interactive 增加 `transition-[box-shadow,border-color] duration-200 ease-out hover:shadow-md hover:border-border-strong motion-reduce:transition-none`。排版：`BaseHeading` 四档加 `text-balance`，`BaseProse` 与 `HomeHero` slogan 加 `text-pretty`，`HomeHero` 副标题加 `text-balance`。
+
+## 2.12 真实时间昼夜循环背景层（v2.12 苔绿窗台）
 
 - **目标**：随真实时间（固定 Asia/Shanghai）从清晨到夜晚连续循环，白天浅苔绿日光、夜晚深墨绿静谧；自身缓慢流动，纯 CSS 无位图。
 - **纯函数模块** `utils/day-cycle.ts`：`PHASES` 四时段 27 键（dawn/day/dusk/night，已去窗框/窗台键），`DAY_CYCLE_ANCHORS` 9 锚点 `0/300/390/480/720/960/1080/1140/1440` 闭合；`lerpSky` 在深浅主题切换处（`a.bg1[0] < 60` 与 `b.bg1[0] < 60` 不同）色板与数值取阶跃 `tc = t < 0.5 ? 0 : 1`，避免黑白文字同色插值导致对比度塌陷。导出 `phaseAt` / `interpolateAt` / `minutesOfDay` / `sampleDayCycle` / `compositeBackground` / `relativeLuminance` / `contrastRatio` / `buildDayCycleStyles` / `buildDayCycleBodyStyle`。
 - **时段边界**：`[0,300)` night、`[300,480)` dawn、`[480,960)` day、`[960,1140)` dusk、`[1140,1440)` night；`tests/day-cycle.test.ts` 断言九锚点闭合、时区、跨午夜连续与 1440 分钟对比度。
-- **body 变量下发**：`buildDayCycleBodyStyle` 输出全量 `--color-*`（RGB 三元组供 tailwind `rgb(var()/<alpha>)`）、`--bg1/--bg2/--bg3/--orb/--orbOp/--orbX/--orbY/--sunOp/--sunX/--sunY/--sunC/--raysOp/--raysC/--starOp/--moteC/--moteOp/--vgOp/--dappleOp/--leafOp/--leafC`、`--pattern-dot-opacity` / `--pattern-sparkle-opacity`；T5.0 追加夜间 `--color-danger: 248 138 122` 与 `--color-coral-text: 242 160 120` 覆写（日间 `176 61 45` / `140 78 30`），保证夜间 `text-danger` 对比度 ≥ 4.5。所有 `rgb(` 字符串仅在此工具文件生成，`.vue` 不写颜色字面量。
-- **组件与挂载**：`components/DayCycleBackground.vue`（`fixed inset-0 z-0 pointer-events-none aria-hidden`），12 层 `.moss-bg*`：`__base`（linear-gradient 158deg 1.6s）、`__orb`（76vw radial + blur 16px + orbPulse 15s）、`__rays`（112deg repeating-linear + 径向遮罩 + raysDrift 30s）、`__sun`（88px 日轮 + sunFloat 11s）、`__stars`（8 颗 twinkle）、`__leaf--a/b/c/d`（4 片 blur 16px 柔焦叶影 sway 9–13s）、`__dapple`（3 个窗光斑 11–21s）、`__motes`（8 颗浮尘 13–20s）、`__vignette`（暗角）；不渲染窗框/窗台/盆栽/树/飞鸟/风线/位图/外链。
+- **body 变量下发**：`buildDayCycleBodyStyle` 输出全量 `--color-*`（RGB 三元组供 tailwind `rgb(var()/<alpha>)`）、`--bg1/--bg2/--bg3/--orb/--orbOp/--orbX/--orbY/--sunOp/--sunX/--sunY/--sunC/--raysOp/--raysC/--starOp/--moteC/--moteOp/--vgOp/--dappleOp/--leafOp/--leafC`、`--pattern-dot-opacity` / `--pattern-sparkle-opacity`；T5.0 追加夜间 `--color-danger: 248 138 122` 与 `--color-coral-text: 242 160 120` 覆写（日间 `176 61 45` / `140 78 30`），保证夜间 `text-danger` 对比度 ≥ 4.5。所有 `rgb(` 字符串仅在此工具文件生成，`.vue` 不写颜色字面量；T6 追加 `--color-accent-soft` 派生输出（card 与 acc 16% 混合，四时段 accent/ink 对 accent-soft 均 ≥4.5）。
+- **组件与挂载（v2.13 T6 修正）**：`components/DayCycleBackground.vue`（`fixed inset-0 z-0 pointer-events-none aria-hidden`），12 层 `.moss-bg*`：`__base`（linear-gradient 158deg 1.6s）、`__orb`（76vw radial + blur 16px + orbPulse 15s）、`__rays`（`buildSunRays` 生成 conic-gradient 柔光束 7 束，中心随日轮 `--sunX/--sunY`，径向遮罩 80vw + blur 10px + raysDrift 30s，去硬边条纹）、`__sun`（88px 日轮 + sunFloat 11s）、`__stars`（8 颗 twinkle）、`__leaf--a/b/c/d`（4 片 `0 100% 0 100%` / `100% 0 100% 0` 真叶形 + blur 9px 柔焦 + sway 9–13s）、`__dapple`（3 个窗光斑 11–21s）、`__motes`（8 颗浮尘 13–20s）、`__vignette`（暗角）；小屏 ≤768px 隐藏 dapple/rays；不渲染窗框/窗台/盆栽/树/飞鸟/风线/位图/外链。工具页六卡图标细化：番茄钟 `timer`、正计时 `clock`、待办 `check`、周计划 `calendar`、呼吸 `breath`、倒计时 `countdown`（新增 3 个 BaseIcon 路径）；夜间 `--color-accent-soft` 由 `buildDayCycleBodyStyle` 派生（`mixRgb(card, acc, 0.16)`）随主题变化。
 - **层叠顺序**：`DayCycleBackground`（z-0，`layouts/default.vue` 中作为内容层同级兄弟放在 `relative z-10` 之前）→ `body::before` / `body::after`（z-1 点阵与微尘）→ 内容层（z-10）→ Teleport 弹层（z-50）。`body[data-phase]` 同步下发供 T4 夜间光标切换。
 - **真实时间与 hydration**：SSR 服务端当前时间戳写入 `useState('day-cycle-now')`，客户端首帧复用，DOM 与 `bodyAttrs.style` 一致无 hydration mismatch；`onMounted` 校准并每 60s 更新，`onBeforeUnmount` 清理定时器。
-- **降级**：`prefers-reduced-motion: reduce` 关闭全部 `@keyframes` 与 `transition`，静态呈现当前时段；`prefers-reduced-motion` 不影响光标。
+- **降级**：`prefers-reduced-motion: reduce` 关闭全部 `@keyframes` 与 `transition`，静态呈现当前时段；`prefers-reduced-motion` 不影响光标。v2.14：`will-change` 仅保留 `transform`（6 处，去掉 `:102/:113` 多余 `opacity`）；`@media (max-width: 768px)` 隐藏 `.moss-bg__dapple` 与 `.moss-bg__rays`（小屏氛围由 orb/sun/leaf/motes 承担），`prefers-reduced-motion` 下两者 `animation: none`。
 - **无外部请求**：纯 CSS，不新增 Nitro routeRules，不改 CSP 与响应头，不引 Web Font / 图片 / 依赖。
 
 ## 3. 对比度复验（实测）
@@ -259,7 +265,7 @@ CTA 苔绿渐变 `--gradient-cta` 配浅字 `--color-on-cta` #F6FBEF；危险按
 | night | 15.62 | 9.81 | 6.12 | 9.92 | 9.60 | 13.33 | 8.46 | 4.84 |
 
 - 1440 分钟逐点复验最低：ink/bg1 **13.18**、soft/bg1 **7.40**、faint/bg1 **5.93**、acc/bg1 **5.54**、on/acc **5.99**、ink/card **13.33**、acc/card **6.07**；含 orb 叠加最低 **4.84**（faintOrb，night）。全时段文本组合 ≥4.5。
-- 非文本 `--color-border-strong`：日间静态纸底 `3.18` ≥3、夜间 `3.73` ≥3；昼夜过渡段由 `bd` 与 `acc` 混合派生，dawn/day/dusk 对 bg1 为 `2.22 / 2.28 / 2.31`（记录为遗留项，纯装饰/表单边，非文本主控件边界另有 `border` 与阴影区分）。
+- 非文本 `--color-border-strong`：日间静态纸底 `3.18` ≥3、夜间 `3.73` ≥3；v2.14 起昼夜派生的 `border-strong = mixRgb(bd, acc, 0.65)`（原 0.42），dawn/day/dusk 对 bg1 实测 `3.11 / 3.26 / 3.31`、夜间 `5.67`，1440 分钟逐点最低 **3.11** ≥3，该遗留项已关闭（`tests/day-cycle.test.ts` 新增逐点断言）。
 
 ## 4. 排版节奏
 
@@ -315,9 +321,9 @@ CTA 苔绿渐变 `--gradient-cta` 配浅字 `--color-on-cta` #F6FBEF；危险按
 - `box-shadow:`
 - `style="` / `:style="`（无静态 `style=`；动态 `:style` 仅允许 `DayCycleBackground.vue` 与 `AttachmentDropzone.vue`）
 
-**白名单例外（14 项，2026-12-30 登记，逐项命中）**：
+**白名单例外（14 项，2026-12-30 登记；F3 命中高亮改用 `outline: 2px solid var(--color-accent)`，F4 未新增硬编码色值、任意值或 box-shadow 命中）**：
 - `components/BookViewer.vue:211` `min-h-[16rem]`
-- `components/BookViewer.vue:404` 与 `:410` `box-shadow: inset … var(--book-cover-bg)`（值走 token，仅关键字命中 grep）
+- `components/BookViewer.vue:413` 与 `:419` `box-shadow: inset … var(--book-cover-bg)`（值走 token，仅关键字命中 grep）
 - `pages/tools/index.vue:137` `max-w-[40%]`
 - `components/AttachmentDropzone.vue:134`（动态 `:style` 进度条 width）
 - `components/DayCycleBackground.vue:44/45/46/47/51/52/53/54/61`（9 处动态 `:style`，色值全由 `utils/day-cycle.ts` 生成）
@@ -398,6 +404,7 @@ CTA 苔绿渐变 `--gradient-cta` 配浅字 `--color-on-cta` #F6FBEF；危险按
 - 纯展示组件不含取数；取数只在页面 `useAsyncData` 与 `queries/`。
 - `BaseButton` 扩展 variant 但保持向后兼容（`variant?: 'primary'|'secondary'|'ghost'|'danger'`，默认 `primary`）；旧 `size` 语义不变。
 - 状态组件接收 `title`、`description`、可选 `action`；文案来自 IA.md §5。
+- `BaseButton`（v2.14）：触摸目标 `min-h-touch min-w-touch` 移到 `SIZE_CLASS.md`；`SIZE_CLASS.sm` 为 `px-3 py-1.5 text-caption base-button--sm`，仅 `@media (pointer: coarse)` 下恢复 `var(--size-touch)` 44px（登记为触摸目标例外：精细指针桌面端 sm 按钮视觉高度可小于 44px，触屏设备仍 ≥44px）；基类过渡改为 `color/background-color/border-color/box-shadow/transform` 150ms `--ease-out`，加 `active:scale-[0.98]` 与 `motion-reduce:` 降级。
 
 ## 8. `tokens.css` / `tailwind.config.ts` 映射规格（R3 照抄）
 
@@ -432,18 +439,14 @@ CTA 苔绿渐变 `--gradient-cta` 配浅字 `--color-on-cta` #F6FBEF；危险按
 | 文档 | 当前版本 | 状态 |
 | --- | --- | --- |
 | `docs/PROJECT_BRIEF.md` | v3.8 | v10 更新 |
-| `docs/IA.md` | v4.0 | 阶段 1–10 信息架构 |
-| `docs/DATABASE.md` | v3.12 | 阶段 10 同步（29 表，六张遗留表标注） |
-| `docs/PROJECT_BRIEF.md` | v3.8 | v10 更新 |
-| `docs/IA.md` | v4.0 | 阶段 1–10 信息架构 |
-| `docs/DATABASE.md` | v3.12 | 阶段 10 同步（29 表，六张遗留表标注） |
-| `docs/DESIGN_SYSTEM.md` | v2.12 | 本文件（苔绿窗台主题 + 昼夜循环背景 + 苔绿箭头光标） |
-| `docs/DECISIONS.md` | v1.45 | 追加 D-051（T1–T5 苔绿窗台主题整改） |
-| `docs/PROGRESS.md` | v4.6 | v10 已上线 + T1–T5 苔绿窗台本地整改 |
-| `docs/HANDOFF.md` | v4.2 | T1–T5 交付说明 + 部署轮另开 |
-| `docs/ACCEPTANCE.md` | v4.2 | v10 验收 + T1–T5 全站验收 |
+| `docs/IA.md` | v4.1 | F4 同步：/me/favorites、/admin/reports、/admin/dashboard 与工具云同步入口 |
+| `docs/DATABASE.md` | v3.13 | F4 迁移 0015（31 表，user_tools / reports；线上 29 表） |
+| `docs/DESIGN_SYSTEM.md` | v2.16 | 本文件（苔绿窗台主题 + 昼夜循环背景 + 苔绿箭头光标 + P0–P3 打磨 + F4 零新增硬编码色值） |
+| `docs/DECISIONS.md` | v1.49 | D-001 ~ D-055（含 D-051 苔绿窗台、D-052 T6、D-053 P0–P3、D-054 F1–F3、D-055 F4） |
+| `docs/PROGRESS.md` | v4.10 | v10 已上线 + T1–T6 / P0–P3 / F1–F4 本地完成 |
+| `docs/HANDOFF.md` | v4.7 | 交付说明、部署清单、管理后台权限表（含公告/举报/看板） |
+| `docs/ACCEPTANCE.md` | v4.7 | v10 验收 + 阶段 1–10 + U0–U4 + T1–T6 + P0–P3 + F1–F4 本地验收 |
 | `docs/VISUAL.md` | v1.0 | 历史，被本文取代 |
 | `docs/SECRETS.md` | v2.0 | 密钥清单（含 v10 部署摘要与阶段加固口径） |
 | `README.md` | v4.0 | 仓库说明与本地使用（苔绿窗台主题） |
 | `tests/day-cycle.test.ts` | — | T3/T5.0 昼夜循环：锚点闭合/时段/时区/连续性/1440 分钟对比度/夜间危险色覆写 |
-| `tests/day-cycle.test.ts` | — | U3 昼夜循环：锚点闭合/时段/时区/连续性/24 整点对比度 |

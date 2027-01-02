@@ -9,7 +9,7 @@ withDefaults(defineProps<{
 
 <template>
   <div
-    class="max-w-prose text-body text-ink"
+    class="max-w-prose text-body text-ink text-pretty"
     :class="preserveLines ? 'whitespace-pre-line' : 'space-y-4'"
   >
     <slot />

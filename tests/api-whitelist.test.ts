@@ -11,9 +11,9 @@ const handlers = scanApiHandlers(path.join(root, 'server/api'), root)
 const audit = auditRouteRegistry({ handlers, authWriteRoutes: AUTH_WRITE_ROUTES, writeTemplates: WRITE_ROUTE_TEMPLATES, rateLimitRules: RATE_LIMIT_RULES })
 
 describe('API 路由登记表对账（m14200 阶段 A）', () => {
-  it('扫描到 74 个 handler，写 handler 全部命中白名单', () => {
-    expect(handlers.length).toBe(76)
-    expect(audit.writeHandlers.length).toBe(46)
+  it('扫描到 83 个 handler，写 handler 全部命中白名单', () => {
+    expect(handlers.length).toBe(83)
+    expect(audit.writeHandlers.length).toBe(49)
     expect(audit.unregisteredWriteHandlers).toEqual([])
   })
 
@@ -35,6 +35,7 @@ describe('API 路由登记表对账（m14200 阶段 A）', () => {
       "POST /api/admin/users/:id/delete",
       "POST /api/admin/users/:id/role",
       "POST /api/admin/users/:id/status",
+      "POST /api/admin/reports/:id/status",
       "POST /api/auth/logout",
     ]))
   })
@@ -59,7 +60,7 @@ describe('API 路由登记表对账（m14200 阶段 A）', () => {
     expect(matchesCount('me:delete')).toBe(1) // 阶段 10 账号注销
     expect(matchesCount('admin-announcements:write')).toBe(4) // 新增 + 更新 + 删除 + 启停
     // 新规则不误伤 admin 与 logout
-    const adminLogout = ['POST /api/admin/content/:id/delete', 'POST /api/admin/site-config', 'POST /api/admin/users/:id/delete', 'POST /api/admin/users/:id/role', 'POST /api/admin/users/:id/status', 'POST /api/auth/logout']
+    const adminLogout = ['POST /api/admin/content/:id/delete', 'POST /api/admin/site-config', 'POST /api/admin/users/:id/delete', 'POST /api/admin/users/:id/role', 'POST /api/admin/users/:id/status', 'POST /api/admin/reports/:id/status', 'POST /api/auth/logout']
     for (const key of adminLogout) expect(audit.uncoveredWriteHandlers).toContain(key)
   })
 

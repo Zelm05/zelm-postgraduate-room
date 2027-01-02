@@ -1,7 +1,7 @@
 # Zelm Postgraduate Room · 信息架构（IA）
 
-> 阶段：v10 + 阶段 1–10 框架层加固（本地完成，未部署）
-> 文档版本：v4.0（阶段 10 同步：公开流 kind/q、后台内容 5 tab、公告后台、通知未读、账号导出/注销）
+> 阶段：v10 + 阶段 1–10 框架层加固 + F4 页面扩展（本地完成，未部署）
+> 文档版本：v4.1（F4 同步：/me/favorites、/admin/reports、/admin/dashboard 与工具云同步入口）
 > 状态：v10 已上线（2026-12-25，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；阶段 1–10 仅本地验证，未部署
 > 相关文档：[PROJECT_BRIEF](./PROJECT_BRIEF.md) · [DATABASE](./DATABASE.md) · [DESIGN_SYSTEM](./DESIGN_SYSTEM.md) · [DECISIONS](./DECISIONS.md) · [PROGRESS](./PROGRESS.md)
 
@@ -338,13 +338,13 @@
 | 文档 | 当前版本 | 状态 |
 | --- | --- | --- |
 | `docs/PROJECT_BRIEF.md` | v3.8 | v10 更新 |
-| `docs/IA.md` | v4.0 | 本文件（阶段 1–10 同步） |
-| `docs/DATABASE.md` | v3.12 | 阶段 10 同步（29 张表，0000–0014，六张遗留表标注） |
-| `docs/DESIGN_SYSTEM.md` | v2.12 | 苔绿窗台主题 |
-| `docs/DECISIONS.md` | v1.42 | 追加 D-048（v10 全部） |
-| `docs/PROGRESS.md` | v4.3 | v1–v10 全部收口并上线 |
-| `docs/HANDOFF.md` | v3.9 | v10 已上线版 + 阶段 1–10 加固说明 |
-| `docs/ACCEPTANCE.md` | v3.9 | v10 验收 + 阶段 1–10 本地验收 |
+| `docs/IA.md` | v4.1 | 本文件（F4 同步） |
+| `docs/DATABASE.md` | v3.13 | F4 迁移 0015（31 张表，0000–0015） |
+| `docs/DESIGN_SYSTEM.md` | v2.16 | 苔绿窗台主题 + F4 |
+| `docs/DECISIONS.md` | v1.49 | 追加 D-055（F4） |
+| `docs/PROGRESS.md` | v4.10 | v1–v10 全部收口并上线；T1–T6、P0–P3、F1–F4 本地完成 |
+| `docs/HANDOFF.md` | v4.7 | 交付说明 + 部署清单 + 管理后台六模块权限表 |
+| `docs/ACCEPTANCE.md` | v4.7 | v10 验收 + 阶段 1–10 + U0–U4 + T1–T6 + P0–P3 + F1–F4 本地验收 |
 | `docs/VISUAL.md` | v1.0 | 旧视觉方向，已被 DESIGN_SYSTEM 取代（历史保留） |
 | `docs/SECRETS.md` | v2.0 | 部署密钥清单（含 Supabase 三项、v10 部署摘要与阶段加固密钥口径），令牌值保持占位 |
-| `README.md` | v3.9 | 阶段 1–10 加固说明 |
+| `README.md` | v4.0 | 仓库说明与本地使用（苔绿窗台主题 + F1–F4） |

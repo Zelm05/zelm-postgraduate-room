@@ -14,12 +14,15 @@ const authorPath = computed(() =>
   user.value && user.value.id === props.comment.author.id ? ROUTES.me : userProfilePath(props.comment.author.id),
 )
 
-const emit = defineEmits<{ (e: 'delete', commentId: number): void }>()
+const emit = defineEmits<{
+  (e: 'delete', commentId: number): void
+  (e: 'report', commentId: number): void
+}>()
 </script>
 
 <template>
   <li class="flex gap-3">
-    <AppSmartLink :to="authorPath" :aria-label="'查看 ' + comment.author.nickname + ' 的主页'" class="shrink-0 self-start rounded-full focus-visible:outline-none focus-visible:shadow-focus">
+    <AppSmartLink :to="authorPath" :aria-label="'查看 ' + comment.author.nickname + ' 的主页'" class="shrink-0 self-start rounded-pill focus-visible:outline-none focus-visible:shadow-focus">
       <BaseAvatar :name="comment.author.nickname" :src="comment.author.avatar_url" size="sm" />
     </AppSmartLink>
     <div class="min-w-0 flex-1">
@@ -37,6 +40,15 @@ const emit = defineEmits<{ (e: 'delete', commentId: number): void }>()
       >
         <BaseIcon name="trash" size="sm" />
         {{ deleting ? '删除中…' : '删除' }}
+      </button>
+      <button
+        v-if="user && !comment.is_mine"
+        type="button"
+        class="ml-3 mt-1 inline-flex min-h-touch items-center gap-1 rounded-sm text-caption text-ink-faint hover:text-accent hover:underline focus-visible:outline-none focus-visible:shadow-focus"
+        @click="emit('report', comment.id)"
+      >
+        <BaseIcon name="flag" size="sm" />
+        举报
       </button>
     </div>
   </li>

@@ -41,7 +41,7 @@ const peerPath = computed(() =>
     class="flex w-full items-start gap-3 rounded-lg border p-3 transition-colors"
     :class="active ? 'border-accent bg-accent-soft' : 'border-border bg-surface'"
   >
-    <AppSmartLink :to="peerPath" :aria-label="'查看 ' + peerName + ' 的名片'" class="shrink-0 rounded-full focus-visible:outline-none focus-visible:shadow-focus">
+    <AppSmartLink :to="peerPath" :aria-label="'查看 ' + peerName + ' 的名片'" class="shrink-0 rounded-pill focus-visible:outline-none focus-visible:shadow-focus">
       <BaseAvatar :name="peerName" :src="conversation.peer?.avatar_url" size="md" />
     </AppSmartLink>
     <button

@@ -51,6 +51,22 @@ const entries = computed(() => [
     note: isOwner.value ? '仅站长' : '仅站长可编辑',
     locked: !isOwner.value,
   },
+  {
+    key: 'reports',
+    title: '举报审核',
+    description: '查看并处理帖子与评论举报单，支持待处理/已处理/已驳回筛选。',
+    to: '/admin/reports',
+    icon: 'flag' as const,
+    note: '可审核',
+  },
+  {
+    key: 'dashboard',
+    title: '数据看板',
+    description: '只读查看用户数、近 7 日内容增长、今日活跃、附件体积与限流记录。',
+    to: '/admin/dashboard',
+    icon: 'chart' as const,
+    note: '只读',
+  },
 ])
 
 useHead({ title: computed(() => '管理后台 · ' + BRAND_NAME) })
@@ -67,7 +83,7 @@ useHead({ title: computed(() => '管理后台 · ' + BRAND_NAME) })
         </p>
         <h1 class="mt-2 font-serif text-h1 text-ink">管理后台</h1>
         <p class="mt-2 max-w-prose text-body text-ink-soft">
-          用户管理、内容管理、公告管理与站点配置四个模块；权限差在服务端与页面双重落实，普通用户看不到入口也进不来。
+          用户管理、内容管理、公告管理、站点配置、举报审核与数据看板；权限差在服务端与页面双重落实，普通用户看不到入口也进不来。
         </p>
         <p class="mt-3 text-small text-ink-soft">
           当前身份：<AdminRoleBadge :role="role" />

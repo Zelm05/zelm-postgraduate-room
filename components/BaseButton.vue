@@ -25,14 +25,14 @@ const VARIANT_CLASS = {
 } as const
 
 const SIZE_CLASS = {
-  sm: 'px-3 py-1 text-caption',
-  md: 'px-4 py-2 text-small',
+  sm: 'px-3 py-1.5 text-caption base-button--sm',
+  md: 'min-h-touch min-w-touch px-4 py-2 text-small',
 } as const
 
 const isExternal = computed(() => !!props.href && /^https?:\/\//i.test(props.href))
 
 const classes = computed(() => [
-  'inline-flex min-h-touch min-w-touch items-center justify-center gap-2 rounded-pill font-medium transition-colors focus-visible:outline-none focus-visible:shadow-focus',
+  'inline-flex items-center justify-center gap-2 rounded-pill font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 motion-reduce:transition-none focus-visible:outline-none focus-visible:shadow-focus',
   VARIANT_CLASS[props.variant],
   SIZE_CLASS[props.size],
   props.block ? 'w-full' : '',
@@ -57,3 +57,12 @@ const classes = computed(() => [
     <slot />
   </button>
 </template>
+
+<style scoped>
+@media (pointer: coarse) {
+  .base-button--sm {
+    min-height: var(--size-touch);
+    min-width: var(--size-touch);
+  }
+}
+</style>

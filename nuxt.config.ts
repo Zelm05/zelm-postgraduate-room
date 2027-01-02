@@ -11,6 +11,7 @@ export default defineNuxtConfig({
     viewer: false,
   },
   app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       htmlAttrs: { lang: 'zh-CN' },
       // m14200 阶段 C：以下 title/meta 仅作静态兜底；运行期由 layouts/default.vue 的 useSeoMeta 按后台 site_config 覆盖

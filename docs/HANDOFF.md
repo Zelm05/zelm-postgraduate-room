@@ -1,8 +1,8 @@
 # Zelm Postgraduate Room · 交付说明（HANDOFF）
 
-> 阶段：v10（已上线）+ 阶段 1–10 加固 + U0–U4 / v2.11 历史主题 + T1–T5 苔绿窗台主题整改（本地完成，部署轮另开）
-> 文档版本：v4.2（T1–T5 苔绿窗台主题整改、昼夜循环、苔绿箭头光标与全站验收）
-> 状态：v10 已上线（2026-12-25，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；阶段 1–10、U0–U4、v2.11 与 T1–T5 苔绿窗台均仅本地验证（119 测试 / typecheck 0 / build 1.26 MB / smoke 26 PASS），未部署
+> 阶段：v10（已上线）+ 阶段 1–10 加固 + U0–U4 / v2.11 历史主题 + T1–T6 苔绿窗台 + P0–P3 打磨 + F1–F4 功能增强（本地完成，部署轮另开）
+> 文档版本：v4.7（遗留项、远程迁移口径与管理后台权限表同步）
+> 状态：v10 已上线（2026-12-25，Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；阶段 1–10、U0–U4、v2.11、T1–T6、P0–P3 与 F1–F4 均仅本地验证（133 测试 / typecheck 0 / build 1.36 MB / smoke 29 PASS），未部署
 > 相关文档：[PROJECT_BRIEF](./PROJECT_BRIEF.md) · [IA](./IA.md) · [DATABASE](./DATABASE.md) · [DESIGN_SYSTEM](./DESIGN_SYSTEM.md) · [DECISIONS](./DECISIONS.md) · [PROGRESS](./PROGRESS.md) · [ACCEPTANCE](./ACCEPTANCE.md) · [SECRETS](./SECRETS.md)
 
 ## 1. 站点是什么
@@ -113,7 +113,7 @@ New-Item -ItemType Junction -Path node_modules/wrangler -Target "$env:APPDATA\np
 | `db:migrate:local` | `wrangler d1 migrations apply DB --local` | 本地迁移 |
 | `db:migrate:remote` | `wrangler d1 migrations apply DB --remote` | 远程迁移（部署轮使用） |
 | `db:seed:local` | `wrangler d1 execute DB --local --file seeds/seed.sql` | 本地重灌种子（幂等） |
-| `db:seed:remote` | `wrangler d1 execute DB --remote --file seeds/seed.sql` | 远程重灌种子（**会清空远程 28 表**，部署轮谨慎） |
+| `db:seed:remote` | `wrangler d1 execute DB --remote --file seeds/seed.sql` | 远程重灌种子（**会清空远程 29 表**，部署轮谨慎） |
 
 ### 2.4 seed 自带账号（仅本地演示）
 
@@ -135,13 +135,13 @@ New-Item -ItemType Junction -Path node_modules/wrangler -Target "$env:APPDATA\np
 2. **清演示数据**：`user1/2/3@example.com` 三个演示账号及示例帖子 / 黑名单按需清理（不要对生产直接跑 `db:seed:remote`，除非确认要重灌示例数据）；v5 起时光胶囊 / 情绪树洞 / 每日打卡入口已下线，无需再清这两类。
 2b. **v5 新增待办**：站长用新初始密码登录后确认胶囊显示 `Zelm`、好友列表含全部非站长用户（user1/2/3）且不含自己；v5 部署时测试账号已清（users 4、sessions 0、rate_limits 0）。
 3. **核对 `wrangler.toml`**：`database_id` 必须是目标 Cloudflare 账号下的 D1 ID（当前为 `9cc127cb-8c75-4b6d-9d03-429ca0f80daa`，v3 V5 核对）；`name = zelm-postgraduate-study-room`。
-4. **远程迁移与种子**：`npm run db:migrate:remote`（远程已应用到 0011，后续新迁移照常追加）；需要 seed 时 `npm run db:seed:remote`（会清空 29 表）。
+4. **远程迁移与种子**：`npm run db:migrate:remote`（远程已应用到 0014，0015 仅本地应用，部署轮需先备份再应用）；需要 seed 时 `npm run db:seed:remote`（会清空 29 张 seed 表）。
 5. ~~配置邮件~~（v7 起不再需要）：改邮箱已改为人机验证图形验证码，不发送邮件；`RESEND_API_KEY` / `RESEND_FROM_EMAIL` 可保留或删除；`server/utils/resend.ts` 保留但无调用方。
 5b. **配置附件存储（v6，可选；线上已配置）**：Supabase 控制台 → Storage → New bucket（名称 `zelm-attachments`，勾选 Public）→ 在 Workers 配置 `SUPABASE_URL` 与 `SUPABASE_SERVICE_ROLE_KEY`（推荐用 `npx wrangler secret put`），可选 `SUPABASE_BUCKET` 覆盖桶名；未配置时 `POST /api/attachments` / `DELETE /api/attachments/:id` 返回 503「存储服务尚未配置，请联系站长」，其余功能不受影响。
 6. **构建与部署**：`npm run build` → `npm run deploy`（环境变量 `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` 仅经进程环境变量或控制台 Secrets，不落盘）。
 7. **远程复验**：核对首页单屏零滚动 + 双 CTA 分流（已登录 → `/study-room/life`，未登录弹 `AuthDialog`）/ 页头无「更多 / 全屏 / 浅薄荷主题」/ `/tools` 站长推荐 + 六格 + 6 子页 / 生活记录唯一一本书、无「写一篇」/ 公共空间四 tab（最新 / 最热 / 公开内容 / 我的）+ 页码 + 站长置顶 + 发帖无分区 / 弹窗居中 / 上传（配置后）或 503（未配置）/ 聊天页搜索加好友 / 注册自动与站长互为好友 / 我的空间三列表页 / 被拉黑 403 / 改密 / 改邮箱 / 管理后台 / `/time-capsules` `/tree-holes` `/login` `/register` 404。
 8. **公告与站点配置**：用站长进入 `/admin/site-config` 核对站点标题、导航（7 项）、倒计时等键（v4 已移除 home.hero.title / footer.note / online.fallback / community.recommend.rule）。
-9. **已知遗留**（非阻塞）：私信无 WebSocket（聊天页搜索加好友 v5 已做）、通知无分页、注册不做邮箱验证、勋章无自动发放、`public/images` 与 `public/files` 无真实图片 / 文件（预设头像为 8 个 SVG）、无举报 / 数据看板、限流基于 D1 计数（无内存加速）；`time_capsules` / `tree_holes` / `checkins` / `checkin_items` 表保留但无入口与 API；Supabase 三项与 Resend 两项未配置（对应接口 503）；v6 线上未重跑 headless 浏览器五档视口 / console / hydration 复测（HTTP 与 API 已复验）。
+9. **已知遗留**（非阻塞）：私信无 WebSocket（聊天页搜索加好友 v5 已做）、注册不做邮箱验证、`public/images` 与 `public/files` 无真实图片 / 文件（预设头像为 8 个 SVG）、限流基于 D1 计数（无内存加速）；通知分页、勋章自动发放、举报审核与数据看板、工具云同步与我的收藏已于 F1–F4 本地完成、未部署；`time_capsules` / `tree_holes` / `checkins` / `checkin_items` 表保留但无入口与 API；线上 Supabase 三项已配置（v7 前补齐并实测 200），Resend 两项未配置（v7 起改邮箱已改图形验证码，不再发邮件）；v6 线上未重跑 headless 浏览器五档视口 / console / hydration 复测（HTTP 与 API 已复验）。
 
 ## 4. 管理后台使用说明
 
@@ -149,10 +149,13 @@ New-Item -ItemType Junction -Path node_modules/wrangler -Target "$env:APPDATA\np
 
 | 路径 | 站长 owner | 管理员 admin |
 | --- | --- | --- |
-| `/admin` | 概览：数据卡片 + 快捷入口 | 只读概览（只读提示） |
+| `/admin` | 概览：数据卡片 + 六模块快捷入口 | 只读概览（只读提示） |
 | `/admin/users` | 用户列表（分页 10 条）：设为管理员 / 撤销管理员、禁用 / 启用、删除（软删脱敏）；**不可操作站长本人** | 只读列表（无操作按钮） |
-| `/admin/content` | 帖子 / 评论 两 tab 删除，二次确认（v5 删树洞 / 胶囊） | 同站长，可审核删除 |
+| `/admin/content` | 帖子 / 评论 / 日记 / 资料 / 作品五 tab 分页搜索与删除，二次确认（v5 删树洞 / 胶囊） | 同站长，可审核删除 |
+| `/admin/announcements` | 发布、编辑、启停与删除站点公告 | 同站长，可管理 |
 | `/admin/site-config` | 站点配置白名单表单（v4 收敛键集），可保存 | 只读，提示「站点配置仅站长可编辑」 |
+| `/admin/reports` | 举报单待处理 / 已处理 / 已驳回筛选与审核（F4，本地未部署） | 同站长，可审核 |
+| `/admin/dashboard` | 只读聚合 7 指标（用户数、7 日帖子/评论、今日活跃、附件数与体积、限流命中；F4 本地未部署） | 同站长，只读 |
 
 - 接口权限：`requireOwner`（角色 / 状态 / 站点配置写）、`requireAdminOrOwner`（内容删除 / 列表）、`assertNotOwner`（不可对站长操作）。所有写接口在 `server/middleware/api-readonly.ts` 白名单登记，其余写请求 405。
 - 站点配置键（`constants/admin.ts` `SITE_CONFIG_FIELDS`，v4 收敛为 8 项）：`site.title`、`site.slogan`、`site.description`、`home.hero.subtitle`、`home.hero.note`、`home.hero.slogans`、`home.countdown.date`、`nav.items`（7 项主导航显示名）；已移除 `home.hero.title`、`footer.note`、`online.fallback`、`community.recommend.rule`。`resources.subjects`（四科清单）存于 `site_config` 供前端/seed 使用，不在后台表单编辑。
@@ -169,13 +172,13 @@ New-Item -ItemType Junction -Path node_modules/wrangler -Target "$env:APPDATA\np
 | 文档 | 版本 | 用途 |
 | --- | --- | --- |
 | `docs/PROJECT_BRIEF.md` | v3.8 | 项目定位、目标、角色权限、功能域、约束（v10 已上线） |
-| `docs/IA.md` | v4.0 | 信息架构、路由表、数据→页面映射、页面规格、三态文案（阶段 1–10 同步） |
-| `docs/DATABASE.md` | v3.12 | 29 表结构（含 6 张遗留表标注）、迁移 0000–0014、seed 定稿（v10）、API 清单、安全约束 |
-| `docs/DESIGN_SYSTEM.md` | v2.12 | 设计 token、排版、栅格、组件与 §5.3 约束（苔绿窗台主题 + §2.12 昼夜循环背景 + 苔绿箭头光标） |
-| `docs/DECISIONS.md` | v1.45 | D-001~D-051 决策、P-005 已关闭、索引 |
-| `docs/PROGRESS.md` | v4.6 | v1–v10 全部收口，v10 已上线；T1–T5 苔绿窗台本地完成 |
-| `docs/ACCEPTANCE.md` | v4.2 | 全站验收报告（T1–T5 + v2.11 + U0–U4 本地验收 + 阶段 1–10 本地验收 + v10/v9 及更早历史记录） |
-| `docs/HANDOFF.md` | v4.2 | 本文：交付说明 + 部署轮记录（§7.0d v10）+ 阶段 1–10 加固（§7.0e）+ U 轮（§7.0f）+ v2.11（§7.0g）+ T1–T5 苔绿窗台（§7.0h） |
+| `docs/IA.md` | v4.1 | 信息架构、路由表、数据→页面映射、页面规格、三态文案（F4 同步） |
+| `docs/DATABASE.md` | v3.13 | 31 表结构（含 6 张遗留表标注）、迁移 0000–0015、seed 定稿（v10）、API 清单、安全约束 |
+| `docs/DESIGN_SYSTEM.md` | v2.16 | 设计 token、排版、栅格、组件与 §5.3 约束（苔绿窗台主题 + 昼夜循环背景 + 苔绿箭头光标 + P0–P3 打磨 + F4） |
+| `docs/DECISIONS.md` | v1.49 | D-001~D-055 决策、P-005 已关闭、索引 |
+| `docs/PROGRESS.md` | v4.10 | v1–v10 全部收口，v10 已上线；T1–T6、P0–P3、F1–F4 本地完成 |
+| `docs/ACCEPTANCE.md` | v4.7 | 全站验收报告（F1–F4 + P0–P3 + T6 + T1–T5 + U0–U4 + 阶段 1–10 + v10/v9 历史记录） |
+| `docs/HANDOFF.md` | v4.7 | 本文：交付说明 + 部署清单 + 管理后台六模块权限表 + 部署记录（§7.0d v10 + §7.0e 加固 + §7.0f U 轮 + §7.0g v2.11 + §7.0h T1–T5 苔绿窗台） |
 | `docs/SECRETS.md` | v2.0 | 部署密钥 / 资源清单（值不入库，含 §15 阶段加固密钥口径） |
 | `docs/VISUAL.md` | v1.0（历史） | v1 视觉记录（参考） |
 | `README.md` | v4.0 | 仓库说明与本地使用（苔绿窗台主题同步） |
@@ -309,6 +312,13 @@ New-Item -ItemType Junction -Path node_modules/wrangler -Target "$env:APPDATA\np
 - 7 个代码文件：`assets/css/tokens.css`、`components/AppHeader.vue`、`components/BookPage.vue`、`components/BookViewer.vue`、`components/DayCycleBackground.vue`、`tests/day-cycle.test.ts`、`utils/day-cycle.ts`；文档 8 份：DESIGN_SYSTEM v2.12、DECISIONS v1.45（D-051）、PROGRESS v4.6、ACCEPTANCE v4.2、HANDOFF v4.2、README、DATABASE.md:430、IA.md:343。
 - 验证：typecheck 0 / test 14 文件 119 / build Σ 1.26 MB (402 kB gzip) / smoke 26/26 PASS；§5.3 grep 14 项全白名单；cursor 声明 9 处、cursor:none 0；1440 分钟文本对比度最低 ink/bg1 13.18、含 orb 4.84；夜间 danger/card 6.64。
 - 线上仍 v10（Version ID `6676ea0c-f0df-449b-a5c0-6c90206a4354`，回滚点 v9 `c17ad966-51cf-4981-9f80-c38398589332`）；正式部署另开一轮，部署前先核对远程迁移，令牌只经环境变量注入、零落盘。
+
+### 7.0i F1–F3 零迁移功能增强（本地完成，部署轮另开，2027-01-02）
+
+- F1 搜索：utils/search.ts + queries/posts.ts q 过滤（LIKE ESCAPE）+ pages/community/index.vue 防抖 ?q= + 资料库/作品/生活记录三页客户端搜索（生活记录命中数/上一处/下一处 + BookViewer focusIndex 高亮）。
+- F2 通知分页：queries/notifications.ts offset/total/hasMore、server/api/notifications/index.get.ts 默认 limit 20、pages/notifications/index.vue 底部翻页，未读数全量统计不随分页变化。
+- F3 工具与聊天：composables/useToolStore.ts TOOL_KEYS/exportTools/importTools + 旧数据归一化；工具页导出/导入按钮与空态提示；待办编辑/排序/清空已完成/计数；周计划完成勾选/复制上周/清空本周；番茄钟当日计数/系统通知/25-5-15 循环提示；聊天草稿/重试/未读标题/日期分组/role=log。
+- 验证：typecheck 0 / test 15 文件 128 / build Σ 1.31 MB (414 kB gzip) / smoke 26/26 PASS；§5.3 白名单 15 项；未 commit、未 push、未 deploy；线上仍 v10；停在 F4 决策点。
 
 ## 8. 交接备忘（不可破坏的约束）
 

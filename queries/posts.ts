@@ -1,9 +1,11 @@
 import { makeExcerpt } from './excerpt'
+import { likePattern } from '~/utils/search'
 import { createNotification } from './notifications'
+import { awardBadgesForUser } from './f4'
 import type { D1DatabaseLike } from '~/types/content'
 
 // v2 R5 社区查询（v6 D-044 收敛，阶段 10 去歧义槽位）：tab = latest / hot / mine；置顶 p.pinned DESC 恒在最前；排序档 latest / hot
-// listPosts 不支持 q/tag 关键词过滤（阶段 10 明确口径）：q/tag 仅用于发帖写入与展示，列表检索走 /api/public-feed?q= 或前端过滤
+// listPosts 支持 q 关键词过滤（F1）：title / content / tags 三列 LIKE ? ESCAPE '\'，与 COUNT 共用 whereSql；公开内容聚合流仍走 /api/public-feed?q=
 // 帖子列表/详情/发帖/点赞/收藏/评论（可见性：posts.status='visible'、comments.status='visible'）
 
 export const POST_TABS = ['latest', 'hot', 'mine'] as const
@@ -118,6 +120,8 @@ export interface ListPostsOptions {
   pageSize: number
   /** 排序档（v6 D-044）：hot = 点赞+评论数；latest = 创建时间。缺省按 tab 推导（hot→hot，其余 latest） */
   sort?: PostSort
+  /** 关键词（F1）：title/content/tags LIKE 模糊匹配；由调用方用 normalizeKeyword 归一化 */
+  q?: string
 }
 
 export async function listPosts(
@@ -134,6 +138,14 @@ export async function listPosts(
   if (opts.tab === 'mine') {
     where.push('p.author_id = ?')
     binds.push(viewer)
+  }
+  const keyword = typeof opts.q === 'string' ? opts.q.trim() : ''
+  if (keyword) {
+    const pattern = likePattern(keyword)
+    if (pattern) {
+      where.push("(p.title LIKE ? ESCAPE '\\' OR p.content LIKE ? ESCAPE '\\' OR p.tags LIKE ? ESCAPE '\\')")
+      binds.push(pattern, pattern, pattern)
+    }
   }
 
   const whereSql = where.join(' AND ')
@@ -188,6 +200,7 @@ export async function createPost(db: D1DatabaseLike, authorId: number, input: Cr
   if (!id) throw new Error('createPost failed')
   const post = await getPostById(db, id, authorId)
   if (!post) throw new Error('createPost readback failed')
+  await awardBadgesForUser(db, authorId, 'post_count')
   return post
 }
 
@@ -247,6 +260,7 @@ export async function togglePostLike(
     .prepare('UPDATE posts SET like_count = ?, updated_at = ? WHERE id = ?')
     .bind(likeCount, new Date().toISOString().slice(0, 19).replace('T', ' '), postId)
     .run()
+  if (liked) await awardBadgesForUser(db, post.author_id, 'like_received')
   return { liked, like_count: likeCount }
 }
 

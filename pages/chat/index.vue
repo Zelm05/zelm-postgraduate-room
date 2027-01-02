@@ -22,6 +22,50 @@ const composerText = ref('')
 const sending = ref(false)
 const sendError = ref('')
 const bootstrapState = ref<'loading' | 'ready' | 'error'>('loading')
+const lastFailedPayload = ref<{ id: number; body: string } | null>(null)
+
+// F3：草稿按会话 id 存 sessionStorage（刷新/切会话恢复）；未读角标写入 document.title；日期分组
+const DRAFT_PREFIX = 'dsh_chat_draft:'
+function draftKey(id: number): string { return DRAFT_PREFIX + (user.value?.id ?? 0) + ':' + id }
+function loadDraft(id: number): string {
+  if (typeof window === 'undefined') return ''
+  try { return window.sessionStorage.getItem(draftKey(id)) ?? '' } catch { return '' }
+}
+function saveDraft(id: number, text: string) {
+  if (typeof window === 'undefined') return
+  try {
+    if (text) window.sessionStorage.setItem(draftKey(id), text)
+    else window.sessionStorage.removeItem(draftKey(id))
+  } catch { /* ignore */ }
+}
+
+const unreadOthers = computed(() => {
+  let total = 0
+  for (const c of conversations.value) {
+    if (c.id === selectedId.value) continue
+    total += Math.max(0, Number(c.unread_count) || 0)
+  }
+  return total
+})
+const baseTitle = '聊天 · ' + BRAND_NAME
+useHead({ title: computed(() => unreadOthers.value > 0 ? '(' + unreadOthers.value + ') ' + baseTitle : baseTitle) })
+
+interface MessageGroup { key: string; date: string; items: MessageItem[] }
+function dateLabel(ts: string): string {
+  const day = (ts ?? '').slice(0, 10)
+  if (!day) return '未知日期'
+  return day
+}
+const messageGroups = computed<MessageGroup[]>(() => {
+  const groups: MessageGroup[] = []
+  for (const message of messages.value) {
+    const date = dateLabel(message.created_at)
+    const last = groups[groups.length - 1]
+    if (last && last.date === date) last.items.push(message)
+    else groups.push({ key: date, date, items: [message] })
+  }
+  return groups
+})
 
 // ── 昵称搜索 · 直接加好友（v5 D-043）────────────────────────────
 interface UserSearchItem { id: number; nickname: string; avatar_url: string; signature: string; relation: 'friend' | 'pending' | 'none' }
@@ -138,7 +182,8 @@ async function openConversation(id: number, pushQuery = true) {
   messagesStatus.value = 'loading'
   sendError.value = ''
   withError.value = ''
-  composerText.value = ''
+  lastFailedPayload.value = null
+  composerText.value = loadDraft(id)
   const generation = ++loadGeneration
   if (virtual) {
     // v9 D-047：好友即会话——虚拟项先建真实会话再切换（?with= 直达同走此路径）
@@ -255,6 +300,8 @@ async function sendMessage() {
       messages.value = [...messages.value, message].sort((a, b) => a.id - b.id)
     }
     composerText.value = ''
+    lastFailedPayload.value = null
+    saveDraft(id, '')
     const conv = conversations.value.find((item) => item.id === id)
     if (conv) {
       conv.last_message = { id: message.id, body: message.body, sender_id: message.sender_id, created_at: message.created_at }
@@ -268,17 +315,34 @@ async function sendMessage() {
       return b.id - a.id
     })
   } catch (error) {
+    // F3：发送失败时保留输入文本，并记录 payload 供重试
+    lastFailedPayload.value = { id, body: text }
+    composerText.value = text
+    saveDraft(id, text)
     sendError.value = apiMessage(error, '消息发送失败，请稍后重试')
   } finally {
     sending.value = false
   }
 }
 
+function retrySend() {
+  const payload = lastFailedPayload.value
+  if (!payload || sending.value || selectedId.value !== payload.id) return
+  composerText.value = payload.body
+  void sendMessage()
+}
+
 function clearDraft() {
   if (sending.value) return
   composerText.value = ''
   sendError.value = ''
+  lastFailedPayload.value = null
+  if (selectedId.value !== null) saveDraft(selectedId.value, '')
 }
+
+watch(composerText, (value) => {
+  if (selectedId.value !== null) saveDraft(selectedId.value, value)
+})
 
 async function bootstrap() {
   bootstrapState.value = 'loading'
@@ -334,8 +398,6 @@ function peerProfilePath(id: number | undefined | null): string {
 
 const selectedPeerPath = computed(() => peerProfilePath(selectedConversation.value?.peer?.id))
 
-useHead({ title: computed(() => '聊天 · ' + BRAND_NAME) })
-
 onMounted(() => {
   void bootstrap()
 })
@@ -382,7 +444,7 @@ onUnmounted(() => {
             <p v-else-if="searchState === 'done' && !searchResults.length" class="text-caption text-ink-faint">没有找到匹配的同学。</p>
             <ul v-else-if="searchResults.length" class="space-y-2" aria-label="搜索结果">
               <li v-for="item in searchResults" :key="item.id" class="flex items-center gap-2 rounded-md border border-border p-2">
-                <AppSmartLink :to="peerProfilePath(item.id)" :aria-label="'查看 ' + item.nickname + ' 的名片'" class="shrink-0 rounded-full focus-visible:outline-none focus-visible:shadow-focus">
+                <AppSmartLink :to="peerProfilePath(item.id)" :aria-label="'查看 ' + item.nickname + ' 的名片'" class="shrink-0 rounded-pill focus-visible:outline-none focus-visible:shadow-focus">
                   <BaseAvatar :name="item.nickname" :src="item.avatar_url" size="sm" />
                 </AppSmartLink>
                 <div class="min-w-0 flex-1">
@@ -439,7 +501,7 @@ onUnmounted(() => {
                 <BaseIcon name="arrow-left" size="sm" />
                 返回
             </button>
-            <AppSmartLink :to="selectedPeerPath" :aria-label="'查看 ' + peerName + ' 的名片'" class="shrink-0 rounded-full focus-visible:outline-none focus-visible:shadow-focus">
+            <AppSmartLink :to="selectedPeerPath" :aria-label="'查看 ' + peerName + ' 的名片'" class="shrink-0 rounded-pill focus-visible:outline-none focus-visible:shadow-focus">
               <BaseAvatar :name="peerName" :src="selectedConversation.peer?.avatar_url" size="md" />
             </AppSmartLink>
             <div class="min-w-0">
@@ -458,14 +520,20 @@ onUnmounted(() => {
             <ErrorState preset="E-1" heading="聊天消息" @retry="retryMessages" />
           </div>
           <div v-else class="mt-4">
-            <ul v-if="messages.length" class="flex max-h-96 flex-col gap-3 overflow-y-auto pr-1" aria-label="消息列表">
-              <MessageBubble v-for="message in messages" :key="messageKey(message)" :message="message" :peer-name="peerName" />
-            </ul>
+            <div v-if="messages.length" role="log" aria-live="polite" aria-label="消息列表" class="flex max-h-96 flex-col gap-3 overflow-y-auto pr-1">
+              <template v-for="group in messageGroups" :key="group.key">
+                <p class="sticky top-0 self-center rounded-pill bg-surface-muted px-2 py-0.5 text-caption text-ink-faint tabular">{{ group.date }}</p>
+                <MessageBubble v-for="message in group.items" :key="messageKey(message)" :message="message" :peer-name="peerName" />
+              </template>
+            </div>
             <EmptyState v-else preset="M-2" />
           </div>
 
           <div class="mt-4 border-t border-border pt-4">
-            <p v-if="sendError" role="alert" class="mb-2 text-small text-danger">{{ sendError }}</p>
+            <p v-if="sendError" role="alert" class="mb-2 flex flex-wrap items-center gap-2 text-small text-danger">
+              <span>{{ sendError }}</span>
+              <BaseButton v-if="lastFailedPayload" variant="secondary" size="sm" :disabled="sending" @click="retrySend">重试</BaseButton>
+            </p>
             <ChatComposer
               v-model="composerText"
               :sending="sending"

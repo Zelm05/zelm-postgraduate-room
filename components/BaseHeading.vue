@@ -8,10 +8,10 @@ const props = withDefaults(defineProps<{
 })
 
 const SIZE_CLASS: Record<'display' | 'h1' | 'h2' | 'h3', string> = {
-  display: 'text-display font-semibold',
-  h1: 'text-h1 font-semibold',
-  h2: 'text-h2 font-semibold',
-  h3: 'text-h3 font-semibold',
+  display: 'text-display font-semibold text-balance',
+  h1: 'text-h1 font-semibold text-balance',
+  h2: 'text-h2 font-semibold text-balance',
+  h3: 'text-h3 font-semibold text-balance',
 }
 
 const DEFAULT_SIZE: Record<1 | 2 | 3 | 4 | 5 | 6, 'display' | 'h1' | 'h2' | 'h3'> = {
